@@ -1,0 +1,3 @@
+run,set,orgs,true_ceos,named_ceos,found,recall,precision,org_recall,org_precision,all_found,exact,recall_ci,precision_ci
+model 0,development,160,133,141,118,88.7,83.7,88.2,87,83.1,83.8,82.4-94.1,76.5-90.4
+step 09 now,development,160,133,141,118,88.7,83.7,88.2,87,83.1,83.8,82.4-94.1,76.6-90.5

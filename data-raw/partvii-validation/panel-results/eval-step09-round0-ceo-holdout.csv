@@ -1,0 +1,12 @@
+filings,orgs,ceo_right,ci_lo,ci_hi,ceo_right_w,swap,miss,extra,board_run,loss_per_100,loss_per_100_w,subset
+324,40,89.2,79.4,97.6,89.2,12,23,0,0,39.8,39.8,all
+324,40,89.2,79.4,97.6,89.2,12,23,0,0,39.8,39.8,no open question
+163,17,79.1,62,95.1,79.1,12,22,0,0,77.3,77.3,regime: one
+123,20,100,100,100,100,0,0,0,0,0,0,regime: zero
+24,2,100,100,100,100,0,0,0,0,0,0,regime: zero -> one
+14,1,92.9,92.9,92.9,92.9,0,1,0,0,21.4,21.4,regime: multiple
+107,11,96.3,89.2,100,96.3,4,0,0,0,18.7,18.7,staffed
+217,36,85.7,70.9,98,85.7,8,23,0,0,50.2,50.2,below staffed threshold
+84,9,95.2,87.1,100,95.2,4,0,0,0,23.8,23.8,"staffed, regime: one"
+13,1,100,100,100,100,0,0,0,0,0,0,"staffed, regime: multiple"
+10,1,100,100,100,100,0,0,0,0,0,0,"staffed, regime: zero -> one"

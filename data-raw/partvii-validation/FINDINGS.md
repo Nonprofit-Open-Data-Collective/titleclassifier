@@ -2743,3 +2743,95 @@ organization's whole 15-year timeline. The reviewers saw one year, and they
 were the same family of model. Agreement can therefore partly reflect shared
 judgment rather than correctness. A human check of a sample of the reviewed
 filings would settle this.
+
+### F-052 Holdout score, CEOs per organization, and CEOs by tenure and status
+
+**Script.** `50-panel-rescore.R` reruns the current step 09 on a labeling
+round (`run`). It then scores two things:
+- `distinct`: every CEO an organization had, ignoring years;
+- `breakdown`: each true CEO by how long they served and by status.
+
+Results are in `panel-results/eval-step09-*`, `eval-distinct-ceo-*` and
+`eval-ceo-tenure-status-*`.
+
+**A fix found on the way.** The never-CEO filter read both the raw title and
+the crosswalk's standard title. The crosswalk maps "FUND MANAGER" to
+DEVELOPMENT, so the filter dropped R014's fund manager, who is the labeled
+CEO in 14 years. The families now read only the raw title, as script 47
+measured them.
+- Round-0 development, per filing: 88.4% before the fix, 89.5% after (model
+  0: 89.2%).
+- The fix does not change round 1 or the demo.
+
+**Holdout (40 organizations, 324 filings; round-0 labels), scored once.**
+
+| | Model 0 | Step 09 now |
+|---|---|---|
+| CEO right, per filing | 89.2% (CI 79.4–97.6) | 89.2% |
+| Staffed filings (107) | 96.3% | 96.3% |
+| Swaps / misses / extras | 12 / 23 / 0 | 12 / 23 / 0 |
+| CEO path "designated" (122) | 100% | 100% |
+| CEO path "imputed" (35) | 65.7% | 65.7% |
+
+- **No change from the round-1 rules.** None of them touch these 40
+  organizations' filings, so the gains on the development labels are neither
+  confirmed nor contradicted.
+- **Not an overfit warning.** The holdout's 89.2% is above the round-1
+  development figure (83.9%). Round 1 was weighted toward staffed and harder
+  organizations.
+- **Label policy.** The holdout labels follow the round-0 guide, not the
+  2026-12-14 decisions (membership treasurers, DUAL).
+
+**Distinct CEOs per organization.** Each person labeled CEO in any year is one
+true CEO, and each person step 09 names in any year is one named CEO. People
+are matched across years by synthid's `EMP_ID`, and years are ignored.
+- Recall is the share of true CEOs found.
+- Precision is the share of named CEOs who are true CEOs.
+
+| Set (step 09 now) | Organizations | True CEOs | Named | Found | Recall | Precision | All CEOs found | Exact set |
+|---|---|---|---|---|---|---|---|---|
+| Round 1, development | 200 | 386 | 446 | 340 | 88.1% (84.0–92.0) | 76.2% (70.1–82.4) | 81.0% of orgs | 64.5% |
+| Round 0, development | 160 | 133 | 141 | 118 | 88.7% | 83.7% | 83.1% | 83.8% |
+| Round 0, holdout | 40 | 42 | 40 | 37 | 88.1% (77.1–97.1) | 92.5% (82.0–100) | 75.0% | 87.5% |
+
+- **Recall is stable** at 88% across all three sets.
+- **Precision is the weak side in round 1.** Step 09 names 106 people as CEO
+  who never were (446 named, 340 of them true CEOs). This is the person-level
+  view of the swaps and extras in network and co-CEO filings.
+
+**By tenure and status** (round 1, development, step 09 now)
+
+| True CEOs | CEOs | CEO-years | Found at least once | Years named |
+|---|---|---|---|---|
+| All | 386 | 1,908 | 86.5% | 82.2% |
+| Tenure 1 year | 68 | 68 | 69.1% | 69.1% |
+| 2–3 years | 119 | 291 | 84.0% | 74.6% |
+| 4–6 years | 92 | 445 | 89.1% | 77.3% |
+| 7–10 years | 61 | 507 | 96.7% | 85.2% |
+| 11+ years | 46 | 597 | 100% | 88.4% |
+| Status: regular year | 300 | 1,515 | 89.0% | 84.5% |
+| Incoming (first year, after another CEO) | 223 | 223 | 69.5% | 69.5% |
+| Outgoing | 136 | 141 | 72.1% | 72.3% |
+| Interim / acting | 29 | 38 | 65.5% | 65.8% |
+| Co-CEO | 11 | 37 | 81.8% | 94.6% |
+
+- **Status definitions.**
+  - Interim: the `interim` note or INTERIM / ACTING in the title.
+  - Outgoing and co: the label's note.
+  - Incoming: the person's first CEO year when an earlier panel year had
+    another CEO.
+  - A year can carry several statuses. FOUNDER titles are almost absent
+    (1 CEO), so there is no founder row.
+- **Two "found" measures.** "Found at least once" counts a person only in
+  the years they were CEO, so it is 86.5% here, against the per-organization
+  recall of 88.1%, which credits a CEO named in any year.
+- **Interim CEOs are the hardest:** 65% are found. But every transition is
+  hard: incoming years 70%, outgoing 72%, one-year CEOs 69%.
+- **Long-tenure CEOs** are almost always found, though step 09 misses them in
+  about 1 year in 8.
+- **The other sets agree.** Round-0 development: incoming 68.5%, outgoing
+  73.1%, 1-year tenure 68.2%. On the holdout the groups are too small (2 or
+  fewer interim and co-CEOs).
+- **Where to look next.** The transition years. A filing that lists both an
+  outgoing and an incoming chief executive is labeled with both, and step 09
+  usually names one.

@@ -1,0 +1,25 @@
+run,set,group,ceos,ceo_years,found,year_recall,by
+model 0,holdout,all,42,208,88.1,78.4,all
+model 0,holdout,1 year,10,10,80,80,tenure
+model 0,holdout,2-3 years,8,21,100,95.2,tenure
+model 0,holdout,4-6 years,11,51,90.9,88.2,tenure
+model 0,holdout,7-10 years,10,83,80,56.6,tenure
+model 0,holdout,11+ years,3,43,100,100,tenure
+model 0,holdout,regular,34,164,88.2,79.9,status (CEO-years)
+model 0,holdout,incoming,20,20,80,80,status (CEO-years)
+model 0,holdout,outgoing,12,12,91.7,91.7,status (CEO-years)
+model 0,holdout,interim,1,1,100,100,status (CEO-years)
+model 0,holdout,co,2,14,50,50,status (CEO-years)
+model 0,holdout,founder,0,0,,,status (CEO-years)
+step 09 now,holdout,all,42,208,88.1,78.4,all
+step 09 now,holdout,1 year,10,10,80,80,tenure
+step 09 now,holdout,2-3 years,8,21,100,95.2,tenure
+step 09 now,holdout,4-6 years,11,51,90.9,88.2,tenure
+step 09 now,holdout,7-10 years,10,83,80,56.6,tenure
+step 09 now,holdout,11+ years,3,43,100,100,tenure
+step 09 now,holdout,regular,34,164,88.2,79.9,status (CEO-years)
+step 09 now,holdout,incoming,20,20,80,80,status (CEO-years)
+step 09 now,holdout,outgoing,12,12,91.7,91.7,status (CEO-years)
+step 09 now,holdout,interim,1,1,100,100,status (CEO-years)
+step 09 now,holdout,co,2,14,50,50,status (CEO-years)
+step 09 now,holdout,founder,0,0,,,status (CEO-years)

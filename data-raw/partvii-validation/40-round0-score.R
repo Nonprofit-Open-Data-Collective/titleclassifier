@@ -16,7 +16,7 @@
 # Development numbers use the folds only; the 40 holdout timelines are scored
 # only when asked (`Rscript ... holdout`).
 #
-#   Rscript data-raw/partvii-validation/40-round0-score.R [holdout]
+#   Rscript data-raw/partvii-validation/40-round0-score.R [holdout | holdout-only]
 
 suppressMessages({ library(data.table); library(arrow) })
 source("data-raw/partvii-validation/lab-eval-helpers.R")
@@ -24,13 +24,14 @@ PV  <- Sys.getenv("PARTVII_DIR", file.path(Sys.getenv("USERPROFILE", "~"), "Docu
 ROUND <- as.integer(Sys.getenv("LAB_ROUND", "0"))   # the labeling round (0, 1, ...)
 LAB <- file.path(PV, "lab-panel"); KEYD <- file.path(PV, sprintf("round%d", ROUND))
 RES <- "data-raw/partvii-validation/panel-results"
-use_holdout <- "holdout" %in% commandArgs(trailingOnly = TRUE)
+use_holdout <- any(c("holdout", "holdout-only") %in% commandArgs(trailingOnly = TRUE))
+only_holdout <- "holdout-only" %in% commandArgs(trailingOnly = TRUE)   # the holdout organizations alone
 
 lab <- fread(file.path(KEYD, "consensus.csv"), colClasses = list(character = c("board_role", "ceo_note")))
 lab[, ceo := ceo %in% c(TRUE, "TRUE", "Y")]
 orgs <- fread(file.path(LAB, sprintf("label-round%d-orgs.csv", ROUND)))
 lab[orgs, on = "ein", `:=`(holdout = i.holdout, w = 1 / i.p_label)]
-keep <- if (use_holdout) c(FALSE, TRUE) else FALSE
+keep <- if (only_holdout) TRUE else if (use_holdout) c(FALSE, TRUE) else FALSE
 lab <- lab[holdout %in% keep]
 lab[, open := tier %in% c("3: open", "pending tier 2")]
 
@@ -137,7 +138,7 @@ brole <- x[lab_board & p_board & nzchar(board_role), .(rows = .N, agree = round(
 rr <- x[role %in% PRI, .(rows = .N, agree = round(100 * mean(role == role_p), 1), agree_w = round(100 * wm(role == role_p, w), 1)), by = .(tier = substr(tier, 1, 1))]
 confusion <- dcast(x[role %in% c(PRI, "DUAL", "UNSURE")], role ~ role_p, fun.aggregate = length)
 
-cat("\n== model 0 (step 09) on round-0, ", if (use_holdout) "folds + holdout" else "folds only", " ==\n", sep = "")
+cat("\n== model 0 (step 09) on round-0, ", if (only_holdout) "holdout only" else if (use_holdout) "folds + holdout" else "folds only", " ==\n", sep = "")
 cat("\nCEO task per filing (persons; CI = org-cluster bootstrap; _w = weighted to the panel frame):\n"); print(ceo_all)
 cat("\nsame, filings with no open CEO question:\n"); print(ceo_closed)
 cat("\nby the labeled timeline's CEO regime:\n"); print(ceo_reg)
@@ -154,7 +155,7 @@ cat("\nconfusion (rows = label, cols = model):\n"); print(confusion)
 cat("\nerror filings (first 25):\n")
 print(head(fe[ok == FALSE][order(-loss), .(org_id, taxyr, err, regime)], 25))
 
-tag <- paste0(if (use_holdout) "-with-holdout" else "",
+tag <- paste0(if (only_holdout) "-holdout-only" else if (use_holdout) "-with-holdout" else "",
               if (nzchar(Sys.getenv("PEOPLE_FILE"))) paste0("-", sub("\\.parquet$", "", basename(Sys.getenv("PEOPLE_FILE")))) else "")
 fwrite(rbind(ceo_all[, subset := "all"], ceo_closed[, subset := "no open question"], ceo_reg[, subset := paste("regime:", regime)][, regime := NULL],
              ceo_staffed[, subset := "staffed"], ceo_unstaffed[, subset := "below staffed threshold"],

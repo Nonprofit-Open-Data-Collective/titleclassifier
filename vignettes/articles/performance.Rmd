@@ -310,8 +310,49 @@ confidence interval resamples organizations. Before the round-1 changes
 (the never-CEO title families, the paid-president rule and the chair pay
 exemption, F-048 and F-049) the shares were `r pct(pick(c0, "all")$ceo_right)`
 and `r pct(pick(c0, "staffed")$ceo_right)`. Those rules were written from
-these labels, so these shares are optimistic; the panel's held-out
-organizations have not been scored yet.
+these labels, so these shares are optimistic.
+
+```{r}
+ho <- rd("eval-step09-round0-ceo-holdout.csv"); ho <- ho[ho$subset == "all", ]
+hs <- rd("eval-step09-round0-ceo-holdout.csv"); hs <- hs[hs$subset == "staffed", ]
+```
+
+**Held-out organizations.** The panel locked away 20% of its organizations
+before any rule was written; 40 of them were labeled with round 0. Scored once
+(F-052), step 09 names the right chief executive for
+**`r pct(ho$ceo_right)` of their `r ho$filings` filings** (CI
+`r ho$ci_lo`-`r ho$ci_hi`) and `r pct(hs$ceo_right)` of the staffed ones. The
+round-1 rules change none of these filings, so the holdout neither confirms
+nor contradicts their gains.
+
+**Every CEO an organization had.** A per-filing score counts years. A second
+score asks whether step 09 found the people who ran each organization over
+its whole timeline, whenever they served. People are matched across years by
+synthid's `EMP_ID`. **Recall** is the share of the real chief executives step
+09 names in at least one year; **precision** is the share of the people it
+names who really were chief executives.
+
+```{r}
+dc <- rbind(rd("eval-distinct-ceo-round1.csv"), rd("eval-distinct-ceo-round0.csv"), rd("eval-distinct-ceo-round0-holdout.csv"))
+dc <- dc[dc$run == "step 09 now", ]
+dc$lab <- c("Round 1 (development)", "Round 0 (development)", "Round 0 (holdout)")
+kt(data.frame(Organizations = dc$lab, N = dc$orgs, `Real CEOs` = dc$true_ceos, Named = dc$named_ceos,
+              Recall = pct(dc$recall), Precision = pct(dc$precision), `Every CEO found` = pct(dc$all_found),
+              check.names = FALSE))
+```
+
+**By tenure and status.** Short tenures and transitions are the hard cases.
+Interim and acting chief executives, incoming ones in their first year, and
+outgoing ones are each found about two times in three, against nearly nine in
+ten in ordinary years. Long-serving chief executives are almost always found:
+
+```{r}
+ts <- rd("eval-ceo-tenure-status-round1.csv"); ts <- ts[ts$run == "step 09 now" & ts$group != "founder", ]
+ts$group <- c(all = "All", regular = "Ordinary year", incoming = "Incoming (first year)", outgoing = "Outgoing",
+              interim = "Interim or acting", co = "Co-CEO")[ts$group] |> (\(g) ifelse(is.na(g), paste("Served", ts$group), g))()
+kt(data.frame(`Real CEOs (round 1)` = ts$group, CEOs = big(ts$ceos), `CEO-years` = big(ts$ceo_years),
+              `Found at least once` = pct(ts$found), `Years named` = pct(ts$year_recall), check.names = FALSE))
+```
 
 Precision by the way step 09 found the CEO (`role.ceo`):
 
@@ -387,5 +428,6 @@ The scripts run in order; each states its inputs at the top.
 | `18-switch-labels.R`, `20-role-model-ship.R` | the form-switcher test set and the shipped model |
 | `21-performance.R` | the coverage tables and the accuracy breakdowns on this page |
 | `32-lab-panel.R` to `40-round0-score.R`, `43-label-round1.R`, `45-round1-human.R` | the 2010-2024 lab panel, its round-1 labels and scores (`LAB_ROUND=1`) |
+| `50-panel-rescore.R` | the current step 09 on each round, the holdout, CEOs per organization, tenure and status |
 | `46-ceo-rules-test.R` to `49-review-pilot.R` | the round-1 rule tests, never-CEO families, network pilots, confidence bands and review pilot |
 | `24-ceo-sample.R` to `27-ceo-rerun.R` | the CEO label sets (`CEO_SET=ceo-holdout` for the held-out one): sample, blind case files, scores |

@@ -216,10 +216,13 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
   # chief-executive word ("President & CEO, MD") is not in a family.
   ceo_word    <- grepl( "\\bCEO\\b|CHIEF EXECUTIVE|PRESIDENT|EXECUTIVE DIRECTOR|ADMINISTRATOR|HEAD OF SCHOOL|SUPERINTENDENT|GENERAL MANAGER|MANAGING DIRECTOR",
                         gsub( "VICE[- ]?PRESIDENT|\\bVP\\b|\\bSVP\\b|\\bEVP\\b", " ", title ) )
-  never_fam   <- ! ceo_word & grepl( never_ceo_pattern(), title )
+  # the families read the filer's own title, as measured (47-never-ceo-families.R):
+  # the crosswalk can rewrite a title into a family ("FUND MANAGER" -> DEVELOPMENT)
+  raw_title   <- toupper( chr( d$title.raw ) )
+  never_fam   <- ! ceo_word & grepl( never_ceo_pattern(), raw_title )
   finops_fam  <- ! ceo_word & ! never_fam &
-                 grepl( "\\bCFO\\b|CHIEF FINANCIAL|FINANCE|FINANCIAL OFFICER|CONTROLLER|COMPTROLLER|\\bCOO\\b|CHIEF OPERATING|OPERATIONS", title ) &
-                 ! grepl( "TREASURER|SECRETARY", title )
+                 grepl( "\\bCFO\\b|CHIEF FINANCIAL|FINANCE|FINANCIAL OFFICER|CONTROLLER|COMPTROLLER|\\bCOO\\b|CHIEF OPERATING|OPERATIONS", raw_title ) &
+                 ! grepl( "TREASURER|SECRETARY", raw_title )
   # a paid full-time president outside a network (F-047): used only when the
   # input says which filings belong to a network (network.x, 1 or 0; from
   # Schedule R), since inside one a "president" often heads a unit

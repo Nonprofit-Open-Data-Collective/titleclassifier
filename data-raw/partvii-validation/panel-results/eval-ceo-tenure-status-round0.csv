@@ -1,0 +1,25 @@
+run,set,group,ceos,ceo_years,found,year_recall,by
+model 0,development,all,133,673,88.7,81.4,all
+model 0,development,1 year,22,22,68.2,68.2,tenure
+model 0,development,2-3 years,37,90,89.2,78.9,tenure
+model 0,development,4-6 years,34,164,91.2,75,tenure
+model 0,development,7-10 years,29,253,100,85.8,tenure
+model 0,development,11+ years,11,144,90.9,84.7,tenure
+model 0,development,regular,121,586,89.3,83.3,status (CEO-years)
+model 0,development,incoming,54,54,68.5,68.5,status (CEO-years)
+model 0,development,outgoing,26,28,73.1,67.9,status (CEO-years)
+model 0,development,interim,2,2,50,50,status (CEO-years)
+model 0,development,co,2,6,100,83.3,status (CEO-years)
+model 0,development,founder,1,1,100,100,status (CEO-years)
+step 09 now,development,all,133,673,88.7,82,all
+step 09 now,development,1 year,22,22,68.2,68.2,tenure
+step 09 now,development,2-3 years,37,90,89.2,78.9,tenure
+step 09 now,development,4-6 years,34,164,91.2,75,tenure
+step 09 now,development,7-10 years,29,253,100,87.4,tenure
+step 09 now,development,11+ years,11,144,90.9,84.7,tenure
+step 09 now,development,regular,121,586,89.3,84,status (CEO-years)
+step 09 now,development,incoming,54,54,68.5,68.5,status (CEO-years)
+step 09 now,development,outgoing,26,28,73.1,67.9,status (CEO-years)
+step 09 now,development,interim,2,2,50,50,status (CEO-years)
+step 09 now,development,co,2,6,100,83.3,status (CEO-years)
+step 09 now,development,founder,1,1,100,100,status (CEO-years)
