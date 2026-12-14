@@ -161,4 +161,11 @@ for 88.1\%; on 126 held-out filings of the thesaurus's organization types,
 people the model agrees for 92.5\%, and the rules for 82.5\%. On 23,931 people
 from organizations that switch between the forms, labeled by their
 full-990-year role, the model agrees for 95.0\% and the rules for 92.0\%.
+
+On the refinement lab's 2,501 round-1 filings of 2010-2024 (200
+organizations; FINDINGS F-046 to F-051), step 09 names the right chief
+executive for 83.9\% (85.0\% of staffed filings; 93.0\% weighted to the
+panel's population). \code{org.ceo.confidence} rates each pick: high picks are
+right 98.0\% of the time, medium 93.2\%, low 65.8\%. These rules were tuned
+on those labels.
 }

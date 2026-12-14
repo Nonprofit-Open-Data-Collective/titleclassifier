@@ -35,6 +35,7 @@ source repository, run on the NCCS efile tables (release `efile_v2_3`).
 | **Hand-labeled set** | 316 people on 2010-2012 filings (276 on full 990s, 40 on 990-EZs), drawn to over-represent hard cases: paid presidents, board-run organizations, managers. Each was labeled from the whole filing in two independent passes, with disagreements settled by hand | accuracy |
 | **Form switchers** | 23,931 people at organizations that filed a 990-EZ one year and a full 990 the next (or the reverse), matched across years with [synthid](https://github.com/Nonprofit-Open-Data-Collective/synthid). Their full-990 role, decided with the checkboxes, labels their 990-EZ year | accuracy on 990-EZ returns |
 | **CEO label set** | 750 filings from 2019-2023: 150 organizations over five years, in 14 strata chosen where the chief executive is hard to find (unions, clubs, lodges, veterans posts, universities, ministries, fire departments, multi-CEO systems...) plus ordinary charities. Two independent labelers gave every row a role and board role, and named each filing's chief executive; the scores use the rows where they agree | chief executive and board role, by kind of organization |
+| **Refinement-lab panel, round 1** | 2,501 filings from 2010-2024: 200 organizations followed over up to 15 years, drawn from a 15-year panel of organizations matched across years with synthid and weighted to it. Each row was labeled by two independent LLM labelers who saw the organization's whole timeline; disagreements were settled by an adjudicator and the hardest by hand | the current chief executive scores and the confidence bands |
 | **Held-out CEO set** | 126 filings (2021 and 2023) from 64 other organizations of the 8 types the CEO thesaurus covers, labeled the same way. The thesaurus was written before they were labeled; one threshold was adjusted after | the same, on organizations the rules were not written from |
 
 Size bins are total expenses: $0, $1-150k, $150k-1m, $1m-10m, $10m-100m and
@@ -281,6 +282,72 @@ only 14-16 filings:
 * an unpaid religious president of a college;
 * a president who reports one hour a week while a chancellor is listed.
 
+### The chief executive on the 2010-2024 panel
+
+The refinement lab (`data-raw/partvii-validation/`, FINDINGS F-037 to F-051)
+labeled a second, larger CEO set: 2,501 filings from 200 organizations over
+up to 15 years. Each filing's CEO pick is scored as right, a **swap** (the
+wrong person), a **miss** (no CEO named when there is one) or an **extra**
+(a CEO named when there is none, or one too many). **Staffed** filings have
+three or more employees and a full-time paid person.
+
+```{r}
+cr <- rd("eval-step09-round1-ceo.csv")
+c0 <- rd("eval-model0-round1-ceo.csv")
+pick <- function(d, k) d[d$subset == k, ]
+row <- function(lbl, d) data.frame(Filings = lbl, N = big(d$filings), `CEO right` = pct(d$ceo_right),
+  `95% CI` = paste0(formatC(d$ci_lo, format = "f", digits = 1), "-", formatC(d$ci_hi, format = "f", digits = 1)),
+  `Weighted` = pct(d$ceo_right_w), Swaps = d$swap, Misses = d$miss, Extras = d$extra, check.names = FALSE)
+kt(rbind(row("All", pick(cr, "all")), row("Staffed", pick(cr, "staffed")), row("Below the staffed threshold", pick(cr, "below staffed threshold"))))
+```
+
+Step 09 names the right chief executive for
+**`r pct(pick(cr, "all")$ceo_right)` of these filings**
+(`r pct(pick(cr, "staffed")$ceo_right)` of staffed ones), and for
+`r pct(pick(cr, "all")$ceo_right_w)` once weighted to the panel's
+population, where small board-run organizations are common and easy. The
+confidence interval resamples organizations. Before the round-1 changes
+(the never-CEO title families, the paid-president rule and the chair pay
+exemption, F-048 and F-049) the shares were `r pct(pick(c0, "all")$ceo_right)`
+and `r pct(pick(c0, "staffed")$ceo_right)`. Those rules were written from
+these labels, so these shares are optimistic; the panel's held-out
+organizations have not been scored yet.
+
+Precision by the way step 09 found the CEO (`role.ceo`):
+
+```{r}
+cp <- rd("eval-step09-round1-confidence.csv"); cp <- cp[cp$scope == "all", ]
+kt(data.frame(`CEO found by` = cp$ceo_path, Named = big(cp$named), Precision = pct(cp$precision),
+              `Lower 95% bound` = pct(cp$lo95), check.names = FALSE))
+```
+
+```{r}
+bd <- rd("eval-step09-round1-board.csv")
+```
+
+Board seats are found with `r pct(bd$recall)` recall and `r pct(bd$precision)`
+precision, and `r pct(bd$brole_agree)` of seats get the right board role.
+
+**Confidence bands.** `org.ceo.confidence` rates each filing's pick, and
+`org.ceo.review` says why it is not high (F-051). The low band is what
+[ceo_review_queue()](../reference/ceo_review_queue.html) sends for review:
+
+```{r}
+cb <- rd("eval-ceo-confidence-round1.csv")
+kt(data.frame(Band = cb$band, Filings = big(cb$filings), `Share of filings` = pct(cb$share),
+              `CEO right` = pct(cb$right), `Lower 95% bound` = pct(cb$lo95), `Share of errors` = pct(cb$err_share),
+              check.names = FALSE))
+```
+
+The high band (one person holds a CEO title and is the best paid) meets the
+lab's working target of a 96% lower bound. In a pilot, two LLM reviewers given
+60 low-band filings through `ceo_review_queue()` and `ceo_review_prompt()`
+raised the right share among them from 65% to 88%. They were the same family
+of model as the labelers, so that gain awaits a human check.
+
+The 750-filing and held-out sets above were rescored with the current code
+on 2026-12-14; their shares did not change.
+
 ### Stability over time
 
 For the 6,000 organizations followed for five years, people were matched from
@@ -319,4 +386,6 @@ The scripts run in order; each states its inputs at the top.
 | `09-gold-check.R` | accuracy on the hand-labeled set |
 | `18-switch-labels.R`, `20-role-model-ship.R` | the form-switcher test set and the shipped model |
 | `21-performance.R` | the coverage tables and the accuracy breakdowns on this page |
+| `32-lab-panel.R` to `40-round0-score.R`, `43-label-round1.R`, `45-round1-human.R` | the 2010-2024 lab panel, its round-1 labels and scores (`LAB_ROUND=1`) |
+| `46-ceo-rules-test.R` to `49-review-pilot.R` | the round-1 rule tests, never-CEO families, network pilots, confidence bands and review pilot |
 | `24-ceo-sample.R` to `27-ceo-rerun.R` | the CEO label sets (`CEO_SET=ceo-holdout` for the held-out one): sample, blind case files, scores |

@@ -112,6 +112,10 @@ reference:
   contents:
   - predict_roles
   - role_model_features
+- title: CEO review
+  desc: Send step 09's low-confidence CEO picks to a reviewer (a person or a language model) and apply the answers.
+  contents:
+  - ceo_review_queue
 - title: Organization types
   desc: The organization type each filing is matched on by the CEO thesaurus in step 09.
   contents:

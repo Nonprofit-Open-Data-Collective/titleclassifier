@@ -193,8 +193,20 @@ These thresholds keep token pay from making a leader:
   least $25,000. When hours are reported, they must be at least 5 a week,
   unless the person is a president: pay for a seat held an hour a week is a
   stipend, or pay from a related organization.
-* **Board chair pattern.** A paid board chair with the trustee box who works
-  under 25 hours a week is not imputed as CEO.
+* **Board chair pattern.** A paid president or chair with the trustee box
+  who works under 25 hours a week is not imputed as CEO, unless they are the
+  filing's best-paid person at $100,000 or more: that is a salaried president
+  reporting board hours.
+* **Never-CEO title families.** Physicians, nurses and other clinicians,
+  medical directors, counsel, academics, IT, HR, marketing and development
+  staff are never imputed CEO from pay, however well paid, unless the title
+  also names a chief-executive job. Finance and operations titles (CFO, COO,
+  controller) are imputed only when no one else qualifies.
+* **Paid president outside a network.** When the input says the
+  organization is in no Schedule R network (`network.x = 0`, or
+  `network.role = "singleton"`), the best-paid full-time president is the
+  imputed CEO. Inside a network a president often heads a unit under the
+  system CEO, so the rule is not used there.
 * **Stipend rule.** A board title held under 10 hours a week for under
   $25,000 is a board seat, with or without the officer box. On a 990-EZ the
   same holds for a board title paid a small fee. When the 990-EZ model names
@@ -287,10 +299,42 @@ a paid chancellor, raised the 750-filing share to 88.1%
 | `org.leadership` | per filing: designated, thesaurus, imputed, model, board_governed, no_paid |
 | `org.type` | per filing: veterans, fraternal, union, club, coop, trust, cemetery, university, ministry, fire, orchestra, or NA |
 | `org.type.source` | supplied, codes, inferred, or none |
+| `org.ceo.parttime`, `org.volunteer`, `org.leader.parttime`, `org.board.parttime` | per filing: part-time leadership flags; they change no role |
+| `org.network.review` | per filing: TRUE for a network member or intermediate (needs the `network.role` input), else FALSE, or NA |
+| `org.ceo.confidence` | per filing: high, medium or low trust in the CEO pick |
+| `org.ceo.review` | per filing: why the pick is not rated high |
 
 The crosswalk's own `emp.level` and `board.role` are kept: `role.final` is the
 resolved answer, the crosswalk columns the title-only default.
 [Taxonomy](taxonomy.html#roles) defines each value.
+
+## Confidence and review
+
+Each filing's CEO pick is rated in `org.ceo.confidence`. On 2,501 hand-checked
+filings of 2010-2024, **high** picks (one person holds a CEO title and is the
+best paid) are right 98% of the time; **medium** picks (a clear pay-based
+pick or a CEO title outside a network, or no paid people) 93%; **low** picks
+(several CEOs, pay-based picks in a network, paid staff but no CEO found,
+990-EZ model picks, network members) 66%. The low band holds 44% of filings
+and 85% of the errors.
+
+Two optional inputs sharpen the rating and the rules: `network.x` (1 when
+the organization is in a Schedule R network, 0 when not) and `network.role`
+(its place in the network from the networked990 package: apex,
+intermediate, member, peer or singleton).
+
+The low band can be sent for a second look, by a person or a language model:
+
+```{r, eval = FALSE}
+r <- partvii |> ... |> conditional_logic()
+q <- ceo_review_queue(r)                    # one text case per low-band filing
+writeLines(c(ceo_review_prompt(), "", q$case[1:30]), "batch-1.txt")
+# ... a reviewer answers with object.id,ceo_person_ids,confidence,note
+r <- apply_ceo_review(r, "answers-1.csv")
+```
+
+See [Performance](performance.html#the-chief-executive-on-the-2010-2024-panel)
+for the scores.
 
 ## Assets
 
