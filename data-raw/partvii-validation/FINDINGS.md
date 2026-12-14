@@ -2692,3 +2692,54 @@ filings; notes are in `PARTVII/n990-pilot/NOTES.md`.
 
 - **Regression check.** The demo reference gains the column, which is NA
   throughout; the 118 existing columns are unchanged (md5 `6cffa501…`).
+
+### F-051 CEO confidence bands and the review queue
+
+**Bands.** Step 09 now rates each filing's CEO pick in
+`org.ceo.confidence` and says why in `org.ceo.review`. The bands are
+measured on the 2,501 round-1 filings; `49-review-pilot.R`, file
+`panel-results/eval-ceo-confidence-round1.csv`.
+
+| Band | Rule | Filings | CEO right (lo95) | Share of errors |
+|---|---|---|---|---|
+| high | One person holds a CEO title and is the best paid. The filing is not a network member. | 604 (24%) | 98.0% (96.6; org-cluster 95.8–99.4) | 3% |
+| medium | No paid people; a clear pay-based pick outside a network; or a CEO title not best paid, outside a network | 790 (32%) | 93.2% (91.2) | 12% |
+| low | Everything else: several CEOs, pay-based picks in a network or with a close second, paid staff but no CEO found, 990-EZ model picks, network members | 1,107 (44%) | 65.8% (62.9) | 85% |
+
+- **The high band meets the 96% bar.** It is the first group to reach the
+  working target of a 96% lower bound.
+- **Tuned on the same labels.** The bands were set on the same round-1 labels
+  they are measured on; the holdout has not been scored.
+
+**Review queue.** The new functions are in `R/10-ceo-review.R`:
+- `ceo_review_queue()` writes one text case per filing (roster, title, hours,
+  pay, boxes, current role).
+- `ceo_review_prompt()` gives the reviewer instructions, condensed from the
+  labeling guide.
+- `apply_ceo_review()` reads back the reviewer's answers
+  (`object.id,ceo_person_ids,confidence,note`).
+- The package calls no model itself.
+
+**Pilot.** Two LLM reviewer agents reviewed 60 low-band round-1 filings,
+spread across the band's 7 reasons. They saw only the cases, not the labels.
+
+| | Right | Loss / 100 filings |
+|---|---|---|
+| Step 09 | 39 of 60 (65%) | 68.3 |
+| After review | 53 of 60 (88%) | 28.3 |
+
+- **Changes:** 17 filings were fixed, and 3 that were right were broken.
+- **Reviewer confidence:** answers marked high were right 23 of 23 times;
+  medium 25 of 29; low 4 of 7.
+- **By reason:**
+  - The review fixed every "several CEOs" and "network member" filing in the
+    sample.
+  - It did not help the 990-EZ model picks (6 of 10 before and after).
+- **Bad id:** one answer gave a wrong `object.id`. It was skipped with a
+  warning, and the filing kept step 09's pick.
+
+**Caveat on the pilot.** The labels were made by LLM labelers who saw each
+organization's whole 15-year timeline. The reviewers saw one year, and they
+were the same family of model. Agreement can therefore partly reflect shared
+judgment rather than correctness. A human check of a sample of the reviewed
+filings would settle this.

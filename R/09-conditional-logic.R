@@ -135,6 +135,14 @@ conditional_logic <- function(comp.data)
 #'       member or intermediate, so the CEO pick deserves less trust (a
 #'       system executive and a local head are easily confused); FALSE for
 #'       another role; NA without `network.role`}
+#'     \item{org.ceo.confidence}{per filing: high, medium or low trust in the
+#'       CEO pick (F-051). High: one person holds a CEO title and is the best
+#'       paid (98% right on the round-1 labels). Medium: a CEO title not best
+#'       paid outside a network, a clear pay-based pick outside a network, or
+#'       no paid people (89-95%). Low: everything else (41-79%), including
+#'       every network member when `network.role` is given. See
+#'       [ceo_review_queue()]}
+#'     \item{org.ceo.review}{per filing: why the band is not high, NA when it is}
 #'     \item{org.board.parttime}{per filing: no board seat other than the CEO
 #'       works over 20 hours a week}
 #'   }
@@ -507,6 +515,39 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
                                        if( is.na( r ) ) NA else r %in% c( "member", "intermediate" ) } ),
            by = object.id ]
 
+  # ---- 7. confidence in the filing's CEO pick (F-051) ------------------------------
+  # Bands from the round-1 labels (2,501 filings): high when one person holds
+  # a CEO title and is the best paid (98% right); medium for a clear pick or a
+  # filing with no paid people (89-95%); low for co-CEOs, pay-based picks in a
+  # network or with a close second, paid staff with no CEO found, 990-EZ model
+  # picks and network members (41-79%). Low-band filings are the ones
+  # ceo_review_queue() sends for review.
+  cf <- p[ , {
+    ci   <- which( role.final == "CEO" )
+    lead <- org.leadership[1]
+    netw <- .network[1] %in% 1
+    memb <- isTRUE( nr$org.network.review[ match( object.id[1], nr$object.id ) ] )
+    topc <- max( c( 0, .p_comp ) )
+    top  <- length(ci) > 0 && any( .p_comp[ci] >= topc & .p_comp[ci] > 0 )
+    ft   <- length(ci) > 0 && any( .p_hrs[ci] >= 35 )
+    sec  <- if( length(ci) == 1 && .p_comp[ci] > 0 )
+              max( c( 0, .p_comp[ -ci ][ role.final[ -ci ] != "BOARD" ] ) ) / .p_comp[ci] else NA_real_
+    band <- "low"; why <- NA_character_
+    if( memb )                                           why <- "network member: system and local heads are easily confused"
+    else if( lead == "designated" && length(ci) == 1 && top ) band <- "high"
+    else if( lead == "designated" && length(ci) == 1 && ! netw ) { band <- "medium"; why <- "CEO title, not the best paid" }
+    else if( lead == "designated" && length(ci) == 1 )   why <- "CEO title, not the best paid, in a network"
+    else if( lead == "designated" )                      why <- "several CEOs"
+    else if( lead == "no_paid" )                         { band <- "medium"; why <- "no paid people" }
+    else if( lead == "imputed" && ! netw && top && ft && ( is.na(sec) | sec <= 0.8 ) )
+                                                         { band <- "medium"; why <- "CEO inferred from pay" }
+    else if( lead == "imputed" && netw )                 why <- "CEO inferred from pay, in a network"
+    else if( lead == "imputed" )                         why <- "CEO inferred from pay: not clearly the top full-time person"
+    else if( lead == "board_governed" )                  why <- "paid people but no CEO found"
+    else                                                 why <- paste0( "CEO from the ", lead, " path" )
+    .( org.ceo.confidence = band, org.ceo.review = why )
+  }, by = object.id ]
+
   # ---- map back onto every row ---------------------------------------------------
   out <- merge( d[ , .( .row, object.id, person.id, role.position, role.source = .src,
                         role.primary = .primary ) ],
@@ -518,12 +559,14 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
                                    org.leader.parttime = i.org.leader.parttime,
                                    org.board.parttime = i.org.board.parttime ) ]
   out[ nr, on = "object.id", org.network.review := i.org.network.review ]
+  out[ cf, on = "object.id", `:=`( org.ceo.confidence = i.org.ceo.confidence, org.ceo.review = i.org.ceo.review ) ]
 
   res <- as.data.frame( comp.data )
   for( v in c( "role.position", "role.final", "role.board", "role.ceo",
                "role.source", "role.method", "role.primary", "org.leadership",
                "org.type", "org.type.source", "org.ceo.parttime", "org.volunteer",
-               "org.leader.parttime", "org.board.parttime", "org.network.review" ) )
+               "org.leader.parttime", "org.board.parttime", "org.network.review",
+               "org.ceo.confidence", "org.ceo.review" ) )
   { res[[v]] <- out[[v]] }
 
   if( diagnostics )

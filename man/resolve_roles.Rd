@@ -40,6 +40,14 @@ volunteer organization}
 member or intermediate, so the CEO pick deserves less trust (a
 system executive and a local head are easily confused); FALSE for
 another role; NA without \code{network.role}}
+\item{org.ceo.confidence}{per filing: high, medium or low trust in the
+CEO pick (F-051). High: one person holds a CEO title and is the best
+paid (98\% right on the round-1 labels). Medium: a CEO title not best
+paid outside a network, a clear pay-based pick outside a network, or
+no paid people (89-95\%). Low: everything else (41-79\%), including
+every network member when \code{network.role} is given. See
+\code{\link[=ceo_review_queue]{ceo_review_queue()}}}
+\item{org.ceo.review}{per filing: why the band is not high, NA when it is}
 \item{org.board.parttime}{per filing: no board seat other than the CEO
 works over 20 hours a week}
 }

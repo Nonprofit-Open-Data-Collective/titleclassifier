@@ -228,3 +228,25 @@ test_that("network position flags member filings for review (F-050)", {
   b <- d[d$object.id == "A", ]; b$network.role <- "intermediate"
   expect_equal(resolve_roles(b, use_model = FALSE)$role.final, resolve_roles(d[d$object.id == "A", ], use_model = FALSE)$role.final)
 })
+
+test_that("the CEO pick carries a confidence band, and review round-trips (F-051)", {
+  r <- resolve_roles(d, use_model = FALSE)
+  expect_true(all(r$org.ceo.confidence %in% c("high", "medium", "low")))
+  expect_true(all(is.na(r$org.ceo.review[r$org.ceo.confidence == "high"])))
+  expect_true(all(!is.na(r$org.ceo.review[r$org.ceo.confidence != "high"])))
+  q <- ceo_review_queue(r, bands = c("high", "medium", "low"))
+  expect_equal(nrow(q), length(unique(r$object.id)))
+  expect_match(q$case[1], "person_id \\| name")
+  expect_match(ceo_review_prompt(), "object.id,ceo_person_ids")
+  # name someone else as CEO of filing A
+  a <- r[r$object.id == "A" & r$role.primary, ]
+  other <- setdiff(a$person.id, a$person.id[a$role.final == "CEO"])[1]
+  rv <- apply_ceo_review(r, data.frame(object.id = "A", ceo_person_ids = other, note = "test"))
+  ra <- rv[rv$object.id == "A", ]
+  expect_equal(unique(ra$person.id[ra$role.final == "CEO"]), other)
+  expect_true(all(ra$org.ceo.confidence == "reviewed"))
+  expect_warning(apply_ceo_review(r, data.frame(object.id = "A", ceo_person_ids = "nobody")), "skipped")
+  # NONE removes every CEO
+  rn <- apply_ceo_review(r, data.frame(object.id = "A", ceo_person_ids = "NONE"))
+  expect_false(any(rn$role.final[rn$object.id == "A"] == "CEO"))
+})
