@@ -2905,3 +2905,126 @@ medium to low are 53% right.
 
 Demo: CEO picks are unchanged; only confidence bands and their reasons
 shift. Reference md5 `fbc691ecbdc56d238e6df1150a4a4b5d`.
+
+### F-054 What the low-confidence filings need (diagnosis, no rule changes)
+
+**Data.** Round 1, development organizations, step 09 as of F-053.
+- The low band has 1,115 filings, 367 errors and 82% of the weighted loss.
+- By reason:
+
+| Reason | Filings | Right | Loss | Error |
+|---|---|---|---|---|
+| Paid people, no CEO found | 316 | 65% | 330 | 110 misses |
+| CEO inferred from pay, in a network | 284 | 72% | 308 | 57 swaps |
+| Several CEOs | 147 | 48% | 89 | 74 extras |
+| Network member | 113 | 67% | 91 | |
+| CEO title not best paid, in a network | 134 | 82% | 92 | |
+
+**Features probed.**
+- **Related-organization pay and hours** (`dtk.comp.rltd`,
+  `dtk.hours.rltd`, already in the data) barely separate a wrong pick from
+  the true CEO in network swaps:
+  - related pay above own pay: 45% of wrong picks, 58% of true CEOs;
+  - the officer box: 51% of wrong picks, 75% of true CEOs.
+  - In a health system the system executives and the local head are all
+    paid mostly by related organizations.
+- **Cross-year continuity** (EMP_ID) is the strongest new signal.
+  - Coverage: 169 low filings list a person whom step 09 names CEO with high
+    or medium confidence in an adjacent year.
+  - Precision: that person is the labeled CEO in 92% of them.
+  - Gain: of the 38 such filings step 09 gets wrong, 31 would be fixed.
+- **The missed CEOs are paid presidents at board hours.**
+  - 122 of the 127 work under 25 hours.
+  - 112 of them earn under $100k, and 80 are the best paid in the filing.
+  - Organization types: 501(c)(3) 74, (c)(5) 33.
+  - The chair pattern's $100k exemption (F-049) keeps them on the board.
+- **Several CEOs are mostly subsidiary heads on a parent's filing.** Examples
+  are "SVP - CEO OF NORTH" and "MARKET PRESIDENT", or several program
+  EXECUTIVE DIRECTORs. The labels make the filer's own head the only CEO.
+  These are a definition question as much as a rule question.
+
+### F-055 Cross-year continuity and network features
+
+**Data.** Rounds 0 and 1, development organizations (360 organizations,
+3,737 filings), step 09 as of F-053. Script: `51-network-features.R`.
+
+**Continuity as a pick rule does not work.** An *anchor* is a person step 09
+names CEO with high or medium confidence in a year. Every variant tested:
+
+| Rule (low band unless noted) | Filings changed | Fixed | Broken |
+|---|---|---|---|
+| Neighbor-year anchor becomes the sole CEO | 163 | 24 | 41 |
+| Only when the anchor is listed in the year before and after | 11 | 2 | 1 |
+| Add the anchor, keep the current picks | 170 | 5 | 8 |
+| Replace only pay-based (imputed or model) picks | 44 | 3 | 3 |
+| Prune co-CEOs who are not anchors (window 1 to 3) | 62–73 | 18–26 | 29–37 |
+
+The broken filings are changeover and co-CEO years: the labels name two
+CEOs and the anchor is one of them. The 92% precision in F-054 counted only
+whether the anchor was a labeled CEO, not whether replacing the pick would
+break a correct second CEO.
+
+**Continuity as a confidence signal works.** Window of 2 years:
+
+| Band | Signal | Filings | Right |
+|---|---|---|---|
+| Low | the sole pick is a neighbor-year anchor | 122 | 91.8% |
+| Low | a neighbor-year anchor is listed, not picked | 42 | 40.5% |
+| Medium | a neighbor-year anchor is listed, not picked | 37 | 37.8% |
+
+**New function `ceo_panel_continuity()`** (`R/11-panel-continuity.R`):
+- confirmed low picks move to medium;
+- contradicted picks move to low;
+- `org.ceo.neighbor` names the anchor for the reviewer;
+- the CEO picks never change.
+
+| Band | Round 1 before → after | Round 0 before → after | Holdout (40 orgs) before → after |
+|---|---|---|---|
+| High | 582 at 98.1% → 567 at 98.2% (lo95 96.8) | 98.1% → 99.2% | 100% → 100% |
+| Medium | 804 at 93.7% → 866 at 95.5% (lo95 93.9) | 89.2% → 91.1% | 90.6% → 89.9% |
+| Low | 1,115 at 67.1% → 1,068 at 64.4% | 74.5% → 69.0% | 54.2% → 53.7% |
+
+On the holdout, 11 filings move; that is too few to judge.
+
+**Network features** (`eval-network-features-*.csv`).
+- **Tier A, every year,** comes from the filing itself and Schedule R
+  Part II:
+  - related-organization pay as a share of the roster's pay, overall, for
+    staff and for the board;
+  - people shared with related organizations (related pay or hours), staff
+    and board separately;
+  - whether the best-paid person is paid mostly by related organizations;
+  - Schedule R position: a parent that controls others, related and
+    controlled elsewhere, related without control, or no Schedule R.
+- **Tier B, 2022-23 only,** comes from the networked990 pilot: constellation
+  role, and per person system executive or top executive.
+
+| Feature (filing level, all bands) | Filings | Right | Loss per 100 |
+|---|---|---|---|
+| No Schedule R | 2,644 | 88.7% | 30 |
+| Parent (controls others) | 365 | 68.8% | 107 |
+| Related, no control | 557 | 78.1% | 58 |
+| Related, controlled elsewhere | 171 | 78.4% | 52 |
+| 4+ paid people shared with related orgs | 462 | 58.9% | 126 |
+| Half or more of the board shared | 536 | 67.4% | 91 |
+| Related pay 75%+ of the roster's pay | 474 | 65.2% | 104 |
+| networked990 intermediate | 48 | 52.1% | 131 |
+
+- **The hardest filings are parents, not subsidiaries.** A parent's roster
+  carries the system executives and the heads of its subsidiaries.
+- **At the person level, related pay does not separate the true CEO** from
+  the wrongly named one: 30% and 34% of pay. The officer box (87% of
+  true CEOs named correctly, 64% of those missed, 49% of wrong picks) and
+  full-time hours do.
+- **In parent filings, the true CEO is rarely the top earner** on the
+  filer's own pay (11%). The pay is booked at the system.
+- **These features are better at routing filings than at picking.** They
+  mark where the definitions are unclear (101 of 360 organizations,
+  1,138 filings).
+- **A qualified CEO title** ("PRESIDENT, PROVIDENCE HOSPITAL", "SVP - CEO OF
+  NORTH") in a network filing is the labeled CEO about half the time. The
+  qualifier helps only if it is matched against the filer's own name and
+  its Schedule R related organizations.
+
+**Network CEO definitions** are proposed in `NETWORK-CEO-DEFINITIONS.md`
+for a labeling decision.

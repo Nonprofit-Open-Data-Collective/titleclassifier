@@ -1,0 +1,47 @@
+level,filings,orgs,right,lo95,loss_per_100,swap,miss,extra,feature,scope
+controls others (parent),365,42,68.8,63.8,106.8,59,20,35,sr_position,all bands
+no schedule R,2644,323,88.7,87.4,30.1,42,164,93,sr_position,all bands
+"related, controlled elsewhere",171,34,78.4,71.6,52,6,14,17,sr_position,all bands
+"related, no control",557,68,78.1,74.5,57.5,40,19,63,sr_position,all bands
+controls others (parent),249,36,59,52.8,137.3,50,20,32,sr_position,low band
+no schedule R,571,141,70.4,66.5,69.9,21,73,75,sr_position,low band
+"related, controlled elsewhere",132,30,75,67,59.8,6,11,16,sr_position,low band
+"related, no control",383,61,68.9,64.1,81.7,39,19,61,sr_position,low band
+none,2991,323,89.3,88.1,28.1,50,160,110,rel_pay_bin,all bands
+under 25%,64,13,68.8,56.6,137.5,17,0,3,rel_pay_bin,all bands
+25-75%,208,31,67.8,61.2,84.1,25,4,38,rel_pay_bin,all bands
+75%+,474,53,65.2,60.8,103.6,55,53,57,rel_pay_bin,all bands
+none,715,152,73.4,70.1,62.7,29,71,90,rel_pay_bin,low band
+under 25%,57,10,64.9,51.9,154.4,17,0,3,rel_pay_bin,low band
+25-75%,175,30,68,60.8,73.1,16,4,36,rel_pay_bin,low band
+75%+,388,49,59.5,54.6,120.9,54,48,55,rel_pay_bin,low band
+0,2897,320,89,87.8,29.1,48,165,107,shared_staff_bin,all bands
+1,134,33,88.1,81.5,34.3,4,7,5,shared_staff_bin,all bands
+2-3,244,50,81.1,75.8,50.8,10,19,17,shared_staff_bin,all bands
+4+,462,62,58.9,54.3,126,85,26,79,shared_staff_bin,all bands
+0,684,149,73,69.5,63.6,27,71,87,shared_staff_bin,low band
+1,74,23,78.4,67.7,62.2,4,7,5,shared_staff_bin,low band
+2-3,174,46,73.6,66.6,71.3,10,19,17,shared_staff_bin,low band
+4+,403,55,56.3,51.4,131,75,26,75,shared_staff_bin,low band
+none,2927,325,88.9,87.7,29.9,56,162,108,shared_board_bin,all bands
+under half,274,47,74.1,68.6,84.3,34,12,25,shared_board_bin,all bands
+half+,536,65,67.4,63.3,91.2,57,43,75,shared_board_bin,all bands
+none,704,156,71.9,68.4,69.9,37,73,88,shared_board_bin,low band
+under half,204,35,72.1,65.5,83.8,25,7,25,shared_board_bin,low band
+half+,427,55,60.7,55.9,110.1,54,43,71,shared_board_bin,low band
+FALSE,3094,333,88.6,87.5,31,72,160,120,top_paid_by_rel,all bands
+TRUE,643,65,65.8,62,98.6,75,57,88,top_paid_by_rel,all bands
+FALSE,806,162,72.5,69.3,70.5,51,71,100,top_paid_by_rel,low band
+TRUE,529,61,62,57.8,106.8,65,52,84,top_paid_by_rel,low band
+apex,37,19,89.2,75.3,32.4,2,0,2,net_role,all bands
+intermediate,48,24,52.1,38.3,131.2,8,4,11,net_role,all bands
+member,83,45,77.1,67,47,2,6,11,net_role,all bands
+peer,6,4,100,61,0,0,0,0,net_role,all bands
+singleton,423,221,87.2,83.7,33.1,10,23,21,net_role,all bands
+,3140,356,85,83.7,42.7,125,184,163,net_role,all bands
+apex,12,7,66.7,39.1,100,2,0,2,net_role,low band
+intermediate,48,24,52.1,38.3,131.2,8,4,11,net_role,low band
+member,83,45,77.1,67,47,2,6,11,net_role,low band
+peer,4,3,100,51,0,0,0,0,net_role,low band
+singleton,99,60,69.7,60,70.7,5,10,15,net_role,low band
+,1089,185,68.1,65.3,87.1,99,103,145,net_role,low band

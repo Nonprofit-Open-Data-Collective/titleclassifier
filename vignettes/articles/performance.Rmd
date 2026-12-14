@@ -284,7 +284,7 @@ only 14-16 filings:
 
 ### The chief executive on the 2010-2024 panel
 
-The refinement lab (`data-raw/partvii-validation/`, FINDINGS F-037 to F-053)
+The refinement lab (`data-raw/partvii-validation/`, FINDINGS F-037 to F-055)
 labeled a second, larger CEO set: 2,501 filings from 200 organizations over
 up to 15 years. Each filing's CEO pick is scored as right, a **swap** (the
 wrong person), a **miss** (no CEO named when there is one) or an **extra**
@@ -386,6 +386,20 @@ lab's working target of a 96% lower bound. In a pilot, two LLM reviewers given
 raised the right share among them from 65% to 88%. They were the same family
 of model as the labelers, so that gain awaits a human check.
 
+**Neighboring years.** With several years of an organization's filings and a
+person key that follows people across years (synthid's `EMP_ID`),
+[ceo_panel_continuity()](../reference/ceo_panel_continuity.html) checks each
+pick against the confident CEOs of the two years before and after (F-055).
+- **Confirmed.** A low pick confirmed by a neighboring year moves to medium.
+  These were right 92% of the time.
+- **Contradicted.** A pick that passes over a neighboring year's CEO listed in
+  the filing moves to low. These were right about 40% of the time.
+
+On the round-1 labels this lifts the medium band from 93.7% to 95.5% and the
+high band to 98.2%. It never changes a pick: used to pick, continuity broke
+more filings than it fixed, because in changeover and co-CEO years the
+neighboring year's CEO is often one of two real CEOs.
+
 The 750-filing and held-out sets above were rescored with the current code
 on 2026-12-14; their shares did not change.
 
@@ -428,6 +442,7 @@ The scripts run in order; each states its inputs at the top.
 | `18-switch-labels.R`, `20-role-model-ship.R` | the form-switcher test set and the shipped model |
 | `21-performance.R` | the coverage tables and the accuracy breakdowns on this page |
 | `32-lab-panel.R` to `40-round0-score.R`, `43-label-round1.R`, `45-round1-human.R` | the 2010-2024 lab panel, its round-1 labels and scores (`LAB_ROUND=1`) |
+| `51-network-features.R` | network features (shared pay and people, Schedule R position, networked990) and continuity tests |
 | `50-panel-rescore.R` | the current step 09 on each round, the holdout, CEOs per organization, tenure and status |
 | `46-ceo-rules-test.R` to `49-review-pilot.R` | the round-1 rule tests, never-CEO families, network pilots, confidence bands and review pilot |
 | `24-ceo-sample.R` to `27-ceo-rerun.R` | the CEO label sets (`CEO_SET=ceo-holdout` for the held-out one): sample, blind case files, scores |
