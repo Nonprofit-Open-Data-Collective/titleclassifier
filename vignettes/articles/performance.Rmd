@@ -284,7 +284,7 @@ only 14-16 filings:
 
 ### The chief executive on the 2010-2024 panel
 
-The refinement lab (`data-raw/partvii-validation/`, FINDINGS F-037 to F-055)
+The refinement lab (`data-raw/partvii-validation/`, FINDINGS F-037 to F-060)
 labeled a second, larger CEO set: 2,501 filings from 200 organizations over
 up to 15 years. Each filing's CEO pick is scored as right, a **swap** (the
 wrong person), a **miss** (no CEO named when there is one) or an **extra**
@@ -400,6 +400,65 @@ high band to 98.2%. It never changes a pick: used to pick, continuity broke
 more filings than it fixed, because in changeover and co-CEO years the
 neighboring year's CEO is often one of two real CEOs.
 
+**The CEO ranker.** [ceo_rerank()](../reference/ceo_rerank.html) is a second
+pass over the low band (F-059, F-060). It does not use step 09's rules. A
+boosted model ranks the people within each filing, and a second model gives
+the chance that the filing has a CEO at all. It picks the top person when that
+chance is at least 0.2, and adds a second CEO when it is at least 0.9. Its
+picks are marked `role.ceo = "ranker"` and stay in the low band, so they still
+go to review. Filings in the medium and high bands are not changed.
+
+Out of fold on the 3,737 development filings of rounds 0 and 1 (five folds by
+organization, thresholds chosen inside each fold; network labels after the
+consistency pass):
+
+```{r}
+ro <- rd("eval-ceo-ranker-oof.csv")
+ro <- merge(ro[ro$model == "step 09", ], ro[ro$model == "router", ], by = c("band", "filings"), suffixes = c("", ".r"))
+ro <- ro[order(match(ro$band, c("high", "medium", "low", "all"))), ]
+ro$band <- c(high = "High", medium = "Medium", low = "Low", all = "All filings")[ro$band]
+kt(data.frame(Band = ro$band, Filings = big(ro$filings),
+              `Step 09: right` = pct(ro$right), `With the ranker: right` = pct(ro$right.r),
+              `Swaps` = paste(ro$swap, "→", ro$swap.r), `Misses` = paste(ro$miss, "→", ro$miss.r),
+              `Extras` = paste(ro$extra, "→", ro$extra.r),
+              `CEO named, board-run` = paste(ro$board_run, "→", ro$board_run.r), check.names = FALSE))
+```
+
+```{r}
+lo <- ro[ro$band == "Low", ]; al <- ro[ro$band == "All filings", ]
+```
+
+In the low band the right share rises from `r pct(lo$right)` to
+**`r pct(lo$right.r)`**, and over all filings from `r pct(al$right)` to
+**`r pct(al$right.r)`**. Most of the gain is in misses (no CEO named when the
+labels name one) and extras (a second CEO named beside the right one). The
+cost is in the last column: filings the labels call board-run, where a CEO is
+named, rise from `r lo$board_run` to `r lo$board_run.r` in the low band. The
+lab weighs these lightly (0.1, against 5 for a swap). The low band stays below
+the 96% target, so its filings still go to review.
+
+```{r}
+hb <- rd("eval-model0-round0-ceo-holdout-only-people-current-consensus-network.csv"); hb <- hb[hb$subset == "all", ]
+ha <- rd("eval-model0-round0-ceo-holdout-only-people-rerank-consensus-network.csv"); ha <- ha[ha$subset == "all", ]
+hp <- rd("eval-model0-round0-confidence-holdout-only-people-rerank-consensus-network.csv")
+hp <- hp[hp$scope == "all" & hp$ceo_path == "ranker", ]
+```
+
+On the locked holdout (the same 40 organizations as above, scored once,
+with the network labels):
+
+```{r}
+hr <- function(lbl, d) data.frame(Run = lbl, Filings = d$filings, `CEO right` = pct(d$ceo_right),
+  `95% CI` = paste0(d$ci_lo, "-", d$ci_hi), Swaps = d$swap, Misses = d$miss, Extras = d$extra, check.names = FALSE)
+kt(rbind(hr("Step 09 with continuity", hb), hr("... then the ranker", ha)))
+```
+
+The ranker raises the holdout from `r pct(hb$ceo_right)` to
+**`r pct(ha$ceo_right)`**: swaps fall from `r hb$swap` to `r ha$swap` and
+misses from `r hb$miss` to `r ha$miss`. The ranker's own picks were right
+`r hp$correct` times in `r hp$named`. The holdout is small (40 organizations),
+so the confidence intervals overlap.
+
 The 750-filing and held-out sets above were rescored with the current code
 on 2026-12-14; their shares did not change.
 
@@ -442,6 +501,7 @@ The scripts run in order; each states its inputs at the top.
 | `18-switch-labels.R`, `20-role-model-ship.R` | the form-switcher test set and the shipped model |
 | `21-performance.R` | the coverage tables and the accuracy breakdowns on this page |
 | `32-lab-panel.R` to `40-round0-score.R`, `43-label-round1.R`, `45-round1-human.R` | the 2010-2024 lab panel, its round-1 labels and scores (`LAB_ROUND=1`) |
+| `53-lab-low-band.R` to `56-ceo-ranker-ship.R` | the low-band lab, the cross-organization person link and the shipped CEO ranker (out-of-fold scores) |
 | `51-network-features.R` | network features (shared pay and people, Schedule R position, networked990) and continuity tests |
 | `50-panel-rescore.R` | the current step 09 on each round, the holdout, CEOs per organization, tenure and status |
 | `46-ceo-rules-test.R` to `49-review-pilot.R` | the round-1 rule tests, never-CEO families, network pilots, confidence bands and review pilot |

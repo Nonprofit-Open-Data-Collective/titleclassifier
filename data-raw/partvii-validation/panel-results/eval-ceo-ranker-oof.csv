@@ -1,0 +1,9 @@
+band,filings,right,swap,miss,extra,board_run,loss_per_100,model
+high,817,98.9,9,0,0,0,5.5,step 09
+medium,1687,94.5,18,72,0,3,18.2,step 09
+low,1233,68,121,133,91,50,89.2,step 09
+all,3737,86.7,148,205,91,53,38.8,step 09
+high,817,98.9,9,0,0,0,5.5,router
+medium,1687,94.5,18,72,0,3,18.2,router
+low,1233,83.1,99,36,1,72,49.6,router
+all,3737,91.7,126,108,1,75,25.8,router

@@ -69,6 +69,7 @@ res <- rbind(lab_score(e9, "band")[, model := "step 09"], lab_score(e9)[, `:=`(m
              lab_score(er, "band")[, model := "router"], lab_score(er)[, `:=`(model = "router", band = "all")])
 cat("\n== out of fold, development filings (rounds 0+1) ==\n"); print(res[order(band, model)])
 fwrite(res, file.path(LAB, "SHIP-OOF.csv"))
+fwrite(res, "data-raw/partvii-validation/panel-results/eval-ceo-ranker-oof.csv")   # the Performance article reads this copy
 
 # ---- 2. ship ---------------------------------------------------------------------
 th <- tune(K[band == "low"])
