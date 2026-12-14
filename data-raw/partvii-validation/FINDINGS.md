@@ -2076,3 +2076,222 @@ labeled.
   evidence and the role model's class probabilities as `diag.*` columns.
   `predict_roles(prob = TRUE)` returns the probabilities. The regression check
   passes, and the roles are identical with and without the switch.
+
+### F-042 Round-0 labels: 200 whole timelines, and model 0 on them (done)
+
+`38-round0-cases.R` writes blind case files for the 200 round-0 timelines
+(F-041): one row per Part VII line, every year, 16,050 rows in 57 batches.
+`39-round0-compare.R` runs the tiered review, and `40-round0-score.R` scores
+a model against the result. The labeling workspace is
+`PARTVII_DIR/round0-labeling/`, and the outputs are in `PARTVII_DIR/round0/`:
+`consensus.csv`, `human-queue.csv` and `human-queue-by-org.csv`.
+
+**Tiered review:**
+- **Tier 1:** two blind labelers, A (Opus 5.5) and B (Sonnet 5.5), each
+  label every row from the F-031 guide.
+- **Tier 2:** an Opus adjudicator decides the rows where A and B differ, or
+  where either was low-confidence. It sees both labels and the case file,
+  never step 09.
+- **Tier 3:** rows the adjudicator could not settle from the guide go to a
+  human. The human's policy decisions are in `41-round0-human.R`, which
+  writes `round0-labeling/adjudication/human-decisions.csv`; `assemble`
+  applies it last.
+- **Cost:** 34 tier-1 runs and 13 tier-2 runs, about 7M subagent tokens in all.
+  Wall time was under an hour.
+
+Before the human decisions, tier 1 held 15,524 rows (96.7%), tier 2 393
+(2.4%) and tier 3 133 (0.8%). The decisions also relabel 51 settled rows that
+the revised CEO rule changes (tier 4), so the final split is:
+
+| | Rows | % |
+|---|---|---|
+| Tier 1: A and B agree on role, board role and CEO flag | 15,486 | 96.5 |
+| Tier 2: settled by the adjudicator | 380 | 2.4 |
+| Tier 3: settled by the human | 133 | 0.8 |
+| Tier 4: tier 1-2 rows relabeled by the human's policy | 51 | 0.3 |
+
+**Agreement between A and B:**
+- 98.4% on role, 98.7% on board role and 99.4% on the CEO flag.
+- 94.9% of filings have the same set of CEOs.
+- The commonest splits are DUAL vs BOARD (87 rows), BOARD vs OFFICER (31),
+  and DUAL vs CEO (28). Each is a boundary between a board seat and a paid
+  job, not a disagreement about who leads.
+
+**The 133 open rows came down to five policy questions.** The human
+decided them on 2026-12-13:
+- **A. Who is the CEO of a small organization (30 rows): by title, not
+  hours.**
+  - A person titled CEO, President & CEO or executive director is the CEO
+    whatever their pay or hours, when no one else in the filing is the CEO.
+    This excludes the head of another organization (rule 8) and a branch or
+    function ED.
+  - A treasurer, secretary or VP is not made CEO by hours or pay. Where the
+    labels did that, the president is the CEO. The human's reasoning: in
+    small nonprofits the founder or president often works unpaid and keeps
+    leading strategy and fundraising. The first paid person is more like a
+    COO or bookkeeper, paid for a skill rather than for being in charge.
+  - This reverses rule 7's 35 h/wk bar for titled executives. It also
+    reverses the guide's line that "a title alone is never enough".
+  - **Rows changed:**
+    - R093: the VP & treasurer loses the CEO flag, and the president is CEO
+      for 2010-24.
+    - R050 2017-21 and R129 2022-24: the paid treasurer loses the flag, and
+      the president is CEO.
+    - R059 and R192: the titled ED / CEO becomes CEO.
+    - R170: the POA trustee is a board member.
+    - R019 2024: the former ED gets no CEO flag.
+  - **Settled rows relabeled (tier 4):** the unpaid "President & CEO" / "CEO"
+    in R099, R111, R193 and R198. These were model 0's "CEO in a board-run
+    organization" errors.
+  - **Left out:** R051 2022, where the board president is titled "President
+    & CEO" beside an ED who is CEO in the surrounding years.
+- **B. A local head under a system CEO (R142, 19 rows):** the filing
+  organization's own head is the CEO. The system CEO is OFFICER or BOARD.
+- **C. Artistic director beside a managing director (R067, 7 rows):**
+  co-CEOs.
+- **D. Board role names (57 rows):**
+  - A president-elect is VICE CHAIR.
+  - A president listed beside a separate chairperson (R034) is MEMBER.
+  - Otherwise the adjudicator's defaults stand:
+    - fraternity No. III / IV = secretary / treasurer;
+    - rear commodore = VICE CHAIR;
+    - squad captain = CHAIR;
+    - co-chairman = CHAIR.
+- **E. Paid job vs board seat (20 rows):** the adjudicator's defaults.
+
+**Known label gaps:**
+- **R062 2019-20:** Treece is listed twice in one filing. The adjudicator made
+  his manager row DUAL with the CEO flag, but his VP row was not queued.
+- **Same person listed twice in one filing (R104):** CEOs are scored as
+  persons within a filing, so these rows do not create errors.
+
+**Model 0 against round-0** (folds: 160 timelines, 1,236 filings; every row
+matched by OBJECTID + TABLE_ID). Round-0 is an equal-probability draw from
+the random stream, so the weighted and unweighted numbers are the same.
+
+| | Final labels | Before the human decisions (open rows excluded) |
+|---|---|---|
+| CEO right | 89.2% (84.4-93.2) | 90.1% (85.9-93.5) |
+| Swaps | 32 | 20 |
+| Misses | 69 | 49 |
+| Extras | 23 | 19 |
+| CEO in a board-run organization | 10 | 31 |
+| Loss per 100 filings | 31.6 | 22.4 |
+
+The 89.2% is close to the legacy estimate (88.1%, F-041), but the errors are
+a different mix.
+- **The title rule shifts the loss.** It turns 24 low-weight board-run errors
+  into labeled CEOs that model 0 does find. But it also adds misses and swaps
+  where model 0 names the paid treasurer and not the president (R050, R093,
+  R129). Loss rises from 28.1 to 31.6, because a miss weighs 30 times a
+  board-run error.
+- **Errors cluster:** 36 of 160 timelines have an error, and 10 timelines
+  hold 57% of the 134 error filings. The worst are R093 (15), R104 (11) and
+  R142 (9).
+
+| Labeled timeline | Timelines | Filings | CEO right | Loss / 100 |
+|---|---|---|---|---|
+| zero CEOs | 83 | 508 | 98.4% | 0.2 |
+| one CEO | 56 | 500 | 80.8% | 58.0 |
+| zero -> one | 16 | 172 | 83.1% | 56.4 |
+| one -> zero | 5 | 56 | 98.2% | 5.4 |
+
+**One decision drives most of the loss: President vs board chair.**
+- **Misses and swaps:** in these filings, 83 of the 92 labeled CEO rows are
+  called BOARD by model 0. They are mostly "President", "Pres/Director" and
+  small-organization "Executive Director" rows that the labelers made CEO
+  under rule 7 (an unpaid full-time leader) or as the paid president.
+- **Board-run errors:** before the human decisions, the same call went the
+  other way (R099, R111, R198). An unpaid "President & CEO" at a few hours a
+  week was labeled board chair, but model 0 named a CEO. Decision A makes
+  these CEOs, so model 0 now gets them right.
+- **Zero -> one timelines** are where this bites hardest. The founding
+  president runs the organization before any staff title exists.
+
+**By decision path** (precision of a named CEO, as persons):
+
+| Path | Named | Precision | Wilson lower bound |
+|---|---|---|---|
+| designated | 395 | 97.0% | 94.8% |
+| imputed | 105 | 82.9% | 74.5% |
+| co-ceo | 71 | 63.4% | 51.8% |
+| model (990-EZ) | 44 | 72.7% | 58.2% |
+
+Under the title rule the designated path (an explicit CEO title) is close to
+auto-accept, but its lower bound is still below 99%. Before the decisions it
+was 91.1%. The co-ceo path is the weakest: 26 of its 71 second CEOs are
+wrong. The 990-EZ model path falls from 86.4% to 72.7%, because its
+hours-based picks now miss the titled president.
+
+**Board and roles:**
+- Board seat recall is 95.4% and precision 99.3%. Board role agreement is
+  98.2% where both call the row board.
+- Role agreement is 96.9% on tier-1 rows, 65.5% on adjudicated rows and 53.8%
+  on human-decided rows. Model 0 struggles exactly where the labelers did.
+- **DUAL rows:** of 353, model 0 calls 219 CEO and 122 BOARD.
+
+**Next:**
+- **Rules to test first:**
+  - President vs chair under the title rule. When no one holds a CEO or ED
+    title, who leads: the president, or the paid finance officer? Use
+    officer titles, a separate chair in the same filing, and timeline
+    continuity (R10/R17 family, rule 7).
+  - The co-ceo path.
+- **Guide:** the round-0 guide now ends with "Revisions after round 0", which
+  states decisions A-D for round 1.
+
+### F-043 Part-time leadership flags (round-0 labels, and in step 09)
+
+`42-round0-flags.R` computes four filing-level flags from the final round-0
+labels. It writes `PARTVII_DIR/round0/filing-flags.csv` and
+`panel-results/round0-flags.csv`. Definitions are in the script header:
+- **`ceo_part_time`:** the CEO works under 35 h/wk and is not the top-paid
+  person in the filing.
+- **`volunteer_org`:** most staff are unpaid, and most board seats work under
+  20 h/wk.
+- **`pt_leader`:** either of the above, for the top position (the CEO, or
+  else the chair).
+- **`board_part_time`:** no one with a board seat, other than the CEO, works
+  over 20 h/wk.
+
+| Flag | All 1,560 filings | Filings with a labeled CEO |
+|---|---|---|
+| ceo_part_time | — | 28.0% |
+| volunteer_org | 78.1% | 65.0% |
+| pt_leader | 59.6% | 33.8% |
+| board_part_time | 91.5% | 86.4% |
+
+**Model 0's CEO accuracy splits sharply on these flags** (folds, filings with
+a labeled CEO):
+
+| Flag | Value | Filings | CEO right |
+|---|---|---|---|
+| board_part_time | FALSE: a non-CEO board member works over 20 h | 81 | 43.2% |
+| board_part_time | TRUE | 555 | 85.9% |
+| ceo_part_time | TRUE | 173 | 69.9% |
+| ceo_part_time | FALSE | 463 | 84.4% |
+
+- **A working board member is the strongest marker.** Most of model 0's
+  president-vs-treasurer errors (R050, R093, R129) sit in the 81 filings
+  where a board member other than the CEO works over 20 h/wk.
+- **Caveat:** `volunteer_org` sees only the staff that Part VII lists.
+- **In step 09 (done).** `resolve_roles()` now outputs the four flags as
+  `org.ceo.parttime`, `org.volunteer`, `org.leader.parttime` and
+  `org.board.parttime`. They are computed from step 09's own roles, pay and
+  hours, and no role changes.
+  - The regression gate's old 114 columns are cell-for-cell unchanged; the
+    reference was re-baselined for the 4 new columns (md5 `90179244...`).
+  - Rerun on the 1,560 round-0 filings, step 09's flags agree with the label
+    flags in 94-97% of filings
+    (`panel-results/round0-flags-step09.csv`):
+
+| Flag | Labels | Step 09 | Agree |
+|---|---|---|---|
+| ceo_part_time | 14.8% | 10.5% | 94.3% |
+| volunteer_org | 78.1% | 75.1% | 94.8% |
+| pt_leader | 59.6% | 56.2% | 94.2% |
+| board_part_time | 91.5% | 89.5% | 96.6% |
+
+  Step 09 flags fewer part-time CEOs because it misses some of the unpaid
+  titled presidents that decision A makes CEO.
+- **Next:** test the flags as inputs to the president-vs-chair rule.

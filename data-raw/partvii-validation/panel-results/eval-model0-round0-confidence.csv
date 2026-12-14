@@ -1,0 +1,6 @@
+ceo_path,named,correct,precision,lo95,precision_w,auto_accept_99
+designated,395,383,97,94.8,97,no
+imputed,105,87,82.9,74.5,82.9,no
+co-ceo,71,45,63.4,51.8,63.4,no
+model,44,32,72.7,58.2,72.7,no
+interim,2,1,50,9.5,50,no
