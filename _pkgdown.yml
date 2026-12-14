@@ -118,6 +118,8 @@ reference:
   contents:
   - ceo_review_queue
   - ceo_panel_continuity
+  - ceo_rerank
+  - ceo_rank_features
 - title: Organization types
   desc: The organization type each filing is matched on by the CEO thesaurus in step 09.
   contents:

@@ -3371,3 +3371,80 @@ features the gain is about 2.4 points smaller.
   only. It is one xgboost model like the 990-EZ role model, trained on all
   labeled filings: 83.0% right in the low band and 91.7% on all filings.
 - **The ensemble** adds 0.6 points for three models.
+
+### F-060 The cross-organization person link, and the CEO ranker shipped as a second pass
+
+**The person-to-organization link** (`55-person-org-link.R`).
+- **Why it has to be built.** synthid's person IDs never cross EINs, so a
+  person who heads a parent and sits on a subsidiary's Part VII appears as
+  two unrelated people.
+- **How it is built.** Start from each filer's Schedule R related EINs (any
+  year). Look up the people listed there in the long panel of persons
+  (775,000 EINs, with the years step 09 named each person CEO). A match
+  needs the same first and last name, in overlapping years.
+- **Direction** comes from Schedule R's direct-controlling-entity column:
+  - "down": the filer controls the related organization;
+  - "up": the related organization controls others and is not controlled by
+    the filer.
+
+Coverage in the 3,737 development filings:
+
+| Filings that ... | Count |
+|---|---|
+| file Schedule R | 1,190 |
+| list someone found at a related organization | 976 |
+| list someone who is CEO of a related organization | 774 |
+
+371 of those 774 filings are ones step 09 does not treat as network filings,
+so any gate on whether to run the link has to be "files Schedule R", not step
+09's network route.
+
+Label CEO among people with a head title, in filings with a related-org CEO:
+
+| Person | Label CEO |
+|---|---|
+| CEO of an organization the filer controls (down), with a local head present | 98% (60 people) |
+| CEO of a controlling organization (up), with no local head | 89% (157) |
+| CEO of a controlling organization (up), with a local head present | 42-48% |
+| A local head, not CEO elsewhere | 27% (589) |
+
+Lab test (boosted ranker plus has-CEO model, same folds, nested thresholds):
+
+| Set | Without the link | With the link |
+|---|---|---|
+| Low band | 80.9% | 82.8% |
+| All filings | 90.8% | 91.8% |
+| Low band, network reasons | 82.4% | 83.4% |
+
+Board-run calls fall from 81 to 65. The link is real but modest. Even with
+it, the system head next to a local head is still a coin flip, because "a
+local head" (a head title not held elsewhere) is itself noisy: board
+presidents, administrators. The package does not see Schedule R or other
+organizations' rosters, so the link is not in the shipped ranker; it would
+need a network input.
+
+**The CEO ranker, shipped** (`R/12-ceo-rerank.R`, `56-ceo-ranker-ship.R`,
+`inst/extdata/ceo-ranker/`).
+- `ceo_rerank()` runs after `resolve_roles()` and `ceo_panel_continuity()`
+  on low-band filings.
+- **Models:** a pairwise xgboost ranker and a has-CEO model, depth 3, with 96
+  features from `ceo_rank_features()`. The features are pay, hours, boxes,
+  title families, the role model's probabilities, the person against the
+  roster, step 09's own call, and the same person in other years. Training
+  and prediction share that one function, as the role model does (F-029).
+- **Picks:** it names the top person when the score is 0.20 or more, and a
+  second person at 0.90 or more. The confidence stays low (F-059).
+- **Top features by gain:** the role model's CEO probability (64%), step
+  09's pick (15%), a head title (6%), and years named CEO elsewhere in the
+  panel (4%).
+
+| Set | Step 09 | With the ranker |
+|---|---|---|
+| Development, out of fold: low band (1,233) | 68.0% | 83.1% |
+| Development, out of fold: all filings (3,737) | 86.7% | 91.7% |
+| **Holdout, scored once** (round 0, 40 organizations, 324 filings) | 89.8% (12 swaps, 21 misses) | **92.9%** (5 swaps, 18 misses) |
+
+- In development, low-band losses fall from 89 to 50 per 100 filings, and
+  high and medium are untouched.
+- The holdout has no new error.
+- To score a run: `RERANK=1 ... 50-panel-rescore.R run`.

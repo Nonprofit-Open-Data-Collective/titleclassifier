@@ -1,0 +1,9 @@
+ceo_path,named,correct,precision,lo95,precision_w,auto_accept_99,scope
+designated,122,122,100,96.9,100,not yet proven,all
+imputed,27,23,85.2,67.5,85.2,no,all
+ranker,11,10,90.9,62.3,90.9,no,all
+co-ceo,9,9,100,70.1,100,not yet proven,all
+parent,2,2,100,34.2,100,not yet proven,all
+designated,79,79,100,95.4,100,not yet proven,staffed
+imputed,20,16,80,58.4,80,no,staffed
+co-ceo,8,8,100,67.6,100,not yet proven,staffed

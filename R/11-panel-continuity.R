@@ -44,7 +44,7 @@ ceo_panel_continuity <- function( x, person = "EMP_ID", org = "ein", year = "tax
   d <- data.table::data.table( .i = seq_len( nrow( x ) ), object.id = x$object.id, person.id = x$person.id,
                                pkey = as.character( x[[ person ]] ), org = as.character( x[[ org ]] ),
                                yr = suppressWarnings( as.integer( x[[ year ]] ) ),
-                               ceo = x$role.final %in% "CEO", band = x$org.ceo.confidence, why = x$org.ceo.review )
+                               ceo = x$role.final %in% "CEO", band = as.character( x$org.ceo.confidence ), why = as.character( x$org.ceo.review ) )
   # one row per person per filing
   pp <- unique( d[ ! is.na( pkey ) & nzchar( pkey ) & ! is.na( yr ), .( ceo = any( ceo ) ), by = .( object.id, org, yr, pkey, band ) ] )
   anc <- unique( pp[ ceo == TRUE & band %in% c( "high", "medium" ), .( org, yr, pkey ) ] )
