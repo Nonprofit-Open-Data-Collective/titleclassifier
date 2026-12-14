@@ -105,11 +105,31 @@ conditional_logic <- function(comp.data)
 #'     \item{org.type.source}{where `org.type` came from: supplied, codes, inferred, or none}
 #'   }
 #'
+#'   With `diagnostics = TRUE`, also the intermediate CEO evidence, per person
+#'   (for the refinement lab, `data-dev/refinement-lab/`):
+#'   \describe{
+#'     \item{diag.desig}{holds a CEO title in a non-board position}
+#'     \item{diag.chair_pattern}{a trustee president working under 25 hours}
+#'     \item{diag.elig}{could be imputed CEO from pay (paid, leader, not a stipend)}
+#'     \item{diag.rule7}{an unpaid full-time leader candidate (labeling rule 7)}
+#'     \item{diag.th_ceo, diag.th_not, diag.th_out}{the CEO thesaurus: a "ceo"
+#'       title for the organization type, a "not_ceo" stipend title, and the
+#'       titles the entry outranks}
+#'     \item{diag.th_pick, diag.th_apply}{the thesaurus pick, and (per filing,
+#'       repeated on each person) whether the
+#'       thesaurus overrode the filing's CEO}
+#'     \item{diag.rules_role}{the role the rules give, before the 990-EZ model}
+#'     \item{diag.p_BOARD ... diag.p_STAFF}{the no-checkbox role model's class
+#'       probabilities, for every row, on any form (NA without xgboost)}
+#'   }
+#'
 #' @export
 #' @param comp.data The output of `categorize_titles()`.
 #' @param use_model Use the no-checkbox role model for 990-EZ filings when
 #'   xgboost is installed (default `TRUE`).
-resolve_roles <- function( comp.data, use_model = TRUE )
+#' @param diagnostics Add the `diag.*` columns (default `FALSE`). The roles
+#'   themselves do not change.
+resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
 {
   d <- data.table::as.data.table( comp.data )
   d[ , .row := .I ]
@@ -295,15 +315,18 @@ resolve_roles <- function( comp.data, use_model = TRUE )
           .level %in% c( "MANAGER", "PROFESSIONAL", "STAFF" ),            .level,
           default = "STAFF" ) ]
   p[ , role.method := "rules" ]
+  if( diagnostics ) p[ , .diag_rules := role.final ]
 
   # ---- 5. 990-EZ: the no-checkbox role model (F-028, F-029) ----------------------
   # Without the boxes the rules miss most officers and over-call staff; the
   # model, trained on full-990 people with the boxes hidden, does better
   # (labeled 990-EZ people: 92.5% against 82.5%). It replaces role.final for
   # 990-EZ people when xgboost is installed.
+  # with diagnostics, the model's probabilities for every row (one model call)
+  probs <- if( diagnostics ) predict_roles( comp.data, prob = TRUE ) else NULL
   if( use_model && any( ! p$.boxes ) )
   {
-    pred <- predict_roles( comp.data )
+    pred <- if( ! is.null( probs ) ) colnames( probs )[ max.col( probs, ties.method = "first" ) ] else predict_roles( comp.data )
     if( ! is.null(pred) )
     {
       d[ , .model := pred[ .row ] ]
@@ -392,6 +415,19 @@ resolve_roles <- function( comp.data, use_model = TRUE )
                "role.source", "role.method", "role.primary", "org.leadership",
                "org.type", "org.type.source" ) )
   { res[[v]] <- out[[v]] }
+
+  if( diagnostics )
+  {
+    dg <- p[ , .( object.id, person.id, diag.desig = .desig, diag.chair_pattern = .chair_pattern,
+                  diag.elig = .elig, diag.rule7 = .rule7 & .k7 %in% TRUE,
+                  diag.th_ceo = .p_th_ceo, diag.th_not = .p_th_not, diag.th_out = .p_th_out,
+                  diag.th_pick = .th_pick, diag.th_apply = .th_apply, diag.rules_role = .diag_rules ) ]
+    dg <- merge( d[ , .( .row, object.id, person.id ) ], dg, by = c( "object.id", "person.id" ), all.x = TRUE )
+    data.table::setorder( dg, .row )
+    for( v in setdiff( names(dg), c( ".row", "object.id", "person.id" ) ) ) res[[v]] <- dg[[v]]
+    for( k in c( "BOARD", "CEO", "OFFICER", "MANAGER", "PROFESSIONAL", "STAFF" ) )
+      res[[ paste0( "diag.p_", k ) ]] <- if( is.null( probs ) || ! k %in% colnames( probs ) ) NA_real_ else probs[ , k ]
+  }
   res
 }
 

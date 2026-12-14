@@ -483,3 +483,15 @@ timeline, across several dimensions. `34-timeline-consistency.R` scores:
 On the legacy (hand-labeled) organizations, the same scores are checked
 against real accuracy. This tests whether consistency is a good proxy before
 it is used as the yardstick.
+
+## 15. Round-0 by panel, and model 0 (2026-12-13)
+
+- **Round-0 labels whole timelines:** 200 organizations from the random
+  stream, every year (1,560 filings), drawn by `36-label-round0.R`. A labeler
+  reads one organization at a time across years. The labels may use the other
+  years, as a careful human would. That makes them the truth both tracks
+  (X and P) are scored against, not a P-track feature. Labelers do not see
+  step 09's labels. Standard errors cluster by organization.
+- **Model 0 = step 09, scored by `lab-eval-helpers.R`** (F-041). No CEO
+  decision path reaches the 99% target, so the first modeling goal is to
+  carve out 99%+ regions and prove them with labels.

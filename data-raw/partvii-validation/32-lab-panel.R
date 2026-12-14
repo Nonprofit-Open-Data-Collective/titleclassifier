@@ -46,9 +46,7 @@
 #             gold v2), taken whole as a purposive stratum: labels option (c).
 #             They are outside the frame, so pi and weight are NA. The F-031
 #             holdout organizations stay in the locked holdout.
-# A round-0 labeling draw of 200 filings (one per organization) comes from the
-# random component, 40 of them in the holdout, with each filing's labeling
-# probability (label-round0.csv).
+# The round-0 labeling draw (whole organization panels) is 36-label-round0.R.
 # Inclusion probability: p_k = n / N of the org's stratum in component k (0 if
 # not eligible), combined as pi = 1 - prod(1 - p_k). This treats the component
 # draws as independent, which they are (separate seeds); within a component it
@@ -67,7 +65,7 @@
 #                         with EMP_ID
 #   classified.parquet    every person-title row, all titleclassifier columns
 #                         (steps 01-09), with EMP_ID and PERSON_YEAR_ID
-#   label-round0.csv      the round-0 filings to label, with p_label
+#   (label-round0-*.csv come from 36-label-round0.R)
 # and data-raw/partvii-validation/lab-panel-cells.csv (allocation by stratum).
 #
 #   Rscript data-raw/partvii-validation/32-lab-panel.R [workers]
@@ -235,19 +233,6 @@ smp[, c("u", "r") := NULL]
 smp[stratum_legacy %in% "ceo-holdout", `:=`(holdout = TRUE, fold = NA_integer_)]
 fwrite(smp[order(ein)], file.path(OUT, "orgs.csv"))
 
-# round-0 labeling draw (framework section 6): 200 filings, one per organization,
-# from the random component only, 160 outside and 40 inside the holdout. A
-# filing's labeling probability = P(org in random stream) x P(org picked here)
-# x 1 / filings of the org.
-set.seed(SEED + 10)
-rnd <- smp[in_random == TRUE]
-pick <- rbind(rnd[holdout == FALSE][sample(.N, min(.N, 160))], rnd[holdout == TRUE][sample(.N, min(.N, 40))])
-pick[, p_pick := fifelse(holdout, min(40, sum(rnd$holdout)) / sum(rnd$holdout),
-                                  min(160, sum(!rnd$holdout)) / sum(!rnd$holdout))]
-r0 <- fy[pick[, .(ein, p_random, p_pick, holdout, fold)], on = "ein"][, .SD[sample(.N, 1)], by = ein]
-r0[, p_label := p_random * p_pick / fy[, .N, by = ein][r0, on = "ein", N]]
-fwrite(r0[, .(ein, taxyr, OBJECTID, formtype, org.name, size, holdout, fold, p_label)][order(holdout, ein)],
-       file.path(OUT, "label-round0.csv"))
 cells <- rbindlist(lapply(names(comp), function(k) comp[[k]]$cells[, component := k]))
 fwrite(cells[, .(component, stratum, population = pop, sampled = n, p = signif(p, 4))][order(component, stratum)],
        file.path(HERE, "lab-panel-cells.csv"))
@@ -299,6 +284,6 @@ cat("\n== CEO-count regimes in the frame (5+ years; step 09 counts) ==\n"); prin
 cat("\n== split ==\n"); print(smp[, .(orgs = .N, filings = sum(n_years)), by = .(holdout, fold)][order(holdout, fold)])
 cat(sprintf("\nweighted population check: sum(weight) = %s (frame %s)\n",
             format(round(sum(smp$weight, na.rm = TRUE)), big.mark = ","), format(nrow(fr), big.mark = ",")))
-cat(sprintf("legacy labeled organizations: %d (%d held out); round-0 labeling draw: %d filings (%d held out)\n",
-            sum(smp$in_legacy), sum(smp$in_legacy & smp$holdout), nrow(r0), sum(r0$holdout)))
+cat(sprintf("legacy labeled organizations: %d (%d held out)\n",
+            sum(smp$in_legacy), sum(smp$in_legacy & smp$holdout)))
 cat(sprintf("done in %.1f min\n", as.numeric(Sys.time() - t0, units = "mins")))

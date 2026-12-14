@@ -4,13 +4,16 @@
 \alias{resolve_roles}
 \title{resolve roles from checkboxes, pay, and title}
 \usage{
-resolve_roles(comp.data, use_model = TRUE)
+resolve_roles(comp.data, use_model = TRUE, diagnostics = FALSE)
 }
 \arguments{
 \item{comp.data}{The output of \code{categorize_titles()}.}
 
 \item{use_model}{Use the no-checkbox role model for 990-EZ filings when
 xgboost is installed (default \code{TRUE}).}
+
+\item{diagnostics}{Add the \verb{diag.*} columns (default \code{FALSE}). The roles
+themselves do not change.}
 }
 \value{
 \code{comp.data} with these columns added (person-level values repeat on
@@ -26,6 +29,24 @@ each of the person's rows):
 \item{org.leadership}{per filing: designated, thesaurus, imputed, model, board_governed, or no_paid}
 \item{org.type}{per filing: the organization type of \code{\link[=org_types]{org_types()}}, or NA}
 \item{org.type.source}{where \code{org.type} came from: supplied, codes, inferred, or none}
+}
+
+With \code{diagnostics = TRUE}, also the intermediate CEO evidence, per person
+(for the refinement lab, \verb{data-dev/refinement-lab/}):
+\describe{
+\item{diag.desig}{holds a CEO title in a non-board position}
+\item{diag.chair_pattern}{a trustee president working under 25 hours}
+\item{diag.elig}{could be imputed CEO from pay (paid, leader, not a stipend)}
+\item{diag.rule7}{an unpaid full-time leader candidate (labeling rule 7)}
+\item{diag.th_ceo, diag.th_not, diag.th_out}{the CEO thesaurus: a "ceo"
+title for the organization type, a "not_ceo" stipend title, and the
+titles the entry outranks}
+\item{diag.th_pick, diag.th_apply}{the thesaurus pick, and (per filing,
+repeated on each person) whether the
+thesaurus overrode the filing's CEO}
+\item{diag.rules_role}{the role the rules give, before the 990-EZ model}
+\item{diag.p_BOARD ... diag.p_STAFF}{the no-checkbox role model's class
+probabilities, for every row, on any form (NA without xgboost)}
 }
 }
 \description{

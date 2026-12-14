@@ -4,13 +4,17 @@
 \alias{predict_roles}
 \title{predict roles with the no-checkbox role model}
 \usage{
-predict_roles(comp.data)
+predict_roles(comp.data, prob = FALSE)
 }
 \arguments{
 \item{comp.data}{The output of \code{categorize_titles()}.}
+
+\item{prob}{Return the class probabilities rather than the predicted role.}
 }
 \value{
 A character vector, one role per row of \code{comp.data}, or \code{NULL}.
+With \code{prob = TRUE}, a numeric matrix of class probabilities instead, one
+row per row of \code{comp.data} and one column per role.
 }
 \description{
 Predicts each row's role (BOARD, CEO, OFFICER, MANAGER, PROFESSIONAL,

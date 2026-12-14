@@ -2004,3 +2004,75 @@ the third year. Step 09 then changes the role:
 
 Outputs: `panel-results/regime-{one-to-zero, multiple-titles}.csv`,
 `signal-{exec-title-lost, pay-onset, hours-shift}.csv`.
+
+### F-041 Model 0: the baseline the lab must beat (done)
+
+**What.** `lab-eval-helpers.R` is the lab's evaluator. Every model is scored
+by the same code: the CEO task per filing with section-14 severity
+weights, precision by decision path against the 99% auto-accept target,
+board recall and precision, row-level role agreement, and the timeline
+consistency of F-039. `37-baseline-eval.R` scores today's step 09 ("model 0")
+on the **development folds only**. The locked holdout is scored only with
+the `holdout` argument, for certification.
+
+**The CEO task** (ceo-sample: 605 filings, 121 organizations in the folds;
+all the ceo-holdout organizations sit in the locked holdout):
+
+| Measure | Value |
+|---|---|
+| Filings with the CEO right | 88.1% (org-cluster bootstrap 83.1-92.6) |
+| Swaps / misses / extras / CEO in a board-run org | 17 / 26 / 9 / 20 |
+| Severity loss per 100 filings | 28.8 |
+
+**Nothing auto-accepts yet.**
+
+| Decision path | Named | Precision | Wilson lower bound |
+|---|---|---|---|
+| designated | 180 | 93.9% | 89.4% |
+| imputed | 110 | 80.9% | 72.6% |
+| co-ceo | 53 | 79.2% | 66.5% |
+| thesaurus | 20 | 100% | 83.9% |
+| model (990-EZ) | 18 | 77.8% | 54.8% |
+
+No path reaches 99%, so at the 1-in-100 tolerance every CEO call would go
+to review today. The thesaurus path is perfect on 20 calls, but proving 99%
+takes about 300 clean calls. The lab's first job is to find regions where
+precision is 99%+, for example designated CEOs with a matching pay rank,
+and to grow the labels needed to prove them.
+
+**Board and roles:**
+- **Board** recall is 97.1% and precision 99.1%. A DUAL label (a board member
+  who is also the CEO) counts as a board seat.
+- **Role agreement** is 94.6% on the ceo-sample rows and 88.9% on gold-v2
+  (217 rows).
+- **The weakest class is MANAGER:**
+
+  | Labeled | Rows | Called STAFF | Called OFFICER | Called MANAGER |
+  |---|---|---|---|---|
+  | MANAGER | 153 | 54 | 43 | 41 |
+
+- **DUAL rows are split:** 63 called CEO, 47 called BOARD.
+
+**Timeline consistency** (folds, weighted):
+
+| Measure | % |
+|---|---|
+| Same CEO next year | 91.5 |
+| CEO-years agreeing with the long-run role | 74.2 |
+| Board seats kept the next year | 98.6 |
+| Board seats agreeing with the long-run role | 97.3 |
+
+Swaps run 1.9 per 100 CEO pairs, and CEO blips 0.83 per 100 org-years.
+
+**Caveat.** The legacy labels cover 2019-2023 only. Model 0's accuracy on
+2010-18 and on 990-EZ-only organizations is unknown until round-0 is
+labeled.
+
+**Also in this step:**
+- **Round-0 is now drawn by panel** (`36-label-round0.R`): 200 random-stream
+  organizations, 40 of them in the holdout. Every year is labeled: 1,560
+  filings and 16,050 person-years. Estimates cluster by organization.
+- **`resolve_roles(diagnostics = TRUE)`** adds step 09's intermediate CEO
+  evidence and the role model's class probabilities as `diag.*` columns.
+  `predict_roles(prob = TRUE)` returns the probabilities. The regression check
+  passes, and the roles are identical with and without the switch.
