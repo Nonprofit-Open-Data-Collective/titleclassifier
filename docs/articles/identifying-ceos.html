@@ -1555,9 +1555,9 @@ A CEO designated by a CEO-level title, such as an executive director, stays the 
 <span><span class="co"># one row per filing: how it is led</span></span>
 <span><span class="va">df</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">object.id</span>, <span class="va">formtype</span>, <span class="va">org.leadership</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">formtype</span>, <span class="va">org.leadership</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   formtype org.leadership   n</span></span>
-<span><span class="co">#&gt; 1      990 board_governed  71</span></span>
+<span><span class="co">#&gt; 1      990 board_governed  70</span></span>
 <span><span class="co">#&gt; 2      990     designated  35</span></span>
-<span><span class="co">#&gt; 3      990        imputed  54</span></span>
+<span><span class="co">#&gt; 3      990        imputed  55</span></span>
 <span><span class="co">#&gt; 4      990        no_paid 777</span></span>
 <span><span class="co">#&gt; 5    990EZ board_governed  20</span></span>
 <span><span class="co">#&gt; 6    990EZ     designated  11</span></span>
@@ -1569,7 +1569,7 @@ A CEO designated by a CEO-level title, such as an executive director, stays the 
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">formtype</span>, <span class="va">role.ceo</span>, <span class="va">role.method</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   formtype   role.ceo role.method  n</span></span>
 <span><span class="co">#&gt; 1      990 designated       rules 34</span></span>
-<span><span class="co">#&gt; 2      990    imputed       rules 54</span></span>
+<span><span class="co">#&gt; 2      990    imputed       rules 55</span></span>
 <span><span class="co">#&gt; 3      990    interim       rules  1</span></span>
 <span><span class="co">#&gt; 4    990EZ designated       model 11</span></span>
 <span><span class="co">#&gt; 5    990EZ      model       model  4</span></span></code></pre></div>

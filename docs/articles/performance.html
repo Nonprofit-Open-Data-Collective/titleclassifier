@@ -978,7 +978,138 @@
 </tr>
 </tbody>
 </table>
-<p>Step 09 names the right chief executive for <strong>83.9% of these filings</strong> (85.0% of staffed ones), and for 93.0% once weighted to the panel’s population, where small board-run organizations are common and easy. The confidence interval resamples organizations. Before the round-1 changes (the never-CEO title families, the paid-president rule and the chair pay exemption, F-048 and F-049) the shares were 83.4% and 84.1%. Those rules were written from these labels, so these shares are optimistic; the panel’s held-out organizations have not been scored yet.</p>
+<p>Step 09 names the right chief executive for <strong>83.9% of these filings</strong> (85.0% of staffed ones), and for 93.0% once weighted to the panel’s population, where small board-run organizations are common and easy. The confidence interval resamples organizations. Before the round-1 changes (the never-CEO title families, the paid-president rule and the chair pay exemption, F-048 and F-049) the shares were 83.4% and 84.1%. Those rules were written from these labels, so these shares are optimistic.</p>
+<p><strong>Held-out organizations.</strong> The panel locked away 20% of its organizations before any rule was written; 40 of them were labeled with round 0. Scored once (F-052), step 09 names the right chief executive for <strong>89.2% of their 324 filings</strong> (CI 79.4-97.6) and 96.3% of the staffed ones. The round-1 rules change none of these filings, so the holdout neither confirms nor contradicts their gains.</p>
+<p><strong>Every CEO an organization had.</strong> A per-filing score counts years. A second score asks whether step 09 found the people who ran each organization over its whole timeline, whenever they served. People are matched across years by synthid’s <code>EMP_ID</code>. <strong>Recall</strong> is the share of the real chief executives step 09 names in at least one year; <strong>precision</strong> is the share of the people it names who really were chief executives.</p>
+<table class="table">
+<thead><tr class="header">
+<th align="left">Organizations</th>
+<th align="right">N</th>
+<th align="right">Real CEOs</th>
+<th align="right">Named</th>
+<th align="right">Recall</th>
+<th align="right">Precision</th>
+<th align="right">Every CEO found</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Round 1 (development)</td>
+<td align="right">200</td>
+<td align="right">386</td>
+<td align="right">446</td>
+<td align="right">88.1%</td>
+<td align="right">76.2%</td>
+<td align="right">81.0%</td>
+</tr>
+<tr class="even">
+<td align="left">Round 0 (development)</td>
+<td align="right">160</td>
+<td align="right">133</td>
+<td align="right">141</td>
+<td align="right">88.7%</td>
+<td align="right">83.7%</td>
+<td align="right">83.1%</td>
+</tr>
+<tr class="odd">
+<td align="left">Round 0 (holdout)</td>
+<td align="right">40</td>
+<td align="right">42</td>
+<td align="right">40</td>
+<td align="right">88.1%</td>
+<td align="right">92.5%</td>
+<td align="right">75.0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>By tenure and status.</strong> Short tenures and transitions are the hard cases. Interim and acting chief executives, incoming ones in their first year, and outgoing ones are each found about two times in three, against nearly nine in ten in ordinary years. Long-serving chief executives are almost always found:</p>
+<table class="table">
+<thead><tr class="header">
+<th align="left">Real CEOs (round 1)</th>
+<th align="right">CEOs</th>
+<th align="right">CEO-years</th>
+<th align="right">Found at least once</th>
+<th align="right">Years named</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">All</td>
+<td align="right">386</td>
+<td align="right">1,908</td>
+<td align="right">86.5%</td>
+<td align="right">82.2%</td>
+</tr>
+<tr class="even">
+<td align="left">Served 1 year</td>
+<td align="right">68</td>
+<td align="right">68</td>
+<td align="right">69.1%</td>
+<td align="right">69.1%</td>
+</tr>
+<tr class="odd">
+<td align="left">Served 2-3 years</td>
+<td align="right">119</td>
+<td align="right">291</td>
+<td align="right">84.0%</td>
+<td align="right">74.6%</td>
+</tr>
+<tr class="even">
+<td align="left">Served 4-6 years</td>
+<td align="right">92</td>
+<td align="right">445</td>
+<td align="right">89.1%</td>
+<td align="right">77.3%</td>
+</tr>
+<tr class="odd">
+<td align="left">Served 7-10 years</td>
+<td align="right">61</td>
+<td align="right">507</td>
+<td align="right">96.7%</td>
+<td align="right">85.2%</td>
+</tr>
+<tr class="even">
+<td align="left">Served 11+ years</td>
+<td align="right">46</td>
+<td align="right">597</td>
+<td align="right">100.0%</td>
+<td align="right">88.4%</td>
+</tr>
+<tr class="odd">
+<td align="left">Ordinary year</td>
+<td align="right">300</td>
+<td align="right">1,515</td>
+<td align="right">89.0%</td>
+<td align="right">84.5%</td>
+</tr>
+<tr class="even">
+<td align="left">Incoming (first year)</td>
+<td align="right">223</td>
+<td align="right">223</td>
+<td align="right">69.5%</td>
+<td align="right">69.5%</td>
+</tr>
+<tr class="odd">
+<td align="left">Outgoing</td>
+<td align="right">136</td>
+<td align="right">141</td>
+<td align="right">72.1%</td>
+<td align="right">72.3%</td>
+</tr>
+<tr class="even">
+<td align="left">Interim or acting</td>
+<td align="right">29</td>
+<td align="right">38</td>
+<td align="right">65.5%</td>
+<td align="right">65.8%</td>
+</tr>
+<tr class="odd">
+<td align="left">Co-CEO</td>
+<td align="right">11</td>
+<td align="right">37</td>
+<td align="right">81.8%</td>
+<td align="right">94.6%</td>
+</tr>
+</tbody>
+</table>
 <p>Precision by the way step 09 found the CEO (<code>role.ceo</code>):</p>
 <table class="table">
 <thead><tr class="header">
@@ -1268,12 +1399,16 @@
 <td>the 2010-2024 lab panel, its round-1 labels and scores (<code>LAB_ROUND=1</code>)</td>
 </tr>
 <tr class="odd">
+<td><code>50-panel-rescore.R</code></td>
+<td>the current step 09 on each round, the holdout, CEOs per organization, tenure and status</td>
+</tr>
+<tr class="even">
 <td>
 <code>46-ceo-rules-test.R</code> to <code>49-review-pilot.R</code>
 </td>
 <td>the round-1 rule tests, never-CEO families, network pilots, confidence bands and review pilot</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>
 <code>24-ceo-sample.R</code> to <code>27-ceo-rerun.R</code>
 </td>
