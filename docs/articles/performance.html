@@ -933,7 +933,7 @@
 <div class="section level3">
 <h3 id="the-chief-executive-on-the-2010-2024-panel">The chief executive on the 2010-2024 panel<a class="anchor" aria-label="anchor" href="#the-chief-executive-on-the-2010-2024-panel"></a>
 </h3>
-<p>The refinement lab (<code>data-raw/partvii-validation/</code>, FINDINGS F-037 to F-053) labeled a second, larger CEO set: 2,501 filings from 200 organizations over up to 15 years. Each filing’s CEO pick is scored as right, a <strong>swap</strong> (the wrong person), a <strong>miss</strong> (no CEO named when there is one) or an <strong>extra</strong> (a CEO named when there is none, or one too many). <strong>Staffed</strong> filings have three or more employees and a full-time paid person.</p>
+<p>The refinement lab (<code>data-raw/partvii-validation/</code>, FINDINGS F-037 to F-055) labeled a second, larger CEO set: 2,501 filings from 200 organizations over up to 15 years. Each filing’s CEO pick is scored as right, a <strong>swap</strong> (the wrong person), a <strong>miss</strong> (no CEO named when there is one) or an <strong>extra</strong> (a CEO named when there is none, or one too many). <strong>Staffed</strong> filings have three or more employees and a full-time paid person.</p>
 <table class="table">
 <thead><tr class="header">
 <th align="left">Filings</th>
@@ -1196,6 +1196,8 @@
 </tbody>
 </table>
 <p>The high band (one person holds a CEO title and is the best paid) meets the lab’s working target of a 96% lower bound. In a pilot, two LLM reviewers given 60 low-band filings through <code><a href="../reference/ceo_review_queue.html">ceo_review_queue()</a></code> and <code><a href="../reference/ceo_review_queue.html">ceo_review_prompt()</a></code> raised the right share among them from 65% to 88%. They were the same family of model as the labelers, so that gain awaits a human check.</p>
+<p><strong>Neighboring years.</strong> With several years of an organization’s filings and a person key that follows people across years (synthid’s <code>EMP_ID</code>), <a href="../reference/ceo_panel_continuity.html">ceo_panel_continuity()</a> checks each pick against the confident CEOs of the two years before and after (F-055). - <strong>Confirmed.</strong> A low pick confirmed by a neighboring year moves to medium. These were right 92% of the time. - <strong>Contradicted.</strong> A pick that passes over a neighboring year’s CEO listed in the filing moves to low. These were right about 40% of the time.</p>
+<p>On the round-1 labels this lifts the medium band from 93.7% to 95.5% and the high band to 98.2%. It never changes a pick: used to pick, continuity broke more filings than it fixed, because in changeover and co-CEO years the neighboring year’s CEO is often one of two real CEOs.</p>
 <p>The 750-filing and held-out sets above were rescored with the current code on 2026-12-14; their shares did not change.</p>
 </div>
 <div class="section level3">
@@ -1399,16 +1401,20 @@
 <td>the 2010-2024 lab panel, its round-1 labels and scores (<code>LAB_ROUND=1</code>)</td>
 </tr>
 <tr class="odd">
+<td><code>51-network-features.R</code></td>
+<td>network features (shared pay and people, Schedule R position, networked990) and continuity tests</td>
+</tr>
+<tr class="even">
 <td><code>50-panel-rescore.R</code></td>
 <td>the current step 09 on each round, the holdout, CEOs per organization, tenure and status</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>
 <code>46-ceo-rules-test.R</code> to <code>49-review-pilot.R</code>
 </td>
 <td>the round-1 rule tests, never-CEO families, network pilots, confidence bands and review pilot</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>
 <code>24-ceo-sample.R</code> to <code>27-ceo-rerun.R</code>
 </td>
