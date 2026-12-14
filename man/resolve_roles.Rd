@@ -22,11 +22,11 @@ each of the person's rows):
 \item{role.position}{board, officer, board_officer, staff, or unknown}
 \item{role.final}{CEO, OFFICER, MANAGER, PROFESSIONAL, STAFF, or BOARD}
 \item{role.board}{for BOARD: CHAIR, VICE CHAIR, SECRETARY TREASURER, SECRETARY, TREASURER, or MEMBER}
-\item{role.ceo}{for CEO: designated, co-ceo, interim, imputed, thesaurus, or model}
+\item{role.ceo}{for CEO: designated, co-ceo, interim, imputed, thesaurus, model, or parent (a subsidiary run by the parent's head)}
 \item{role.source}{what settled the position: checkbox, title+pay, or title}
 \item{role.method}{rules, or model (990-EZ, xgboost installed)}
 \item{role.primary}{TRUE on one row per person}
-\item{org.leadership}{per filing: designated, thesaurus, imputed, model, board_governed, or no_paid}
+\item{org.leadership}{per filing: designated, thesaurus, imputed, model, parent, board_governed, or no_paid}
 \item{org.type}{per filing: the organization type of \code{\link[=org_types]{org_types()}}, or NA}
 \item{org.type.source}{where \code{org.type} came from: supplied, codes, inferred, or none}
 \item{org.ceo.parttime}{per filing: a CEO works under 35 hours a week

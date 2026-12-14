@@ -1,0 +1,15 @@
+ceo_path,named,correct,precision,lo95,precision_w,auto_accept_99,scope
+designated,885,845,95.5,93.9,99.1,no,all
+imputed,531,437,82.3,78.8,90.4,no,all
+co-ceo,374,226,60.4,55.4,69.8,no,all
+parent,69,41,59.4,47.6,73.1,no,all
+model,44,34,77.3,63,58.2,no,all
+interim,30,24,80,62.7,82.5,no,all
+thesaurus,4,4,100,51,100,not yet proven,all
+designated,568,533,93.8,91.6,97.4,no,staffed
+imputed,364,316,86.8,82.9,92.9,no,staffed
+co-ceo,243,153,63,56.7,73.8,no,staffed
+interim,21,17,81,60,87.8,no,staffed
+model,12,11,91.7,64.6,18.9,no,staffed
+parent,5,4,80,37.6,80.6,no,staffed
+thesaurus,4,4,100,51,100,not yet proven,staffed

@@ -126,11 +126,11 @@ conditional_logic <- function(comp.data)
 #'     \item{role.position}{board, officer, board_officer, staff, or unknown}
 #'     \item{role.final}{CEO, OFFICER, MANAGER, PROFESSIONAL, STAFF, or BOARD}
 #'     \item{role.board}{for BOARD: CHAIR, VICE CHAIR, SECRETARY TREASURER, SECRETARY, TREASURER, or MEMBER}
-#'     \item{role.ceo}{for CEO: designated, co-ceo, interim, imputed, thesaurus, or model}
+#'     \item{role.ceo}{for CEO: designated, co-ceo, interim, imputed, thesaurus, model, or parent (a subsidiary run by the parent's head)}
 #'     \item{role.source}{what settled the position: checkbox, title+pay, or title}
 #'     \item{role.method}{rules, or model (990-EZ, xgboost installed)}
 #'     \item{role.primary}{TRUE on one row per person}
-#'     \item{org.leadership}{per filing: designated, thesaurus, imputed, model, board_governed, or no_paid}
+#'     \item{org.leadership}{per filing: designated, thesaurus, imputed, model, parent, board_governed, or no_paid}
 #'     \item{org.type}{per filing: the organization type of [org_types()], or NA}
 #'     \item{org.type.source}{where `org.type` came from: supplied, codes, inferred, or none}
 #'     \item{org.ceo.parttime}{per filing: a CEO works under 35 hours a week
@@ -239,6 +239,12 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
   network     <- if( ! is.null( d$network.x ) ) suppressWarnings( as.numeric( d$network.x ) ) else
                  data.table::fifelse( is.na( nrole ), NA_real_, as.numeric( nrole != "singleton" ) )
 
+  # pay from related organizations (Schedule J column C), for rule 2 below
+  rltd_comp   <- if( is.null( d$dtk.comp.rltd ) ) rep( 0, nrow(d) ) else num( d$dtk.comp.rltd )
+  head_title  <- grepl( "\\bCEO\\b|CHIEF EXECUTIVE|PRESIDENT|\\bPRES\\b|EXECUTIVE DIRECTOR|ADMINISTRATOR|MANAGING DIRECTOR|GENERAL MANAGER",
+                        gsub( "VICE[- ]?PRESIDENT|\\bVP\\b|\\bSVP\\b|\\bEVP\\b", " ", raw_title ) ) &
+                 ! grepl( "PAST|FORMER|ELECT|ASST|ASSISTANT", raw_title )
+
   # ---- 1. position, per row ----------------------------------------------------
   position <- data.table::fcase(
     exec_title & paid & ! cb_tru,       "officer",
@@ -264,7 +270,7 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
              .lead = lead_title, .level = level, .brole = brole,
              .interim = box( d$interim.x ), .boxes = boxes,
              .never = never_fam, .finops = finops_fam, .ceo_word = ceo_word, .pres_only = pres_only,
-             .network = network, .nrole = nrole,
+             .network = network, .nrole = nrole, .rc = rltd_comp, .head_t = head_title,
              # transition evidence (F-053): a former officer (FORMER in the title
              # or the Part VII former box), and a CEO-level title marked as
              # changing during the year (a date, partial year, outgoing,
@@ -321,6 +327,7 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
              .p_never = any(.never) & ! any(.ceo_word), .p_finops = any(.finops) & ! any(.ceo_word) & ! any(.never),
              .p_pres_only = any(.pres_only),
              .p_fmr0 = any(.fmr) & max(.hrs) == 0,
+             .p_rc = max(.rc), .p_head_t = any(.head_t) & ! any(.fmr),
              .p_tmark = any(.tmark) | ( any(.fmr & .ceo_word) & max(.hrs) > 0 ),
              .p_titles6 = paste( unique(.v6), collapse = " | " ) ),
      by = .( object.id, person.id ) ]
@@ -475,6 +482,19 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
     }
   }
 
+  # ---- 5b. no local head: the parent's head is the CEO (network rule 2) -------------
+  # A filing with no CEO whose president (CEO, executive director) is paid
+  # $100k+ by related organizations is a subsidiary run by the parent's
+  # executive: a holding company, foundation or residence with no staff of
+  # its own. The best paid such person by related pay is its CEO (F-057:
+  # 48 of 50 such picks right on the network labels, rounds 0 and 1)
+  p[ , .no_ceo := ! any( role.final %in% "CEO" ), by = object.id ]
+  p[ , .parent_c := .no_ceo & .p_head_t & .p_rc >= 100000 ]
+  p[ , .parent_k := .parent_c & .p_rc == max( c( -1, .p_rc[ .parent_c ] ) ) & sum( .parent_c & .p_rc == max( c( -1, .p_rc[ .parent_c ] ) ) ) == 1,
+     by = object.id ]
+  p[ .parent_k == TRUE, `:=`( role.final = "CEO", role.ceo = "parent" ) ]
+  p[ , org.leadership := if( any( role.ceo %in% "parent" ) ) "parent" else org.leadership, by = object.id ]
+
   # the board role: the crosswalk's, or read from the title for an employee
   # title that turned out to be a board seat (VICE PRESIDENT, SECRETARY, ...)
   brank <- c( CHAIR = 1L, `VICE CHAIR` = 2L, `SECRETARY TREASURER` = 3L, SECRETARY = 4L, TREASURER = 5L, MEMBER = 6L )
@@ -570,6 +590,7 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
     else if( lead == "designated" && length(ci) == 1 )   why <- "CEO title, not the best paid, in a network"
     else if( lead == "designated" )                      why <- "several CEOs"
     else if( lead == "no_paid" )                         { band <- "medium"; why <- "no paid people" }
+    else if( lead == "parent" )                          { band <- "medium"; why <- "no local head: the parent's head, by related pay" }
     else if( lead == "imputed" && ! netw && top && ft && ( is.na(sec) | sec <= 0.8 ) )
                                                          { band <- "medium"; why <- "CEO inferred from pay" }
     else if( lead == "imputed" && netw )                 why <- "CEO inferred from pay, in a network"

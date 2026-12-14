@@ -3103,3 +3103,48 @@ Filings outside the networks are unchanged.
 unstaffed subsidiary who heads the parent becomes CEO, tagged `system`), or
 rule 2 is narrowed so these filings stay board-run, with the president tagged
 `system` and no CEO mark.
+
+### F-057 Rule 2 in step 09: the parent's head runs a subsidiary with no local head
+
+**Rule** (`resolve_roles()` section 5b). The rule applies to a filing that
+still has no CEO after every other path. If a person there holds a
+chief-executive title (president, CEO, executive director, administrator,
+managing director or general manager; not vice, past, former, elect or
+assistant) and is paid $100,000 or more by related organizations, they are
+the CEO:
+- `role.ceo` is "parent" and `org.leadership` is "parent", at medium
+  confidence;
+- the best paid such person by related pay is picked;
+- a tie names no one.
+
+The rule needs no hours: filings before about 2016 often report 0 related
+hours. Thresholds tested on step 09's output:
+
+| Related pay | Related hours | Round 1 filings changed | Round 1, network labels |
+|---|---|---|---|
+| (none, F-056) | | 0 | 83.3% |
+| $100k | 20+ | 41 | 84.8% |
+| $50k | 20+ | 45 | 84.7% |
+| $100k | 30+ | 40 | 84.7% |
+| $25k | any | 56 | 85.1% |
+| $100k | any | 50 | 85.1% (chosen) |
+
+**Result** (package run, folds only):
+
+| Set | Labels | Before | After |
+|---|---|---|---|
+| Round 0 | network | 88.8% | 89.2% |
+| Round 1 | network | 83.3% | 85.9% (misses 185 to 118) |
+| Round 0 | old | 90.0% | 90.0% |
+| Round 1 | old | 84.8% | 85.4% |
+| Holdout (40 orgs) | either | 89.2% | 89.8% (2 misses fixed, 0 errors added) |
+
+- **Precision.** The "parent" path names 74 CEOs in rounds 0 and 1, and 71
+  are right (96%).
+- **Old labels.** On the old labels, round 1 board-run errors rise from 32
+  to 58. Those labels called these organizations board-run. The network
+  labels follow your decision of 2026-12-14.
+- **Demo regression.** One filing changed: Oriana Services. Its president
+  draws $327k from related organizations at 40 hours a week, and is now the
+  CEO. The reference was re-based (md5 `269c6d93…`).
+- **Tests.** 320 passed.
