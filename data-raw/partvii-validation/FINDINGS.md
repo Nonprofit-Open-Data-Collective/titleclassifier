@@ -2337,3 +2337,318 @@ an equal-probability draw, and most filers are small.
 **Next:** for staffed organizations, tighten the co-ceo path. For the
 others, decide how much to invest, given that the answer is often not in
 the data.
+
+### F-045 Round-1 draw: 200 timelines weighted toward staffed organizations (drawn; labeled in F-046)
+
+Round-0 has only 38 staffed development timelines (F-044). That is too few
+to measure the fixable staffed-organization errors, or to prove a path at
+99%. `43-label-round1.R` (seed 2037) draws 200 more organizations, each
+labeled in every year it filed, from the lab panel.
+
+**Frame:** 2,657 organizations, excluding the locked holdout, excluded
+organizations and round-0.
+- **Likely staffed:** $1M+ in expenses, or a median of 3+ paid Part VII
+  people (1,065 organizations). 150 drawn, p = 0.141.
+- **Other:** 50 drawn, p = 0.031.
+- **Weights:** each organization's weight is 1 / (panel pi x p_pick), so
+  weighted estimates still describe the panel's population. Scoring uses the
+  per-filing staffed rule of F-044, not these strata.
+
+| | Round-0 | Round-1 |
+|---|---|---|
+| Organizations | 200 (40 holdout) | 200 (folds 1-5 only) |
+| Filings | 1,560 | 2,501 |
+| Part VII rows | 16,050 | about 38,800 |
+| $1M+ in expenses | 37 | 114 |
+
+- **Where the rows come from:** $1M-10M organizations hold 30% of the rows,
+  $10M-100M 26% and $100M+ 17%. The largest filing lists 94 people.
+- **Expected cost:** about 2.4 times round-0, roughly 17M subagent tokens,
+  using the same tiered review. That is about 2-3 hours of wall time at
+  round-0's pace.
+- **Files:** `PARTVII_DIR/lab-panel/label-round1-orgs.csv` and
+  `label-round1-filings.csv`.
+
+### F-046 Round-1 labels, human decisions, and model 0 on them (done)
+
+**Labels.** The 2,501 filings (38,778 rows) of F-045 were labeled with the
+round-0 tiered review: two blind labelers (Opus A, Sonnet B, 37 chunks
+each), Opus adjudicators on the disagreements, then human policy decisions
+(`45-round1-human.R`).
+- **Tier 1:** the labelers agreed on 97.2% of rows on all three of role,
+  board role and CEO flag. They named the same CEO set in 95.7% of filings.
+- **Tier 2:** 14 adjudicators decided 1,271 of the 1,344 disputed rows.
+- **Tiers 3 and 4:** the human decided the 73 rows left open. Policy
+  relabeled 237 settled rows. No rows are open.
+
+Final tiers: 37,304 rows agreed, 1,164 adjudicated, 73 human, 237 policy.
+
+**Human decisions (2026-12-14), on top of round-0's A to E (F-042):**
+- **Parent-system CEO.** When the filer lists no head of its own, the parent
+  system's CEO or president listed in the filing is the filer's CEO, even
+  when the parent pays them.
+  - Rule 8 (head of another organization) applies only when the filer has
+    its own head.
+  - Rule R in `45` applies this to 7 rows in S184 and S191 that both
+    labelers had left without a CEO.
+  - S072 2023-24: a system COO who is the only executive listed is the CEO.
+- **U: paid officer of a membership organization.** In a union local,
+  veterans post, lodge or fair, a paid secretary, treasurer, financial
+  secretary, adjutant or business manager who runs the organization is the
+  CEO. The unpaid or stipended president beside them is BOARD CHAIR.
+  - Applies to S030, S078, S103, S140, S144 and S176.
+  - Not applied to S046 and S071, whose presidents are paid comparably.
+  - This reverses guide rule 2 ("a treasurer or secretary is never CEO by
+    pay") for membership organizations only.
+  - It matches how these organizations work. In the building trades the
+    financial secretary-treasurer is often also the business manager. The
+    Legion's adjutant is the post's administrative officer. Fair statutes
+    (Idaho) vest the paid secretary with managerial powers. Union presidents
+    are often paid by their employer on release time, which never shows on
+    the 990.
+- **P.** Executives of the filer or its parent system who hold a board seat
+  are DUAL, even when the parent pays them (63 rows).
+- **T.** Paid staff with the trustee box are DUAL. Staff can sit on the board
+  and may be listed only because of the seat (105 rows; 20+ h/wk). This
+  replaces the round-1 convention that paid physicians and teachers with a
+  seat are BOARD.
+- **F.** Former board officers listed only for continuing pay are board
+  MEMBERs, not their old office (49 rows).
+
+**Model 0 on round 1** (`LAB_ROUND=1 40-round0-score.R`):
+
+| | All filings | Staffed (F-044) | Below threshold |
+|---|---|---|---|
+| Filings (orgs) | 2,501 (200) | 1,071 (104) | 1,430 (150) |
+| CEO right | 83.4% (79.6-87.0) | 84.1% (78.5-89.3) | 82.9% |
+| CEO right, weighted | 93.0% | 90.9% | 93.5% |
+| Swap / miss / extra / board-run | 144 / 148 / 94 / 28 | 97 / 11 / 59 / 3 | 47 / 137 / 35 / 25 |
+
+- **Errors by kind.** In staffed filings the error is mostly swaps, often a
+  parent-system CEO versus a local or campus head. Below the threshold it is
+  mostly misses.
+- **Paths.** Precision by step-09 path:
+  - designated 95.4%
+  - imputed 79.4%
+  - co-ceo 57.6%
+  - model 77.3%
+
+  None reaches the 99% auto-accept bound.
+- **Board seats.** Recall 96.8%, precision 99.1%.
+
+**Schedule R pilot** (`44-schedr-pilot.R`, 10 organizations, 134
+filing-years). For each filing the script pools the Part VII of every
+related tax-exempt organization on Schedule R Part II, in both directions,
+for the same year. The SR-P02 tables are public at
+s3://nccs-efile/public/efile_v2_3/.
+- **Unified network** (half or more of the filer's roster also appears at a
+  sibling): 91 filing-years. In 69 of them the label gives the seat to the
+  network CEO. Examples: S027, S098, S121, S191, with 80-100% overlap.
+- **Distinct roster:** 28 filing-years, of which 22 have a CEO paid by the
+  filer. Examples: S053, S193, with 14-29% overlap.
+- **Officer on loan** (partial overlap, system CEO in the seat): 11, mostly
+  S113.
+- **The decision does not need adjudication.** Whether the filer lists its
+  own head is already in Part VII. Schedule R confirms that the person in the
+  seat heads the network. It adds two features: network size and roster
+  overlap.
+- **Caveat.** In the CommonSpirit/CHI network (S010, S184, S188), about 190
+  related organizations share one system board, so overlap there measures
+  the board, not the executives.
+- **Data note.** Some 2014-18 Part VII rows hold the name in
+  `F9_07_COMP_DTK_EXPL_NAME_PERS` or `..._NAME_ORG_L1`, not `..._NAME_PERS`.
+  Names are matched on first initial plus surname.
+
+Files: `PARTVII_DIR/round1/consensus.csv`,
+`round1-labeling/adjudication/human-decisions.csv`, and
+`PARTVII_DIR/schedr/pilot-{network,people,verdict}.csv`.
+
+**Accuracy target, revised (2026-12-14).** A decision path can be
+auto-accepted when the Wilson lower bound of its precision is at least
+**96%**. Keep working toward 99%. The 96% bar is a working target so the lab
+can move on if 99% turns out to be unreachable.
+
+**Staffed swaps.** The 97 staffed swaps come from 23 organizations
+(`round1/staffed-swaps.csv`).
+- **Schedule R flags them.** The swap rate is:
+  - 17.9% for staffed filings that another filer lists on Schedule R (74 of
+    97 swaps);
+  - 5.8% for filings that only list related organizations;
+  - 3.1% for filings with no Schedule R ties.
+- **The labeled CEO is usually titled "President", without "CEO"** (64 of 97
+  swaps).
+  - Hospital and system subsidiaries title the local head "PRESIDENT, EASTERN
+    REGION", "PRESIDENT - NWH", "SR ADMINISTRATOR/PRESIDENT" or
+    "ADMINISTRATOR".
+  - Step 09 does not designate these titles. It falls back to a pay-ranked
+    imputation, which picks a physician, a VP or a former officer: 57 swaps
+    are on the imputed path.
+- **The DUAL decisions do not change the CEO score.** The score counts only
+  the CEO flag, not the role or board labels.
+- **Candidate rules** (precision on staffed round-1 filings):
+  - **A paid full-time president is the CEO.**
+    - 98.7% precision on 153 filings with no Schedule R ties.
+    - 72-80% inside networks, where "MARKET PRESIDENT", "SVP - PRESIDENT
+      GERMANTOWN" and "PRESIDENT OF CHILDREN'S HOSPITAL" are unit heads under
+      the system CEO.
+    - So it can run outside networks. Inside them the unit qualifier has to
+      be parsed, which is a Schedule R gated rule.
+  - **Never impute a clinical title as CEO:** the 11 such picks are all
+    wrong. **Former officers:** 77% (26 picks).
+
+### F-047 Candidate CEO rules over model 0 (tested; R1 + R2 worth keeping)
+
+`46-ceo-rules-test.R` applies each rule as a layer over model 0's CEO picks
+on the round-1 development labels. Scoring follows `40` (staffed filings, n =
+1,071). Loss uses the severity weights: swap 5, miss 3, extra 1.
+
+| Rules | CEO right | Swap | Miss | Extra | Loss / 100 |
+|---|---|---|---|---|---|
+| model 0 | 84.1% | 97 | 11 | 59 | 53.9 |
+| R1: paid full-time president, no Schedule R ties | 84.8% | 95 | 11 | 54 | 52.5 |
+| R2: never impute a clinical title | 84.4% | 90 | 16 | 59 | 52.0 |
+| **R1 + R2** | **85.1%** | **88** | **16** | **54** | **50.6** |
+| R3: never impute a former officer | 83.2% | 95 | 23 | 59 | 56.3 |
+| R1n: R1 inside networks, unqualified title | 85.0% | 107 | 11 | 40 | 56.8 |
+| R4: network, best-paid full-time exec title, else unpaid system CEO | 86.4% | 115 | 10 | 18 | 58.2 |
+| R1 + R2 + R4 | 87.1% | 110 | 13 | 13 | 56.2 |
+
+- **R1 + R2 is the only combination that lowers loss** (53.9 to 50.6).
+  - The R1 path is 97.9% precise (94 of 96 named), but its lower bound is
+    92.7%, still short of 96%.
+  - Replacing a clinical pick usually finds no good substitute: re-imputed
+    picks are right 2 times in 6. So R2 turns swaps into misses, which still
+    lowers loss.
+- **R3 hurts.** A "former" officer picked by pay is often the outgoing CEO,
+  who is a labeled CEO.
+- **R1n and R4 raise accuracy but raise loss.** Inside networks they turn
+  extras (two picks, one right) into swaps. S071 is an example: a union
+  local whose paid full-time president is not the labeled CEO, because the
+  business manager is.
+- **What is left.** The remaining staffed error is network swaps: a system
+  CEO versus a unit head titled "PRESIDENT, <unit>". The title alone cannot
+  separate them. The next step is to match the unit qualifier against the
+  filer's own name, and to use Schedule R roster overlap (F-046) to tell the
+  network head from the local head.
+
+Output: `panel-results/eval-ceo-rules-round1.csv`.
+
+### F-048 Never-CEO title families, and unit-name matching in networks
+
+**Never-CEO families** (`47-never-ceo-families.R`). The data are the paid
+people in the round-0 and round-1 development labels, one row per person per
+filing. Step 09 had no such exclusion: a paid person with the officer box or a
+leadership title could be imputed CEO whatever the job.
+
+| Family (no chief-executive word in the title) | Paid people | Labeled CEO | Top-paid in filing |
+|---|---|---|---|
+| Physician | 503 | 0 | 72 |
+| Medical director / CMO / chief of staff | 194 | 0 | 20 |
+| Nursing | 141 | 0 | 5 |
+| Other clinical (pharmacy, dental, therapy, ...) | 97 | 0 | 14 |
+| HR, marketing, communications | 195 | 0 | 0 |
+| Counsel | 86 | 0 | 0 |
+| Academic (professor, dean, research) | 57 | 0 | 4 |
+| IT / engineering | 53 | 0 | 2 |
+| Development / fundraising | 102 | 1 | 9 |
+| Finance (CFO, controller, treasurer) | 768 | 18 | 68 |
+| Operations (COO) | 300 | 9 | 24 |
+
+- **Finance and operations.** Every finance and operations CEO is either a
+  membership-organization treasurer under rule U (F-046), or a COO or
+  director of operations who is the only executive listed (S072, S055).
+- **Artistic titles are excluded from the list.** Rule C (F-042) can make an
+  artistic director a co-CEO.
+
+**Rule X** (in `46-ceo-rules-test.R`):
+- An imputed pick in a never-CEO family is replaced by the best-paid officer
+  outside those families.
+- Finance and operations picks are replaced only when another candidate
+  exists.
+
+| Rules (staffed, n = 1,071) | CEO right | Swap | Miss | Extra | Loss / 100 |
+|---|---|---|---|---|---|
+| model 0 | 84.1% | 97 | 11 | 59 | 53.9 |
+| X | 85.2% | 82 | 16 | 59 | 48.3 |
+| **R1 + X** | **85.7%** | **81** | **16** | **54** | **47.4** |
+
+- X changes 15 picks, 13 of them correctly.
+- R1 + X is the best set so far. It replaces R1 + R2 of F-047.
+
+**Unit-name matching in networks (rule N): rejected.**
+- The method: a title qualifier is matched against the filer's name (words
+  or acronym) and against its Schedule R related-organization names.
+- It rarely applies. Only 45 of 1,532 executive rows in network filings
+  match the filer's name.
+- It does not separate local from system heads:
+  - 42% of filer-matched rows are the labeled CEO;
+  - 36% of rows matching only a related organization are.
+- It adds loss: R1 + X + N scores 48.4, against 47.4 for R1 + X.
+- **Why it fails.** Supporting organizations carry their beneficiary's name.
+  "CPMA PRESIDENT" at a CPMA foundation and "ATLANTIC CAPE PRESIDENT" at a
+  college foundation name the beneficiary's head. "PRESIDENT - PHS" in a
+  Presbyterian Healthcare filing is a unit president under the system CEO.
+- **What may work instead.** Network swaps need relationship direction, not
+  names. Useful signals:
+  - whether the filer is a supporting organization or foundation;
+  - who controls whom on Schedule R (controlling-organization name);
+  - roster overlap (F-046).
+
+### F-049 Never-CEO filter and paid-president rule in step 09
+
+`R/09-conditional-logic.R` changes:
+
+- **Never-CEO families.** A title in a never-CEO family (F-048;
+  `never_ceo_pattern()`), with no chief-executive word, is never imputed CEO
+  from pay. A "vice president" does not count as a chief-executive word.
+- **Finance and operations titles.** These are imputed only when no other
+  person is eligible.
+- **Paid-president rule (optional `network.x` input).**
+  - For a filing with `network.x = 0`, the best-paid full-time president is
+    the one imputed.
+  - Filings with no `network.x` column are unchanged.
+
+**Regression check.** One demo filing changed. "HEAD OF APPLIED RESEARCH,
+BOARD MEMBER" was replaced as CEO by the "EXECUTIVE DIRECTOR". The reference
+was re-based (md5 `c720ec9a…`), and the unit tests pass.
+
+**Round-1 labels, step 09 rerun on the same 2,501 filings.** The network flag
+comes from Schedule R ties; 1,069 filings are in a network.
+
+| Run (staffed, n = 1,071) | CEO right | Swap | Miss | Extra |
+|---|---|---|---|---|
+| Before | 84.2% | 96 | 11 | 59 |
+| Never-CEO filter | 84.5% | 93 | 11 | 59 |
+| + paid-president rule (`network.x`) | 84.6% | 92 | 11 | 59 |
+
+The gain is about a third of the lab estimate (F-048: 81 swaps). There are
+two reasons:
+
+1. **Wrong replacement picks.** All 13 specialist picks are dropped, but the
+   next imputed person is often wrong too. In S133 (2012–16), the
+   president/director is paid $550k–$1M at 20 hours with the trustee box, so
+   the chair pattern (a trustee president under 25 hours) excludes them.
+   The pick moves to a CFO or another executive instead. The lab layer
+   re-imputed without that exclusion.
+2. **The president rule only reaches pay-imputed picks in step 09.** The lab
+   version also replaced thesaurus picks and co-CEO extras. This is why extras
+   fell 59 → 54 in the lab but not here.
+
+**Follow-up fixes (tested 2026-12-14):**
+
+- **Chair-pattern pay exemption: adopted.** A trustee president working
+  under 25 hours is treated as a board chair unless they are the filing's
+  best-paid person at $100k or more.
+  - Round 1, staffed filings: 85.0% CEO right; 88 swaps, 11 misses, 59 extras.
+  - Round 1, all filings: 134 swaps (was 139) and 139 misses (was 148).
+  - CEO-in-board-run errors rise from 28 to 35. These carry a weight of 0.1,
+    so the net weighted loss still falls.
+  - A 10-hour floor on the exemption left the demo unchanged, but it gave
+    back 9 of the misses and added 2 swaps, so it was dropped.
+  - **Demo change:** one demo filing changed. A "CHAIRMAN/ PRESIDENT" paid
+    $110k at 1 hour a week is now the imputed CEO. The demo was re-based (md5
+    `3e3316bc…`).
+- **Paid-president rule outranking a thesaurus pick: rejected.** It made no
+  change on round 1. The one remaining case is a school (S134): the labeled
+  CEO is the paid president, while the principals and superintendent hold
+  CEO titles.

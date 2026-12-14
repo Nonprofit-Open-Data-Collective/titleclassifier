@@ -3,7 +3,7 @@ source_file: F9-P07-T01-COMPENSATION-2023.CSV
 seed: 1234   target_rows: 4000
 demo_rows: 4000   demo_orgs: 493
 reference_rows: 4125   reference_cols: 118
-reference_hash_md5: 90179244b6b3f8d5c1c85a9c8dd3b1a1
+reference_hash_md5: 3e3316bc6cbbc77b5b89e1641cba3491
 title.standard_NA_rate: 0.0448
 
 per-column NA rate:
@@ -113,8 +113,8 @@ per-column NA rate:
   url: 0
   role.position: 0
   role.final: 0
-  role.board: 0.12
-  role.ceo: 0.9455
+  role.board: 0.1205
+  role.ceo: 0.945
   role.source: 0
   role.method: 0
   role.primary: 0

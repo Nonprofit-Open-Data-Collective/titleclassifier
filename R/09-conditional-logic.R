@@ -62,6 +62,18 @@ conditional_logic <- function(comp.data)
 #'      imputed, or when its CEO's title is one the entry outranks. A
 #'      stipend title (a lodge secretary) is never imputed.
 #'
+#' **Never imputed from pay:** physicians, nurses and other clinicians,
+#' medical directors, counsel, academics, IT, HR / marketing and development
+#' staff, whose titles name no chief-executive job (F-048). A finance or
+#' operations title is imputed only when no other candidate exists.
+#'
+#' **Optional network flag.** When `comp.data` has a `network.x` column (1
+#' for a filing whose organization belongs to a Schedule R network, 0 for
+#' one that does not), the best-paid full-time president of a filing with
+#' `network.x = 0` and no designated CEO is the imputed CEO (F-047). Inside
+#' a network a president often heads a unit under the system CEO, so the
+#' rule is not used there, nor when the column is absent.
+#'
 #' A past president or president-elect (a FORMER or FUTURE status from step
 #' 06, with no date) holds a board seat (MEMBER), not the office. An imputed
 #' leader who reports hours must work at least 5 a week, unless they are a
@@ -168,6 +180,24 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
                  ( grepl( "PRESIDENT|CHAIR", title ) & ! grepl( "VICE", title ) )
   lead_title  <- level %in% c( "CEO", "OFFICER", "MANAGER" ) |
                  grepl( "\\bCEO\\b|CHIEF|EXECUTIVE|PRESIDENT|\\bDIRECTOR\\b|MANAGER|ADMINISTRATOR|SUPERINTENDENT|PRINCIPAL|\\bDEAN\\b|\\bHEAD\\b|OFFICER", title )
+  # never-CEO families (F-048): specialist jobs that are often the best paid
+  # in a filing but are never its chief executive (0 of 1,326 labeled paid
+  # people). They are never imputed CEO from pay. Finance and operations
+  # titles are CEO about 2% of the time, always when no one else could be: they
+  # are imputed only when no other candidate exists. A title with a
+  # chief-executive word ("President & CEO, MD") is not in a family.
+  ceo_word    <- grepl( "\\bCEO\\b|CHIEF EXECUTIVE|PRESIDENT|EXECUTIVE DIRECTOR|ADMINISTRATOR|HEAD OF SCHOOL|SUPERINTENDENT|GENERAL MANAGER|MANAGING DIRECTOR",
+                        gsub( "VICE[- ]?PRESIDENT|\\bVP\\b|\\bSVP\\b|\\bEVP\\b", " ", title ) )
+  never_fam   <- ! ceo_word & grepl( never_ceo_pattern(), title )
+  finops_fam  <- ! ceo_word & ! never_fam &
+                 grepl( "\\bCFO\\b|CHIEF FINANCIAL|FINANCE|FINANCIAL OFFICER|CONTROLLER|COMPTROLLER|\\bCOO\\b|CHIEF OPERATING|OPERATIONS", title ) &
+                 ! grepl( "TREASURER|SECRETARY", title )
+  # a paid full-time president outside a network (F-047): used only when the
+  # input says which filings belong to a network (network.x, 1 or 0; from
+  # Schedule R), since inside one a "president" often heads a unit
+  pres_only   <- grepl( "\\bPRES(IDENT)?\\b", title ) &
+                 ! grepl( "VICE|\\bVP\\b|PAST|FORMER|\\bEX\\b|ELECT|ASST|ASSISTANT|MEDICAL STAFF|AUXILIARY|GUILD", title )
+  network     <- if( is.null( d$network.x ) ) rep( NA, nrow(d) ) else suppressWarnings( as.numeric( d$network.x ) )
 
   # ---- 1. position, per row ----------------------------------------------------
   position <- data.table::fcase(
@@ -190,7 +220,9 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
              .cb_tru = cb_tru, .cb_off = cb_off, .ceo_t = level == "CEO",
              .exec = exec_title, .board_t = board_title, .pres = pres_chair,
              .lead = lead_title, .level = level, .brole = brole,
-             .interim = box( d$interim.x ), .boxes = boxes ) ]
+             .interim = box( d$interim.x ), .boxes = boxes,
+             .never = never_fam, .finops = finops_fam, .ceo_word = ceo_word, .pres_only = pres_only,
+             .network = network ) ]
 
   # ---- 2. one position per person ----------------------------------------------
   rank <- c( officer = 1L, board_officer = 2L, board = 3L, staff = 4L, unknown = 5L )
@@ -237,6 +269,8 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
              .p_pres = any(.pres), .p_interim = any(.interim),
              .p_th_ceo = any(.th_ceo), .p_th_not = any(.th_not) & ! any(.th_ceo),
              .p_th_out = .th_out[ .th_ceo ][1], .p_titles = paste( unique(.v7), collapse = " | " ),
+             .p_never = any(.never) & ! any(.ceo_word), .p_finops = any(.finops) & ! any(.ceo_word) & ! any(.never),
+             .p_pres_only = any(.pres_only),
              .p_titles6 = paste( unique(.v6), collapse = " | " ) ),
      by = .( object.id, person.id ) ]
 
@@ -245,13 +279,25 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
   # an unpaid executive director with no checkbox is still the executive
   # director: only a board-only position rules a CEO title out
   p[ , .desig := .p_ceo_t & role.position %in% c( "officer", "board_officer", "unknown" ) & ! .p_th_not ]
-  p[ , .chair_pattern := .p_tru & .p_hrs < 25 & .p_pres ]
+  # a trustee president working under 25 hours chairs the board, unless they
+  # are the filing's best paid at $100k or more: a salaried president
+  # who reports board hours (F-049)
+  p[ , .top_pay := .p_comp >= 100000 & .p_comp == max( .p_comp ), by = object.id ]
+  p[ , .chair_pattern := .p_tru & .p_hrs < 25 & .p_pres & ! .top_pay ]
   # an imputed leader must do more than token work: 15+ hours a week or $25k+,
   # and, when hours are reported, at least 5 a week: pay for a seat held an
   # hour a week is a stipend or comes from a related organization (F-032).
   # A thesaurus "not_ceo" title is never imputed (F-033)
   p[ , .elig := .p_paid & ! .chair_pattern & ( .p_off | .p_lead ) & ! .p_th_not &
                 ( .p_hrs >= 15 | .p_comp >= 25000 ) & ( .p_hrs >= 5 | .p_hrs == 0 | .p_pres ) ]
+  # never-CEO families are never imputed; finance and operations only when
+  # no one else is eligible (F-048)
+  p[ , .elig := .elig & ! .p_never ]
+  p[ , .elig := .elig & ( ! .p_finops | ! any( .elig & ! .p_finops ) ), by = object.id ]
+  # outside a network (network.x = 0), the best-paid full-time president is
+  # the one imputed (F-047)
+  p[ , .pres_ft := .elig & .p_pres_only & .p_hrs >= 35 & .network %in% 0 ]
+  p[ , .elig := .elig & ( .pres_ft | ! any( .pres_ft ) ), by = object.id ]
   p[ , `:=`( .n_desig = sum(.desig), .any_paid = any(.p_paid),
              .best = if( any(.elig) ) max( .p_comp[.elig] ) else NA_real_ ),
      by = object.id ]
@@ -515,3 +561,15 @@ director_correction <- function(df)
 
   return(df)
 }
+
+# Title families never imputed CEO from pay (F-048): clinical, legal, academic,
+# IT, HR / marketing and development jobs. On the round-0 and round-1 labels,
+# none of the 1,326 paid people with such a title (and no chief-executive word)
+# is the chief executive, though 137 of them are their filing's best paid.
+never_ceo_pattern <- function()
+  paste( "PHYSICIAN|\\bMD\\b|DOCTOR|SURGEON|HOSPITALIST|RADIOLOG|ANESTHESI|PATHOLOG|ONCOLOG|CARDIOLOG|PSYCHIATR|PEDIATRIC|NEUROLOG",
+         "MEDICAL DIRECTOR|CHIEF MEDICAL|\\bCMO\\b|MEDICAL AFFAIRS|CHIEF OF (STAFF|MEDICINE|SURGERY)|DIVISION CHIEF",
+         "NURS|\\bRN\\b|\\bCNO\\b|\\bCRNA\\b|PHARMAC|DENTIST|DENTAL|THERAPIST|PSYCHOLOGIST|OPTOMETR|VETERINAR|PODIATR",
+         "COUNSEL|ATTORNEY|LAWYER|LEGAL|PROFESSOR|FACULTY|\\bDEAN\\b|PROVOST|LECTURER|RESEARCH|SCIENTIST",
+         "INFORMATION OFFICER|TECHNOLOGY|\\bCTO\\b|SOFTWARE|ENGINEER|INFORMATICS|HUMAN RESOURCES|\\bHR\\b|MARKETING|COMMUNICATIONS|SALES",
+         "DEVELOPMENT|ADVANCEMENT|FUNDRAIS|PHILANTHROP", sep = "|" )
