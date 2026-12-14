@@ -3448,3 +3448,65 @@ need a network input.
   high and medium are untouched.
 - The holdout has no new error.
 - To score a run: `RERANK=1 ... 50-panel-rescore.R run`.
+
+### F-061 The network tags, version 2
+
+The scheme proposed in F-058 is applied as new columns in
+`round{0,1}/consensus-network.csv`. Version 1 stays in `net_tag`. Built by
+`57-tag-scheme-v2.R`; run it again after `52-network-relabel.R apply` and
+`consistency`, which rewrite the file.
+
+**The tags.**
+- `filer`: the CEO, always. The 355 version-1 "system" CEOs move here.
+- `system`: any executive of a parent, system or controlling organization,
+  not only its top few.
+- `affiliate`: version 1's `affiliate` and `unit`, merged.
+- Blank: everyone else.
+
+**Derived columns.**
+- `ceo_paid_by`: `filer` for 845 CEOs, `related` for 579.
+- `system_level`: `head` for 140 system executives, `officer` for 1,808.
+- `separate_org`: TRUE for 161 affiliate heads and FALSE for 254. It is TRUE
+  when version 1 judged the person an affiliate rather than a unit head, or
+  when the title names one of the filer's Schedule R related organizations.
+- `separate_org_named`: the name match alone, TRUE for 29. It is weak:
+  qualifiers are often acronyms ("SERMC") or absent.
+
+**The judged part: who is a parent executive.**
+- **Cases:** 648 people (2,258 rows, 66 organizations), each a non-CEO
+  left blank in version 1 where a labeler had said "system" or related pay
+  was at least own pay.
+- **Adjudication:** two Opus adjudicators, half the organizations each, read
+  each person's whole timeline. Their evidence was the cross-organization
+  link (F-060) and the organizations' rosters.
+- **Result:** 339 of the 648 people are system executives (1,294 rows),
+  including SVPs, general counsel, CFOs and HR chiefs of health systems.
+- **Kept blank:**
+  - the filer's own staff paid through a system payroll entity (physicians,
+    nurse managers, department directors);
+  - officers of a filer that is itself the parent;
+  - community trustees.
+
+| Tag, version 1 | Rows |
+|---|---|
+| filer | 1,071 |
+| system | 1,009 |
+| affiliate | 149 |
+| unit | 266 |
+
+| Tag, version 2 | Rows |
+|---|---|
+| filer | 1,424 |
+| system | 1,948 |
+| affiliate | 415 |
+
+**Calls to review.**
+- **Siblings.** The brief said "parent, system, or sibling" organization.
+  So the COOs of sibling charter networks (S183) are `system`, where version 1
+  would have called them `affiliate`.
+- **Salvation Army.** S132's board is the territorial headquarters cabinet,
+  and every member is `system`.
+- **Thin evidence.** The adjudicators flagged about 60 people, listed in
+  `network-labeling/v2/decided-*.csv` notes.
+
+The CEO mark is unchanged, so no CEO score moves.

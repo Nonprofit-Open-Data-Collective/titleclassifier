@@ -34,18 +34,32 @@ means, as it always has. Co-CEOs and changeover years are the exceptions,
 as described in [Identifying CEOs](identifying-ceos.html).
 
 The other executives in a network get a network tag that says *whom* they
-head:
+work for. The labels use version 2 of the tags (FINDINGS F-061):
 
 | Tag | Who | Usual role |
 |---|---|---|
-| **filer** | heads this filing organization, including a parent's own CEO whose pay is booked at the system | CEO |
-| **system** | the chief executive of a parent, system or national office, listed on a subsidiary's, chapter's or member's return | DUAL with a board seat, else OFFICER |
-| **affiliate** | heads another organization in the network (a subsidiary, hospital, market or region), listed on the parent's or a sibling's return | OFFICER |
-| **unit** | heads a program, site or department inside this same organization, one of several such heads | MANAGER |
+| **filer** | the filing's CEO, always, wherever the pay is booked | CEO |
+| **system** | any executive of a parent, system or national office (its CEO, CFO, counsel, a vice president), listed on a subsidiary's, chapter's or member's return | DUAL with a board seat, else OFFICER |
+| **affiliate** | heads another organization in the network (a subsidiary, hospital, market or region), or a site or program of this one | OFFICER, or MANAGER for a site |
+
+Three attributes come from the data rather than from judgment:
+
+- `ceo_paid_by` (the CEO): "filer" or "related", whichever pays more;
+- `system_level` (a system executive): "head" for a CEO, president or
+  executive director title, otherwise "officer";
+- `separate_org` (an affiliate head): whether the title names one of the
+  filer's Schedule R related organizations. A site head has none.
 
 The tag is about the person's place in the network, not their title. The
 same person can carry different tags on different returns, as the first
 example shows.
+
+Version 1 had a separate **unit** tag and tagged a CEO **system** when the
+parent's head was the filing's CEO. The two labelers disagreed most on
+exactly those calls, which the filing itself rarely settles: 310 of 335
+such CEOs had a plain title such as "President". Version 2 moves them into
+the data-derived attributes, which lifts the labelers' agreement on tags
+from 92.0% to 96.0% (F-058).
 
 ## A health system
 
@@ -67,9 +81,10 @@ Pat Lee, the system's president and CEO, is listed on three returns.
   **filer CEO**.
   - Pat Lee is listed as a director, works two hours a week here and is paid
     by the system. Pat Lee is a **system** executive with a board seat:
-    DUAL, not CEO.
+    DUAL, not CEO. The system's CFO, listed as treasurer, is a **system**
+    executive too (`system_level` "officer").
 - **Hospital C's return.** No local head is listed, so the system executive
-  who is listed is the filer CEO. The tag stays **system**, and `ceo` is Y.
+  who is listed is the CEO: tagged **filer**, with `ceo_paid_by` "related".
 
 ## A federation of chapters
 
@@ -85,7 +100,8 @@ return.
 - **Chapter 2** is run by volunteers. Its president is the board chair, and
   the chapter has no CEO.
 - **Chapter 3** has no local head. National staff run it, so the regional
-  director from the national office is the filer CEO, tagged **system**.
+  director from the national office is its CEO, tagged **filer**, with
+  `ceo_paid_by` "related" when the national office pays.
 
 The same rule covers union locals, veterans' posts and lodges, with one
 earlier decision added. In a membership organization, the paid secretary,
@@ -99,12 +115,10 @@ fig("network-sites.svg")
 ```
 
 - **Sites of one organization.** The executive directors of the North and
-  South sites are **unit** heads of one organization. They are managers, and
-  the executive director of the whole organization is the CEO. The test is
-  whether the site files its own return or appears as a related organization
-  in Schedule R:
-  - if it does, its head is an **affiliate**;
-  - if not, its head is a **unit** head.
+  South sites are **affiliate** heads with no separate organization
+  (`separate_org` FALSE). They are managers, and the executive director of
+  the whole organization is the CEO. When a site files its own return or
+  appears as a related organization in Schedule R, `separate_org` is TRUE.
 - **Co-leaders.** Two people titled co-executive director share the top job.
   Both are filer CEOs (`ceo_note = "co"`). Titles that say "co-" are the
   only case where two filer CEOs share an ordinary year.
@@ -117,17 +131,17 @@ In order:
    ("PRESIDENT, PROVIDENCE HOSPITAL") with the filer's own name and with the
    related organizations its Schedule R lists.
    - If it names the filer, the person is the **filer**.
-   - If it names a related organization, an **affiliate**.
-   - If it names a site with no return of its own, a **unit** head.
+   - If it names a related organization, or a site of the filer, an
+     **affiliate**.
 2. **Is this a parent's return?** A parent lists its subsidiaries in
    Schedule R as organizations it controls. Its CEO may show little or no pay
    from the filer and large pay from related organizations. That person is
    the **filer CEO**.
 3. **Is this a subsidiary's or chapter's return?** Its own full-time head is
    the **filer CEO**. Parent executives who work a few hours here, paid by a
-   related organization, are **system** executives.
+   related organization, are **system** executives, at any level.
 4. **Is no local head listed?** Then the system executive who is listed is
-   the filer CEO.
+   the CEO, tagged **filer**.
 
 ## What the data show
 
@@ -170,7 +184,15 @@ partly by the system.
   `org.leadership` "parent", medium confidence). This covers holding
   companies, foundations and residences run by a parent's executive. On the
   network labels, 71 of the 74 CEOs this path names are right.
-- **The network tag is not yet in step 09.** The rules that assign it will
-  be written and tested in the lab against the new labels. The
+- **A CEO ranker re-picks the low band.** `ceo_rerank()` runs after
+  `ceo_panel_continuity()` and re-picks the CEO in filings step 09 rates
+  low. On the lab's development filings, it lifts those filings from 68% to
+  83% right, and on the locked holdout, all filings from 89.8% to 92.9%
+  (F-060).
+- **Linking people across a network helps a little.** Matching people by
+  name across Schedule R related organizations adds 1.9 points in the low
+  band (F-060). The package does not read other organizations' rosters, so
+  the link is not in the shipped ranker.
+- **The network tag is not yet in step 09.** The
   [Performance](performance.html) article reports how well step 09 does.
 
