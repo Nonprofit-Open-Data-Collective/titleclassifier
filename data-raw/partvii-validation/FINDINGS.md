@@ -2652,3 +2652,43 @@ two reasons:
   change on round 1. The one remaining case is a school (S134): the labeled
   CEO is the paid president, while the principals and superintendent hold
   CEO titles.
+
+### F-050 networked990 pilot and the network-position review flag
+
+**Pilot.** `48-networked990-pilot.R` built networked990 for 2022–23, covering
+the labeled organizations and every organization within two Schedule R or
+Schedule A ties. It is not a national build. It was scored on 597 labeled
+filings; notes are in `PARTVII/n990-pilot/NOTES.md`.
+
+| Network position | Filings | Model 0 loss / 100 filings |
+|---|---|---|
+| Member or intermediate | 131 | 94.9 (CI 58–138) |
+| All other filings | 466 | about 32 |
+
+- **Schedule R alone cannot make this split.** Among filings with a Schedule
+  R tie, member filings lose 103.8 per 100 and network heads (apex) 34.4.
+- **Routing rules.**
+  - Rules that drop executives found at another member, or pick the apex's
+    CEO, did not help. The local CEO is usually listed at the parent or
+    foundation too.
+  - Pay-based variants lowered loss by 3.5 per 100, but they were tuned on
+    the same sample.
+- **Separate network classifier: not built.** The group that needs it has 131
+  filings and 16 swaps, too few.
+
+**Step 09: `network.role` input, `org.network.review` output.**
+- **Input.** An optional per-filing column, `network.role`: apex,
+  intermediate, member, peer or singleton (from networked990).
+- **Output.** `org.network.review` is TRUE for member and intermediate
+  filings, FALSE for any other role, and NA when the column is absent.
+- **Roles.** The flag changes no roles. When `network.x` is absent,
+  `network.role` also sets it: singleton is 0, any other role is 1.
+- **Check, round-1 pilot filings** (380; simplified per-filing scoring):
+
+| `org.network.review` | Filings | CEO right | Swaps | Misses | Extras |
+|---|---|---|---|---|---|
+| TRUE | 113 | 65% | 13 | 7 | 19 |
+| FALSE | 267 | 88% | 10 | 10 | 13 |
+
+- **Regression check.** The demo reference gains the column, which is NA
+  throughout; the 118 existing columns are unchanged (md5 `6cffa501…`).

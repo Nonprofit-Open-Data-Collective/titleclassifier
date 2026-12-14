@@ -2,8 +2,8 @@ titleclassifier regression reference
 source_file: F9-P07-T01-COMPENSATION-2023.CSV
 seed: 1234   target_rows: 4000
 demo_rows: 4000   demo_orgs: 493
-reference_rows: 4125   reference_cols: 118
-reference_hash_md5: 3e3316bc6cbbc77b5b89e1641cba3491
+reference_rows: 4125   reference_cols: 119
+reference_hash_md5: 6cffa50112c7ca298aa31f8cd929ec76
 title.standard_NA_rate: 0.0448
 
 per-column NA rate:
@@ -125,3 +125,4 @@ per-column NA rate:
   org.volunteer: 0
   org.leader.parttime: 0
   org.board.parttime: 0
+  org.network.review: 1

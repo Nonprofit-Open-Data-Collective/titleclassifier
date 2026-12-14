@@ -36,6 +36,10 @@ most board seats work under 20 hours a week}
 \item{org.leader.parttime}{per filing: \code{org.ceo.parttime}, or the top
 position (the CEO, else the board chair) works under 35 hours in a
 volunteer organization}
+\item{org.network.review}{per filing: TRUE when \code{network.role} is
+member or intermediate, so the CEO pick deserves less trust (a
+system executive and a local head are easily confused); FALSE for
+another role; NA without \code{network.role}}
 \item{org.board.parttime}{per filing: no board seat other than the CEO
 works over 20 hours a week}
 }
@@ -100,6 +104,27 @@ imputed, or when its CEO's title is one the entry outranks. A
 stipend title (a lodge secretary) is never imputed.
 }
 }
+
+\strong{Never imputed from pay:} physicians, nurses and other clinicians,
+medical directors, counsel, academics, IT, HR / marketing and development
+staff, whose titles name no chief-executive job (F-048). A finance or
+operations title is imputed only when no other candidate exists.
+
+\strong{Optional network flag.} When \code{comp.data} has a \code{network.x} column (1
+for a filing whose organization belongs to a Schedule R network, 0 for
+one that does not), the best-paid full-time president of a filing with
+\code{network.x = 0} and no designated CEO is the imputed CEO (F-047). Inside
+a network a president often heads a unit under the system CEO, so the
+rule is not used there, nor when the column is absent.
+
+\strong{Optional network position.} A \code{network.role} column gives the
+filing's place in its network, as networked990's constellations define
+it: \code{apex}, \code{intermediate}, \code{member}, \code{peer}, or \code{singleton} (\code{none} is
+read as \code{singleton}). It sets \code{org.network.review}. When \code{network.x} is
+absent, it also sets the network flag: \code{singleton} is 0, any other role
+is 1. No roles change because of it. On the 2022-23 lab filings, CEO picks
+in member and intermediate filings lost about three times as much as the
+rest (95 against 32 per 100 filings; \code{48-networked990-pilot.R}, F-050).
 
 A past president or president-elect (a FORMER or FUTURE status from step
 06, with no date) holds a board seat (MEMBER), not the office. An imputed

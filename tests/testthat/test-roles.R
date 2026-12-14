@@ -216,3 +216,15 @@ test_that("the part-time leadership flags describe the filing (F-043)", {
   expect_true(pf(v, "org.leader.parttime"))
   expect_false(pf(v, "org.board.parttime"))
 })
+
+test_that("network position flags member filings for review (F-050)", {
+  pf <- function(df, v) unique(resolve_roles(df, use_model = FALSE)[[v]])
+  a <- d[d$object.id == "A", ]
+  expect_true(is.na(pf(a, "org.network.review")))
+  a$network.role <- "member";    expect_true(pf(a, "org.network.review"))
+  a$network.role <- "apex";      expect_false(pf(a, "org.network.review"))
+  a$network.role <- "none";      expect_false(pf(a, "org.network.review"))
+  # roles do not change
+  b <- d[d$object.id == "A", ]; b$network.role <- "intermediate"
+  expect_equal(resolve_roles(b, use_model = FALSE)$role.final, resolve_roles(d[d$object.id == "A", ], use_model = FALSE)$role.final)
+})

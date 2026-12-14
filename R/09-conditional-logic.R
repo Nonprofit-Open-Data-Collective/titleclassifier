@@ -74,6 +74,15 @@ conditional_logic <- function(comp.data)
 #' a network a president often heads a unit under the system CEO, so the
 #' rule is not used there, nor when the column is absent.
 #'
+#' **Optional network position.** A `network.role` column gives the
+#' filing's place in its network, as networked990's constellations define
+#' it: `apex`, `intermediate`, `member`, `peer`, or `singleton` (`none` is
+#' read as `singleton`). It sets `org.network.review`. When `network.x` is
+#' absent, it also sets the network flag: `singleton` is 0, any other role
+#' is 1. No roles change because of it. On the 2022-23 lab filings, CEO picks
+#' in member and intermediate filings lost about three times as much as the
+#' rest (95 against 32 per 100 filings; `48-networked990-pilot.R`, F-050).
+#'
 #' A past president or president-elect (a FORMER or FUTURE status from step
 #' 06, with no date) holds a board seat (MEMBER), not the office. An imputed
 #' leader who reports hours must work at least 5 a week, unless they are a
@@ -122,6 +131,10 @@ conditional_logic <- function(comp.data)
 #'     \item{org.leader.parttime}{per filing: `org.ceo.parttime`, or the top
 #'       position (the CEO, else the board chair) works under 35 hours in a
 #'       volunteer organization}
+#'     \item{org.network.review}{per filing: TRUE when `network.role` is
+#'       member or intermediate, so the CEO pick deserves less trust (a
+#'       system executive and a local head are easily confused); FALSE for
+#'       another role; NA without `network.role`}
 #'     \item{org.board.parttime}{per filing: no board seat other than the CEO
 #'       works over 20 hours a week}
 #'   }
@@ -197,7 +210,11 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
   # Schedule R), since inside one a "president" often heads a unit
   pres_only   <- grepl( "\\bPRES(IDENT)?\\b", title ) &
                  ! grepl( "VICE|\\bVP\\b|PAST|FORMER|\\bEX\\b|ELECT|ASST|ASSISTANT|MEDICAL STAFF|AUXILIARY|GUILD", title )
-  network     <- if( is.null( d$network.x ) ) rep( NA, nrow(d) ) else suppressWarnings( as.numeric( d$network.x ) )
+  nrole       <- if( is.null( d$network.role ) ) rep( NA_character_, nrow(d) ) else tolower( trimws( chr( d$network.role ) ) )
+  nrole[ nrole == "none" ] <- "singleton"
+  nrole[ ! nrole %in% c( "apex", "intermediate", "member", "peer", "singleton" ) ] <- NA_character_
+  network     <- if( ! is.null( d$network.x ) ) suppressWarnings( as.numeric( d$network.x ) ) else
+                 data.table::fifelse( is.na( nrole ), NA_real_, as.numeric( nrole != "singleton" ) )
 
   # ---- 1. position, per row ----------------------------------------------------
   position <- data.table::fcase(
@@ -222,7 +239,7 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
              .lead = lead_title, .level = level, .brole = brole,
              .interim = box( d$interim.x ), .boxes = boxes,
              .never = never_fam, .finops = finops_fam, .ceo_word = ceo_word, .pres_only = pres_only,
-             .network = network ) ]
+             .network = network, .nrole = nrole ) ]
 
   # ---- 2. one position per person ----------------------------------------------
   rank <- c( officer = 1L, board_officer = 2L, board = 3L, staff = 4L, unknown = 5L )
@@ -484,6 +501,12 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
        org.board.parttime  = ! any( .p_hrs[ .seat & ! .ceo ] > 20 ) )
   }, by = object.id ]
 
+  # network position (F-050): a member or intermediate filing's CEO pick is
+  # flagged for review
+  nr <- d[ , .( org.network.review = { r <- .nrole[ ! is.na( .nrole ) ][1]
+                                       if( is.na( r ) ) NA else r %in% c( "member", "intermediate" ) } ),
+           by = object.id ]
+
   # ---- map back onto every row ---------------------------------------------------
   out <- merge( d[ , .( .row, object.id, person.id, role.position, role.source = .src,
                         role.primary = .primary ) ],
@@ -494,12 +517,13 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
   out[ pt, on = "object.id", `:=`( org.ceo.parttime = i.org.ceo.parttime, org.volunteer = i.org.volunteer,
                                    org.leader.parttime = i.org.leader.parttime,
                                    org.board.parttime = i.org.board.parttime ) ]
+  out[ nr, on = "object.id", org.network.review := i.org.network.review ]
 
   res <- as.data.frame( comp.data )
   for( v in c( "role.position", "role.final", "role.board", "role.ceo",
                "role.source", "role.method", "role.primary", "org.leadership",
                "org.type", "org.type.source", "org.ceo.parttime", "org.volunteer",
-               "org.leader.parttime", "org.board.parttime" ) )
+               "org.leader.parttime", "org.board.parttime", "org.network.review" ) )
   { res[[v]] <- out[[v]] }
 
   if( diagnostics )
