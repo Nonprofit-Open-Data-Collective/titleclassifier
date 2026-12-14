@@ -5,3 +5,9 @@ filings,orgs,ceo_right,ci_lo,ci_hi,ceo_right_w,swap,miss,extra,board_run,loss_pe
 500,56,80.8,71,88.7,80.8,20,58,16,2,58,58,regime: one
 172,16,83.1,70.9,93.5,83.1,12,10,7,0,56.4,56.4,regime: zero -> one
 56,5,98.2,95.2,100,98.2,0,1,0,0,5.4,5.4,regime: one -> zero
+313,38,88.2,79.3,95.6,88.2,14,1,19,3,29.5,29.5,staffed
+923,147,89.5,84.6,93.5,89.5,18,68,4,7,32.4,32.4,below staffed threshold
+241,25,91.3,81.5,97.7,91.3,6,1,13,1,19.1,19.1,"staffed, regime: one"
+62,9,77.4,55.4,100,77.4,8,0,6,0,74.2,74.2,"staffed, regime: zero -> one"
+7,2,100,100,100,100,0,0,0,0,0,0,"staffed, regime: one -> zero"
+3,2,33.3,0,100,33.3,0,0,0,2,6.7,6.7,"staffed, regime: zero"

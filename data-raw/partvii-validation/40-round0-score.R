@@ -67,6 +67,40 @@ ceo_tab <- function(d, by = NULL) d[, {
 ceo_all <- ceo_tab(fe)
 ceo_closed <- ceo_tab(fe[open == FALSE])
 
+# the staffed threshold (F-044): a filing reports at least 3 employees and at
+# least one full-time paid person. Below it, a volunteer-run organization may
+# or may not have a CEO, and the data often cannot say which: those filings
+# are still labeled, trained on and scored, but the performance figures are
+# also given with them left out.
+#   employees: Part I line 5 (F9_01_ACT_GVRN_EMPL_TOT); a 990-EZ reports none,
+#              so it counts the paid Part VII people instead
+#   full-time: a Part VII person paid by this organization and working 35+
+#              hours a week (Part VII lists officers and the best paid, so a
+#              full-time employee below them is not seen)
+p1f <- file.path(KEYD, "filing-part1.csv")
+if (!file.exists(p1f)) {
+  fs <- S3FileSystem$create(anonymous = TRUE, region = "us-east-1")
+  rk0 <- fread(file.path(KEYD, "row-key.csv"))
+  p1 <- rbindlist(lapply(sort(unique(rk0$taxyr)), function(y) {
+    d <- open_dataset(sprintf("nccs-efile/public/efile_v3_1/F9-P01-T00-SUMMARY-%d.parquet", y), filesystem = fs)
+    as.data.table(dplyr::collect(dplyr::filter(dplyr::select(d, OBJECTID, F9_01_ACT_GVRN_EMPL_TOT),
+                                               OBJECTID %in% !!unique(rk0$OBJECTID))))
+  }), fill = TRUE)[!duplicated(OBJECTID)]
+  fwrite(p1[, .(OBJECTID, employees = suppressWarnings(as.numeric(F9_01_ACT_GVRN_EMPL_TOT)))], p1f)
+}
+p1 <- fread(p1f)
+rk <- fread(file.path(KEYD, "row-key.csv"))[OBJECTID %in% fe$OBJECTID]
+rk[, pkey := lab_norm(person)]
+st <- rk[, .(pay = max(pay), hrs = max(hrs), ez = toupper(formtype[1]) %in% c("990EZ", "990-EZ")), by = .(OBJECTID, pkey)][
+  , .(paid_p7 = sum(pay > 0), fulltime = any(pay > 0 & hrs >= 35), ez = ez[1]), by = OBJECTID]
+st[p1, on = "OBJECTID", employees := i.employees]
+st[, emp_n := fifelse(ez | is.na(employees), as.numeric(paid_p7), employees)]
+st[, staffed := emp_n >= 3 & fulltime]
+fe[st, on = "OBJECTID", `:=`(staffed = i.staffed, employees = i.emp_n)]
+fe[is.na(staffed), staffed := FALSE]
+ceo_staffed <- ceo_tab(fe[staffed == TRUE])
+ceo_unstaffed <- ceo_tab(fe[staffed == FALSE])
+
 # 2. by CEO regime of the labeled timeline
 reg <- fe[order(taxyr), {
   k <- pmin(n_lab, 2); mode <- as.integer(names(which.max(table(k))))
@@ -74,13 +108,20 @@ reg <- fe[order(taxyr), {
                    mode >= 2, "multiple", default = "one")) }, by = ein]
 fe[reg, on = "ein", regime := i.regime]
 ceo_reg <- ceo_tab(fe, "regime")[order(-filings)]
+ceo_reg_st <- ceo_tab(fe[staffed == TRUE], "regime")[order(-filings)]
 
 # 3. confidence by step 09 path (precision of a named CEO, as persons)
 cp <- x[p_ceo == TRUE, .(correct = any(ceo), w = w[1]), by = .(OBJECTID, pkey, ceo_path = fcoalesce(ceo_path, "?"))]
-conf <- cp[, .(named = .N, correct = sum(correct), precision_w = round(100 * wm(correct, w), 1)), by = ceo_path]
-conf[, `:=`(precision = round(100 * correct / named, 1), lo95 = round(100 * lab_wilson_lo(correct, named), 1))]
-conf[, auto_accept_99 := fifelse(lo95 >= 99, "yes", fifelse(precision >= 99, "not yet proven", "no"))]
-setcolorder(conf, c("ceo_path", "named", "correct", "precision", "lo95", "precision_w", "auto_accept_99")); setorder(conf, -named)
+cp[fe, on = "OBJECTID", staffed := i.staffed]
+conf_tab <- function(cp) {
+  conf <- cp[, .(named = .N, correct = sum(correct), precision_w = round(100 * wm(correct, w), 1)), by = ceo_path]
+  conf[, `:=`(precision = round(100 * correct / named, 1), lo95 = round(100 * lab_wilson_lo(correct, named), 1))]
+  conf[, auto_accept_99 := fifelse(lo95 >= 99, "yes", fifelse(precision >= 99, "not yet proven", "no"))]
+  setcolorder(conf, c("ceo_path", "named", "correct", "precision", "lo95", "precision_w", "auto_accept_99")); setorder(conf, -named)
+  conf
+}
+conf <- conf_tab(cp)
+conf_st <- conf_tab(cp[staffed == TRUE])
 
 # 4. board seats (BOARD or DUAL) and board role, row level
 x[, lab_board := role %in% c("BOARD", "DUAL")]
@@ -100,6 +141,12 @@ cat("\nCEO task per filing (persons; CI = org-cluster bootstrap; _w = weighted t
 cat("\nsame, filings with no open CEO question:\n"); print(ceo_closed)
 cat("\nby the labeled timeline's CEO regime:\n"); print(ceo_reg)
 cat("\nconfidence by step 09 path (auto-accept needs the Wilson lower bound >= 99%):\n"); print(conf)
+cat(sprintf("\n== staffed filings only (3+ employees and a full-time paid person): %d of %d filings, %d orgs ==\n",
+            fe[staffed == TRUE, .N], nrow(fe), fe[staffed == TRUE, uniqueN(ein)]))
+cat("CEO task, staffed:\n"); print(ceo_staffed)
+cat("CEO task, below the threshold (reported apart):\n"); print(ceo_unstaffed)
+cat("by regime, staffed:\n"); print(ceo_reg_st)
+cat("confidence by path, staffed:\n"); print(conf_st)
 cat("\nboard seats:\n"); print(board); cat("board role where both say board:\n"); print(brole)
 cat("\nrole agreement by label tier (1 = labelers agreed, 2 = adjudicated, 3 = human, 4 = relabeled by policy):\n"); print(rr)
 cat("\nconfusion (rows = label, cols = model):\n"); print(confusion)
@@ -107,9 +154,11 @@ cat("\nerror filings (first 25):\n")
 print(head(fe[ok == FALSE][order(-loss), .(org_id, taxyr, err, regime)], 25))
 
 tag <- if (use_holdout) "-with-holdout" else ""
-fwrite(rbind(ceo_all[, subset := "all"], ceo_closed[, subset := "no open question"], ceo_reg[, subset := paste("regime:", regime)][, regime := NULL]),
+fwrite(rbind(ceo_all[, subset := "all"], ceo_closed[, subset := "no open question"], ceo_reg[, subset := paste("regime:", regime)][, regime := NULL],
+             ceo_staffed[, subset := "staffed"], ceo_unstaffed[, subset := "below staffed threshold"],
+             ceo_reg_st[, subset := paste("staffed, regime:", regime)][, regime := NULL]),
        file.path(RES, sprintf("eval-model0-round0-ceo%s.csv", tag)))
-fwrite(conf, file.path(RES, sprintf("eval-model0-round0-confidence%s.csv", tag)))
+fwrite(rbind(conf[, scope := "all"], conf_st[, scope := "staffed"]), file.path(RES, sprintf("eval-model0-round0-confidence%s.csv", tag)))
 fwrite(cbind(board, brole_rows = brole$rows, brole_agree = brole$agree), file.path(RES, sprintf("eval-model0-round0-board%s.csv", tag)))
 fwrite(confusion, file.path(RES, sprintf("eval-model0-round0-confusion%s.csv", tag)))
 fwrite(fe[ok == FALSE], file.path(KEYD, sprintf("model0-errors%s.csv", tag)))

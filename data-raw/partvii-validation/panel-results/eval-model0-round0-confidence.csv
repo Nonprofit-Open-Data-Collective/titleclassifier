@@ -1,6 +1,10 @@
-ceo_path,named,correct,precision,lo95,precision_w,auto_accept_99
-designated,395,383,97,94.8,97,no
-imputed,105,87,82.9,74.5,82.9,no
-co-ceo,71,45,63.4,51.8,63.4,no
-model,44,32,72.7,58.2,72.7,no
-interim,2,1,50,9.5,50,no
+ceo_path,named,correct,precision,lo95,precision_w,auto_accept_99,scope
+designated,395,383,97,94.8,97,no,all
+imputed,105,87,82.9,74.5,82.9,no,all
+co-ceo,71,45,63.4,51.8,63.4,no,all
+model,44,32,72.7,58.2,72.7,no,all
+interim,2,1,50,9.5,50,no,all
+designated,213,207,97.2,94,97.2,no,staffed
+imputed,71,60,84.5,74.3,84.5,no,staffed
+co-ceo,59,36,61,48.3,61,no,staffed
+interim,1,1,100,20.7,100,not yet proven,staffed

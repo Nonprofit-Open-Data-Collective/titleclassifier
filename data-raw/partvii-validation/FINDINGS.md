@@ -2295,3 +2295,45 @@ a labeled CEO):
   Step 09 flags fewer part-time CEOs because it misses some of the unpaid
   titled presidents that decision A makes CEO.
 - **Next:** test the flags as inputs to the president-vs-chair rule.
+
+### F-044 A staffed-organization threshold for reporting CEO accuracy
+
+In a volunteer-run organization, "CEO" does not mean the same thing. Whether
+the president leads or the board runs it together often cannot be told from
+the data. These filings are still labeled, trained on and scored. But
+`40-round0-score.R` now also reports every CEO figure for **staffed**
+filings only.
+
+**Definition** (per filing, from the filing data, so it can be computed at
+prediction time):
+- **Employees:** the filing reports at least 3, on Part I line 5
+  (`F9_01_ACT_GVRN_EMPL_TOT`). A 990-EZ reports no count, so the paid Part
+  VII people are counted instead.
+- **Full-time:** at least one Part VII person is paid by this organization
+  and works 35+ h/wk. Part VII lists only officers and the best paid, so a
+  full-time employee below them is not seen.
+- **Cache:** the Part I counts are stored in
+  `PARTVII_DIR/round0/filing-part1.csv`.
+
+Only 313 of 1,236 fold filings (38 of 160 timelines) are staffed: round-0 is
+an equal-probability draw, and most filers are small.
+
+| Model 0, folds | Filings | CEO right | Swaps | Misses | Extras | Board-run | Loss / 100 |
+|---|---|---|---|---|---|---|---|
+| All | 1,236 | 89.2% (84.4-93.2) | 32 | 69 | 23 | 10 | 31.6 |
+| Staffed | 313 | 88.2% (79.3-95.6) | 14 | 1 | 19 | 3 | 29.5 |
+| Below the threshold | 923 | 89.5% (84.6-93.5) | 18 | 68 | 4 | 7 | 32.4 |
+
+**The accuracy is about the same, but the errors differ:**
+- **Below the threshold**, the errors are misses (68 of 69). They are the
+  president-vs-chair calls, where the right answer is often not knowable.
+- **In staffed filings**, the errors are extras and swaps. Most extras come
+  from the co-ceo path, which names a second CEO beside the real one (61.0%
+  precision on staffed filings). Staffed "one CEO" timelines are 91.3% right;
+  "zero -> one" timelines are 77.4%.
+- **Designated path, staffed filings:** 97.2% precision (213 named), with a
+  lower bound of 94.0%.
+
+**Next:** for staffed organizations, tighten the co-ceo path. For the
+others, decide how much to invest, given that the answer is often not in
+the data.
