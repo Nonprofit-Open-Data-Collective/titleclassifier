@@ -3028,3 +3028,78 @@ On the holdout, 11 filings move; that is too few to judge.
 
 **Network CEO definitions** are proposed in `NETWORK-CEO-DEFINITIONS.md`
 for a labeling decision.
+
+### F-056 Relabel of the network organizations under the network CEO definitions
+
+**Data.** The network organizations of rounds 0 and 1 (132 organizations,
+holdout included: Schedule R, shared people or networked990). Of their 28,251
+rows, 6,502 executive and candidate rows were relabeled, from 1,653
+filings. Two blind labelers (A, B) worked from case files that show the whole
+roster and the Schedule R related organizations. An adjudicator decided each
+disagreement and never saw step 09. Guide: `PARTVII/network-labeling/NETWORK-GUIDE.md`.
+Script: `52-network-relabel.R` (select, cases, reconcile, apply). Output:
+`round{0,1}/consensus-network.csv`, the old consensus with the network rows
+replaced and a `net_tag` column added.
+
+**Process notes.**
+- Labeler B first assigned labels with title-rule scripts in batches 01-03,
+  06 and 13-15. Those files were set aside (`labels-B-scripted/`), and the
+  batches were relabeled row by row.
+- Rows that a human decided earlier, or that a human policy relabeled, keep
+  their role and CEO label. They take only the network tag.
+
+**Agreement (6,502 rows).**
+
+| Field | A = B |
+|---|---|
+| CEO mark | 98.9% |
+| Role | 92.4% |
+| net_tag | 92.0% |
+| All three | 86.1% |
+
+905 rows were adjudicated. Most disagreements were over two things:
+- Which system executives get `system`. The adjudicator followed rule 4: the
+  system's CEO, president, COO and CFO only.
+- The role word for unit heads (MANAGER) and for system heads who are the
+  filer CEO.
+
+The CEO mark itself was rarely in dispute.
+
+**What changed in the labels.**
+
+| Round | Rows relabeled | CEO mark flips | To Y | To blank | Role changes |
+|---|---|---|---|---|---|
+| 0 | 597 | 21 | 4 | 17 | 28 |
+| 1 | 5,905 | 83 | 60 | 23 | 571 |
+
+Tags, rounds 0 and 1: filer 1,063, system 861, unit 259, affiliate 145.
+
+**Step 09 scored on the new labels** (folds only):
+
+| Set | Filings | Old labels | Network labels |
+|---|---|---|---|
+| Round 0, network | 231 | 90.9% | 84.0% |
+| Round 0, all | 1,236 | 90.0% | 88.8% |
+| Round 1, network | 1,335 | 80.7% | 78.1% |
+| Round 1, all | 2,501 | 84.8% | 83.3% |
+
+Filings outside the networks are unchanged.
+
+- **Swaps did not move** (round 1: 98 to 97 in network filings). The
+  relabel confirms who the CEO is in nearly every network filing, so the
+  swaps step 09 makes there are real errors, not label noise.
+- **The drop comes from rule 2.** With no local head, the parent's CEO is
+  the filer's CEO. In round 1, 39 filings go from right to miss, almost all in
+  five organizations (S037, S039, S040, S132, S151). These are holding
+  companies, foundations and residences with no staff. Their president is an
+  unpaid system executive at about 1 hour a week. Step 09 calls them board-run.
+- **In round 0, 11 filings move from right to "CEO in a board-run org".**
+  The labels removed a CEO mark that step 09 still gives. These weigh 0.1 each.
+- Several filings now carry two CEO marks without a note. Most are
+  changeover years or co-presidents. One looks doubtful: S200 2022, a
+  "former president" with 0 hours.
+
+**Open decision.** Either step 09 learns rule 2 (an unpaid president on an
+unstaffed subsidiary who heads the parent becomes CEO, tagged `system`), or
+rule 2 is narrowed so these filings stay board-run, with the president tagged
+`system` and no CEO mark.

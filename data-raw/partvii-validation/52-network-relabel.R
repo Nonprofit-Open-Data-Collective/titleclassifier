@@ -173,7 +173,11 @@ if ("apply" %in% args) {
     cs[, ceo := toupper(as.character(ceo)) %in% c("TRUE", "Y")]
     old <- copy(cs)
     cs[, net_tag := ""]
-    cs[fin, on = "row_id", `:=`(role = i.role, board_role = i.board_role, ceo = i.ceo, ceo_note = i.ceo_note, net_tag = i.net_tag, tier = paste0("N", i.tier))]
+    # rows a human decided (tier 3) or a human policy relabeled (tier 4) keep
+    # their role and CEO label; they take only the network tag
+    keep <- cs[grepl("^[34]", tier), row_id]
+    cs[fin[!row_id %in% keep], on = "row_id", `:=`(role = i.role, board_role = i.board_role, ceo = i.ceo, ceo_note = i.ceo_note, net_tag = i.net_tag, tier = paste0("N", i.tier))]
+    cs[fin[row_id %in% keep], on = "row_id", net_tag := i.net_tag]
     ch <- merge(old[, .(row_id, ceo0 = ceo, role0 = role)], cs[, .(row_id, ceo, role)], by = "row_id")
     cat(sprintf("round %d: rows relabeled %d; ceo flips %d (to Y %d, to blank %d); role changes %d\n", R, cs[row_id %in% fin$row_id, .N],
                 ch[ceo0 != ceo, .N], ch[!ceo0 & ceo, .N], ch[ceo0 & !ceo, .N], ch[role0 != role, .N]))

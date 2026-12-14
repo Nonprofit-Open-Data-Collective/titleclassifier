@@ -156,7 +156,8 @@ cat("\nerror filings (first 25):\n")
 print(head(fe[ok == FALSE][order(-loss), .(org_id, taxyr, err, regime)], 25))
 
 tag <- paste0(if (only_holdout) "-holdout-only" else if (use_holdout) "-with-holdout" else "",
-              if (nzchar(Sys.getenv("PEOPLE_FILE"))) paste0("-", sub("\\.parquet$", "", basename(Sys.getenv("PEOPLE_FILE")))) else "")
+              if (nzchar(Sys.getenv("PEOPLE_FILE"))) paste0("-", sub("\\.parquet$", "", basename(Sys.getenv("PEOPLE_FILE")))) else "",
+              if (nzchar(Sys.getenv("LABELS_FILE"))) paste0("-", sub("\\.csv$", "", basename(Sys.getenv("LABELS_FILE")))) else "")
 fwrite(rbind(ceo_all[, subset := "all"], ceo_closed[, subset := "no open question"], ceo_reg[, subset := paste("regime:", regime)][, regime := NULL],
              ceo_staffed[, subset := "staffed"], ceo_unstaffed[, subset := "below staffed threshold"],
              ceo_reg_st[, subset := paste("staffed, regime:", regime)][, regime := NULL]),
