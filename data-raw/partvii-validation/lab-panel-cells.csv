@@ -1,0 +1,79 @@
+component,stratum,population,sampled,p
+archetype,clinic / health service,3209,40,0.01246
+archetype,college / university,1988,40,0.02012
+archetype,hospital,3694,40,0.01083
+archetype,museum,2985,40,0.0134
+archetype,performing arts,5251,40,0.007618
+ceoregime,multiple modal,3898,50,0.01283
+ceoregime,multiple recurring,10761,50,0.004646
+ceoregime,one -> zero,30881,50,0.001619
+ceoregime,zero -> one,40183,50,0.001244
+core,990 only | $0 | 0,328,14,0.04268
+core,990 only | $0 | 1,43,10,0.2326
+core,990 only | $0 | 2-4,91,10,0.1099
+core,990 only | $0 | 5+,50,10,0.2
+core,990 only | $1-150k | 0,18697,108,0.005776
+core,990 only | $1-150k | 1,3183,44,0.01382
+core,990 only | $1-150k | 2-4,1965,35,0.01781
+core,990 only | $1-150k | 5+,392,16,0.04082
+core,990 only | $100m+ | 0,41,10,0.2439
+core,990 only | $100m+ | 1,9,9,1
+core,990 only | $100m+ | 2-4,20,10,0.5
+core,990 only | $100m+ | 5+,2240,37,0.01652
+core,990 only | $10m-100m | 0,599,19,0.03172
+core,990 only | $10m-100m | 1,729,21,0.02881
+core,990 only | $10m-100m | 2-4,3107,44,0.01416
+core,990 only | $10m-100m | 5+,9594,77,0.008026
+core,990 only | $150k-1m | 0,32237,141,0.004374
+core,990 only | $150k-1m | 1,27298,130,0.004762
+core,990 only | $150k-1m | 2-4,9305,76,0.008168
+core,990 only | $150k-1m | 5+,3006,43,0.0143
+core,990 only | $1m-10m | 0,7675,69,0.00899
+core,990 only | $1m-10m | 1,18486,107,0.005788
+core,990 only | $1m-10m | 2-4,17101,103,0.006023
+core,990 only | $1m-10m | 5+,6977,66,0.00946
+core,990-EZ only | $0 | 0,193,11,0.05699
+core,990-EZ only | $1-150k | 0,42538,162,0.003808
+core,990-EZ only | $1-150k | 1,4718,54,0.01145
+core,990-EZ only | $1-150k | 2-4,1476,30,0.02033
+core,990-EZ only | $1-150k | 5+,522,18,0.03448
+core,990-EZ only | $150k-1m | 0,273,13,0.04762
+core,990-EZ only | $150k-1m | 1,113,10,0.0885
+core,990-EZ only | $150k-1m | 2-4,40,10,0.25
+core,990-EZ only | $150k-1m | 5+,13,10,0.7692
+core,990-EZ only | missing | 0,60,10,0.1667
+core,switcher | $0 | 0,159,10,0.06289
+core,switcher | $0 | 1,10,10,1
+core,switcher | $0 | 2-4,29,10,0.3448
+core,switcher | $0 | 5+,8,8,1
+core,switcher | $1-150k | 0,24551,123,0.00501
+core,switcher | $1-150k | 1,4405,52,0.0118
+core,switcher | $1-150k | 2-4,1211,27,0.0223
+core,switcher | $1-150k | 5+,270,13,0.04815
+core,switcher | $100m+ | 5+,12,10,0.8333
+core,switcher | $10m-100m | 0,7,7,1
+core,switcher | $10m-100m | 1,7,7,1
+core,switcher | $10m-100m | 2-4,40,10,0.25
+core,switcher | $10m-100m | 5+,66,10,0.1515
+core,switcher | $150k-1m | 0,11260,83,0.007371
+core,switcher | $150k-1m | 1,8008,70,0.008741
+core,switcher | $150k-1m | 2-4,2123,36,0.01696
+core,switcher | $150k-1m | 5+,376,15,0.03989
+core,switcher | $1m-10m | 0,256,13,0.05078
+core,switcher | $1m-10m | 1,427,16,0.03747
+core,switcher | $1m-10m | 2-4,367,15,0.04087
+core,switcher | $1m-10m | 5+,117,10,0.08547
+orgtype,cemetery,2371,30,0.01265
+orgtype,club,14401,30,0.002083
+orgtype,coop,3298,30,0.009096
+orgtype,fire,4993,30,0.006008
+orgtype,fraternal,7584,30,0.003956
+orgtype,ministry,19283,30,0.001556
+orgtype,orchestra,2396,30,0.01252
+orgtype,trust,4666,30,0.006429
+orgtype,union,13320,30,0.002252
+orgtype,university,1062,30,0.02825
+orgtype,veterans,5747,30,0.00522
+random,all,735852,400,0.0005436
+unstable,ceo blip,27594,150,0.005436
+unstable,ceo dissent,75211,150,0.001994

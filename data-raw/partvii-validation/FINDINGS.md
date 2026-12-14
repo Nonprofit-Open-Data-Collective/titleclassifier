@@ -1566,3 +1566,441 @@ better than the levels.
 
 Raw labels: `PARTVII_DIR/model-eval/<model>/batch-NN.csv`. Results:
 `panel-results/model-eval-{summary,by-stratum,usage,cost}.csv`.
+
+### F-036 Roles across 15 years: the full synthid panel, TY2010-2024 (done)
+
+**Why.** The cross-time checks in F-026 cover 6,027 organizations over
+2019-2023. The synthid build of efile v3.1 links every Part VII filer's
+people across TY2010-2024 (`s3://nccs-efile/dev/synthid/partvii-v3_1/`,
+readable without credentials). This repeats the F-026 checks on all of it and
+saves the inconsistent cases for triangulation.
+
+**Data** (`31-longpanel-crosstime.R`, 18 min on 10 workers):
+- 98 of 100 EIN buckets: 57.2 million person-years, 775,266 organizations,
+  15.0 million people linked within an organization by synthid `EMP_ID`.
+- Buckets 14 and 97 are not linked. Each holds one group return too large for
+  the linker (Hadassah; Kappa Kappa Gamma), about 2% of organizations.
+- The roles are those stored in the build: titleclassifier `1ffb8af`. Step 09
+  has changed once since then (F-034, a narrow university rule).
+
+**Coverage.**
+- 86,828 organizations file all 15 years; 291,300 file 10 or more.
+- 3.3 million people are seen in more than 5 years, and 660,000 people were
+  ever CEO.
+
+**1. Role stability.** The 2019-2023 numbers reproduce F-026, and the rates
+hardly move across the 15 years. Year-to-year agreement is 98.0-98.4% in
+every year.
+
+| Role | Pairs | Same role next year | 2019-23 only |
+|---|---|---|---|
+| BOARD | 35.7M | 99.3% | 99.3% |
+| CEO | 2.04M | 92.9% | 92.8% |
+| OFFICER | 1.69M | 88.2% | 88.0% |
+| STAFF | 597k | 87.5% | 87.5% |
+| MANAGER | 263k | 86.7% | 86.4% |
+| PROFESSIONAL | 186k | 93.8% | 93.2% |
+
+- **A form switch costs about 3 points:** 95.0-95.3% across a 990-EZ <-> 990
+  switch, against 98.2-98.6% within a form.
+- **Most flips keep the title.** BOARD <-> OFFICER, BOARD <-> CEO and
+  CEO -> BOARD are each about 0.2-0.3% of pairs, and 50-66% of them have the
+  same standardized title in both years. The role changed but the title did
+  not: the checkboxes, the pay or the field of rivals moved the call.
+
+**2. CEO continuity.** The same CEO the next year in 90.8-92.1% of
+organization-year pairs, steady over 2010-2024. About 2.5% of pairs have a
+CEO one year and none the next, and the same share the reverse.
+
+**Successions** (year pairs where no CEO carries over: 176,705 incoming and
+177,950 outgoing CEOs):
+
+| Incoming CEO, the year before | Share | Outgoing CEO, the year after | Share |
+|---|---|---|---|
+| new to the filing | 51% | gone from the filing | 58% |
+| BOARD | 21% | BOARD | 17% |
+| OFFICER | 19% | OFFICER | 15% |
+| returning after a gap | 4% | back in a later year | 4% |
+
+A fifth of new CEOs were on the board the year before, and a sixth of
+outgoing CEOs stay on it. Some of these are real (a board chair steps in), and
+some are the BOARD <-> CEO misreads below.
+
+**3. Cases for triangulation** (`PARTVII_DIR/longpanel/`):
+- **Blips:** a role that changes for one year and changes back
+  (A -> B -> A in three consecutive years). 94,627 cases in all. The CEO ones:
+  - BOARD -> CEO -> BOARD: 17,629, 66% with the same title all three years;
+  - CEO -> BOARD -> CEO: 13,710, 74% same title;
+  - OFFICER -> CEO -> OFFICER: 6,759, 76% same title.
+
+  A one-year role change under an unchanged title is the strongest single sign
+  of a classifier error.
+- **Dissent:** people seen in 3+ years who hold one role in at least two
+  thirds of them. Share of their person-years that disagree:
+
+  | Role in the year | Dissent |
+  |---|---|
+  | BOARD | 0.3% |
+  | CEO, designated by title | 2.1% |
+  | CEO, thesaurus | 6.3% |
+  | CEO, co-CEO | 6.0% |
+  | CEO, imputed (top paid) | 10.1% |
+  | CEO, model (990-EZ) | 11.9% |
+  | CEO, interim | 36.5% |
+  | OFFICER / MANAGER / STAFF | 9.0% / 9.8% / 13.4% |
+
+  Inferred CEOs (imputed or model) disagree with the person's long-run role
+  five times as often as designated ones. That is where CEO precision is lost
+  (F-031, F-035). Interim CEOs are expected to disagree.
+- **Skips:** 969,565 person-pairs seen in t-1 and t+1 but not t. In 59%
+  the organization did not file in t. Where it did (334k board pairs, 6,195
+  CEO pairs), either the filer left the person off or the linker missed the
+  match.
+
+Results: `panel-results/longpanel-*.csv`. Cases:
+`PARTVII_DIR/longpanel/{blips,dissent,persons}/bucket=NN.parquet`.
+
+### F-037 A 15-year testing panel for the refinement lab (built)
+
+**Why.** The refinement lab (`data-dev/REFINEMENT-LAB-FRAMEWORK.md`, design in
+`data-dev/refinement-lab/`) needs a fixed set of organizations followed over
+time. It also needs a recorded sample design, so population metrics can be
+re-weighted, and folds and a holdout split by organization. This extends the
+2019-2023 calibration sample (F-025) to TY2010-2024 on the synthid build
+(F-036).
+
+**Build** (`32-lab-panel.R`, 10 min on 10 workers).
+- **Frame:** 775,266 organizations in the 98 linked buckets. 39,414 are
+  excluded because they trained or labeled the current rules: the
+  calibration sample (34,705), the switch set (4,313), the CEO sample (145),
+  the CEO holdout (61) and gold v2 (238). That leaves 735,852.
+- **Components** (seed 2026):
+
+  | Component | Orgs | Eligible | Design |
+  |---|---|---|---|
+  | core | 2,092 | 266,828 filing 10+ years | form profile x median expense size x median paid people (55 cells), sqrt allocation, floor 10 |
+  | orgtype | 330 | 79,121 filing 5+ years | 30 per CEO-thesaurus type |
+  | unstable | 300 | 102,805 filing 5+ years | 150 with a CEO A-B-A blip, 150 with a CEO-related dissent (F-036) |
+  | archetype | 200 | 17,127 filing 5+ years, not 990-EZ only | 40 each: hospital, clinic, college / university, performing arts, museum (F-038) |
+  | ceoregime | 200 | 85,723 filing 5+ years | 50 each: multiple CEOs in half the years or more (3,898 in the frame), in 3+ years (10,761), sustained one -> zero (30,881), sustained zero -> one (40,183) |
+  | random | 400 | 735,852 | simple random sample: the pure random stream |
+  | legacy | 443 | the labeled sets | taken whole, purposive, no weight (labels option c) |
+
+  Each probability component records the organization's inclusion
+  probability, combined across components as pi = 1 - prod(1 - p_k), with
+  weight 1 / pi. The weights sum to 719,587, against a frame of 735,852.
+  The 2% gap comes from treating overlapping stratified draws as
+  independent.
+- **Split by organization:**
+  - a locked holdout of 832 organizations (9,937 filings), which includes
+    the 61 F-031 held-out organizations;
+  - 5 folds of 615-637 organizations each;
+  - no organization's years fall on both sides.
+- **Round-0 labels:** 200 filings, one per organization, from the random
+  component, 40 of them in the holdout. Each carries its labeling probability
+  (`label-round0.csv`).
+
+**The panel:**
+- 3,957 organizations, 47,538 filings, 595,839 person-years and 623,703
+  person-title rows, with every titleclassifier column.
+- 135,408 people linked by EMP_ID (every row linked); in the first draw,
+  37% were seen in 5+ years.
+- 3,298 organizations span 10-15 years.
+- Form profile: 2,424 file only the 990, 664 only the 990-EZ, and 869
+  switch.
+- Step 09 roles in the first draw (3,560 organizations; one row per person): BOARD 437,945, OFFICER 31,347, CEO
+  25,095, STAFF 14,492, MANAGER 5,576, PROFESSIONAL 4,582.
+
+**Not yet in the panel:** labels for the round-0 draw. (The archetype and
+CEO-regime oversamples were added in a second draw; the first draw's log is
+`PARTVII_DIR/lab-panel-run-v1.log`.)
+
+Files: `PARTVII_DIR/lab-panel/{orgs.csv, filings.parquet, people.parquet,
+classified.parquet, label-round0.csv}`; allocation in `lab-panel-cells.csv`.
+
+### F-038 Where the chief executive is not the top earner (done)
+
+**Question.** Step 09 imputes a CEO from pay when no title names one. That
+assumption fails in some organizations: universities, hospitals, orchestras.
+How often, and who out-earns the CEO?
+
+**Data** (`33-ceo-pay-rank.R`, full synthid panel TY2010-2024):
+- 1,263,784 full-990 filings where step 09 names a paid CEO *from the title*
+  (designated or co-CEO).
+- Imputed CEOs are left out, because they are top paid by construction.
+- The archetype comes from the NTEE code; 24% of these filings have none
+  usable.
+
+| Archetype | Filings | CEO not top paid | Pay ratio, top / CEO (median) | People above the CEO (median) |
+|---|---|---|---|---|
+| hospital | 34,243 | **56.4%** | 2.36 | 5 |
+| clinic / health service | 23,564 | 40.7% | 1.56 | 3 |
+| college / university | 5,607 | 30.5% | 1.94 | 2 |
+| other health | 108,858 | 20.3% | 1.71 | 2 |
+| performing arts | 17,890 | 15.0% | 1.34 | 1 |
+| religious | 24,618 | 11.8% | 1.51 | 1 |
+| foundation | 18,747 | 10.5% | 1.61 | 1 |
+| human services | 178,738 | 9.3% | 1.45 | 1 |
+| school | 61,033 | 9.1% | 1.32 | 1 |
+| museum | 14,868 | **5.2%** | 1.62 | 1 |
+
+**Who out-earns the CEO** (`panel-results/ceo-pay-rank-outearners.csv`):
+- **Hospitals:** DOCTOR 41%, unmapped titles 17% (mostly clinical),
+  BOARD MEMBER 11%, MEDICAL DIRECTOR 3%.
+- **Clinics:** DOCTOR 38%, MEDICAL DIRECTOR 15%, CMO 6%.
+- **Universities:** unmapped 23%, **BOARD PRESIDENT 21%**, BOARD MEMBER 18%,
+  CFO 4%, DEAN 3%, COACH 2%. A paid "board president" out-earning the
+  designated CEO at a university is most likely the university's president,
+  its chief executive, read as a board seat (compare F-034).
+- **Performing arts:** ARTISTIC DIRECTOR 42%, MUSIC DIRECTOR 17%.
+- **Religious:** BOARD PRESIDENT 22%, BOARD MEMBER 15%.
+- **Board titles appear among the out-earners almost everywhere**
+  (12-21% outside health). These are working boards or exec titles
+  misread as board seats, and are worth a review flag.
+
+**Reading.**
+- **Pay is a poor CEO signal in health care and higher education.** There
+  the imputation rule needs to rank among administrators (leaving out
+  clinical, academic and artistic titles), or the organization type needs
+  its own route.
+- **Museums are not hard on pay.** Their difficulty, if any, is title
+  meaning (the museum's director vs a director of collections). That calls
+  for title features, not pay features.
+- These rates feed the refinement lab's archetype features and candidate
+  rules R34-R39 (`data-dev/refinement-lab/`).
+
+Results: `panel-results/ceo-pay-rank-{archetype,ntee,outearners}.csv`.
+
+### F-039 Calibrating on the organization's timeline (done)
+
+**Why.** Section 14 of the lab design makes consistency within each
+organization's timeline the main measure of the labeling system, for as long
+as labels are few. `34-timeline-consistency.R` scores the lab panel (F-037) on
+several dimensions:
+- the CEO regime;
+- CEO and board agreement with each person's long-run role, taken from their
+  other years;
+- title stability;
+- churn;
+- pay volatility.
+
+It then checks those scores against the hand labels of the legacy
+organizations. Roles are step 09's, from the synthid build.
+
+**CEO regimes** (probability components, weighted to the population):
+
+| Regime | Orgs | Weighted % | Years with a CEO | Same CEO next year |
+|---|---|---|---|---|
+| zero | 1,161 | 55.6 | 0.5% | - |
+| one (transition years allowed) | 965 | 23.1 | 99.2% | 93.8% |
+| zero -> one | 327 | 7.9 | 55.7% | 86.4% |
+| one -> zero | 244 | 6.1 | 48.1% | 84.4% |
+| unstable | 317 | 6.0 | 55.2% | 91.6% |
+| one -> multiple, multiple -> one | 48 | 0.6 | 99% | 90-96% |
+
+Most of the weighted population has no CEO in any year: small, board-run
+organizations. Unstable timelines (three or more regime changes) have 2.6
+extra-CEO years per 100, against 0.16 in the stable "one" regime. Each
+regime's timeline goes to review as a unit.
+
+**Dimensions** (weighted):
+
+| Measure | % |
+|---|---|
+| Same CEO next year | 91.3 |
+| CEO-years that agree with the person's long-run role | 74.3 |
+| Board seats kept the next year | 98.5 |
+| Board seats that agree with the long-run role | 97.3 |
+| Board seats likely missed / likely spurious | 0.73 / 0.56 |
+| New people each year (churn) | 15.7 |
+
+- **CEO agreement is lowest for form switchers** (43-65% across size bands,
+  against 67-86% for 990-only filers). The 990-EZ years flip the label,
+  which matches F-036.
+- **Titles.** For each title, how often it is kept the next year, and how
+  often the role stays the same when it is:
+
+  | Title | Title kept | Role kept when title kept |
+  |---|---|---|
+  | CEO | 94.3% | 99.5% |
+  | EXECUTIVE DIRECTOR | 95.5% | 97.6% |
+  | BOARD PRESIDENT | 88.3% | 96.8% |
+  | CFO | 92.4% | 97.2% |
+
+  The worst roles under an unchanged title:
+
+  | Title | Role kept when title kept |
+  |---|---|
+  | BUSINESS MANAGER | 86.7% |
+  | ADMINISTRATOR | 87.9% |
+  | FIRE CHIEF | 90.1% |
+  | ASSISTANT SECRETARY | 91.4% |
+  | GENERAL MANAGER | 91.3% |
+
+  These are where step 09 is most unstable for the same title, and where the
+  role classifier should look next.
+- **Pay volatility.** A doubled or halved pay, or a move between paid and
+  unpaid, comes with a role change far more often than steady pay does:
+
+  | Role | Role change with a pay jump | Role change with steady pay |
+  |---|---|---|
+  | CEO | 27.8% | 5.5% |
+  | OFFICER | 24.6% | 7.9% |
+  | STAFF | 34.3% | 10.1% |
+
+  The pay jump is a strong cross-time feature.
+
+**Is consistency a good proxy for accuracy?**
+- **Coverage of the check:** 10,448 labeled rows, 94.6% matched to the panel
+  by filing and name, covering 205 labeled organizations.
+- **By organization: yes.**
+
+  | Consistency tertile | CEO right | Board recall | Board precision |
+  |---|---|---|---|
+  | least consistent | 71.9% | 89.5% | 95.1% |
+  | middle | 92.9% | 97.1% | 99.5% |
+  | most consistent | 95.9% | 96.5% | 98.0% |
+
+  Spearman correlations: 0.39 with CEO accuracy and 0.46 with board recall.
+  Ranking organizations by consistency puts most of the errors in the bottom
+  third.
+- **By filing: the error signatures catch the mild errors more than the bad
+  ones.**
+
+  | Error type | Labeled filings | Flagged by a signature |
+  |---|---|---|
+  | extra CEO | 12 | 33% |
+  | swap | 23 | 22% |
+  | miss | 39 | 8% |
+  | correct | 743 | 1-3.4% |
+
+  Most swaps are consistent across years: the wrong person is named every
+  year. A timeline check cannot see a steady mistake. This is the
+  hard-to-detect error ranked worst in section 14. The timeline protects
+  against blips and transitions, not swaps. Swaps need the cross-section
+  evidence (pay rank, title against archetype, F-038), plus review sampled on
+  swap risk.
+
+**Names that are not people.** peopleparser 0.2.8 `classify_names()` (trained
+on Part VII names) labels the lab panel's 519,037 person-years:
+- **organisation:** 613 rows in 78 organizations. 27 are labeled CEO, for
+  example `Mighty Consulting LLC` and `VA VETERINARY MEDICAL ASSOC`.
+- **placeholder:** 245 rows (VACANT, NONE, SEE SCHEDULE O). None are labeled
+  CEO; 209 are labeled BOARD.
+- **several people:** 19; **organisation followed by a person:** 10.
+
+These are features `name_type`, `org_score` and `is_placeholder`, with rule
+R41 (never CEO). **Data note:** in 209 lab-panel organizations (6,946 rows,
+mostly 2014-2023), `name.raw` is blank while `name` and the first and last
+names are filled. Use `name` when `name.raw` is blank.
+
+Rerun on the second draw (3,957 organizations, F-037), the weighted dimensions
+move by 0.5 points or less; the pure "multiple" regime appears (6
+organizations, 0.1% weighted).
+
+Outputs: `panel-results/timeline-{regimes, dimensions,
+dimensions-by-stratum, titles, pay-volatility, proxy-catch,
+proxy-tertiles}.csv`, and `PARTVII_DIR/lab-panel/timeline-orgs.csv` (one row
+per organization, worst first: a review queue).
+
+### F-040 One -> zero timelines, multiple CEOs, and three cross-time signals (done)
+
+`35-regime-diagnostics.R`, on the second lab-panel draw (F-037). Roles are
+step 09's.
+
+**How far to trust one -> zero.** 351 organizations (310 outside legacy).
+The median timeline has 4 CEO-less years after the last CEO year. Each case
+gets the first explanation that fits:
+
+| Explanation | Orgs | Weighted % | Read |
+|---|---|---|---|
+| last CEO still listed, same title | 111 | 36.3 | label flip, not a change |
+| nobody paid | 89 | 28.7 | plausibly real: became volunteer-run |
+| last CEO still listed, new title | 52 | 15.8 | plausible: moved to the board, emeritus |
+| moved to the 990-EZ | 32 | 10.7 | suspect: the EZ years carry little CEO evidence |
+| unlabeled paid executive title | 15 | 7.2 | likely a missed CEO |
+| other | 11 | 1.2 | |
+
+So about 45% are plausibly real and about 55% are suspect.
+- **The biggest group is a BOARD PRESIDENT** labeled CEO in some years and
+  BOARD in others, with the same person and title. That is 219 person-years
+  in about 56 organizations, on both forms. Either the earlier CEO years
+  impute a CEO to a board-run organization, or the later years miss one. The
+  timeline says the same person did the same job.
+- **EXECUTIVE DIRECTOR then labeled BOARD** (41 person-years, 7
+  organizations) is almost surely a miss.
+- **Bottom line:** treat one -> zero as a review regime, not a fact. Resolve
+  same-person, same-title flips to one label across the timeline, which
+  label to decide by pay and hours.
+
+**Multiple CEOs.**
+- **A stable multiple-CEO type exists but is rare.**
+  - Frame, 5+ years: 3,898 organizations with 2+ CEOs in at least half
+    their years, 0.6%.
+  - Panel: 6 organizations with multiple CEOs in every year, 0.1% weighted.
+  - Where it exists it is real co-leadership: the same pair the next year
+    94% of the time.
+- **Elsewhere, multiple CEOs are mostly transitions.** Inside a "one"
+  timeline, the same pair recurs only 27% of the time.
+- **By title pair:**
+
+  | Pair | Org-years | Same pair next year | Read |
+  |---|---|---|---|
+  | CEO + EXECUTIVE DIRECTOR | 509 | 58% | a system CEO + program ED, or a retitling |
+  | CEO + PRINCIPAL | 71 | 47% | schools: the extra-leader error (section 14 rank 3) |
+  | BOARD PRESIDENT + EXECUTIVE DIRECTOR | 48 | 60% | 50% all paid: the chair is often unpaid, a swap / extra risk |
+  | CEO + SVP, CEO + COO | 58 | 41-42% | 94-96% paid: officer promoted to CEO |
+
+**Signal: an executive title disappears (R43).**
+- Across org-years with a CEO the year before:
+  - the CEO title is kept 94.4% of the time;
+  - it is lost with the same CEO retitled 2.0%;
+  - it is lost with a new CEO person 1.4%;
+  - it is lost with no CEO named 2.1%.
+- In successions (a new person named CEO), the old CEO title is gone 15.3%
+  of the time, against 4.6% in other years.
+- So the signal is three times as common at a succession, but most
+  successions keep the title. Use it as a feature and a review trigger,
+  not a veto.
+- "Title lost, no CEO named" (507 org-years) is a direct miss candidate.
+
+**Signal: pay or hours flip under a stable title (R44).** These are people
+with the same single title for three years running. Pay or hours shift in
+the third year. Step 09 then changes the role:
+
+| Third year | Person-years | Role changes |
+|---|---|---|
+| nothing changes | 266,158 | 0.8% |
+| pay flips only | 4,473 | 14.9% |
+| hours cross full time (or 20+ h) only | 1,572 | 13.7-15.2% |
+| pay and hours both | 238 | 51-52% |
+
+- Most role changes on a pay flip run between CEO and BOARD: 177 CEO ->
+  BOARD when pay stops, and 109 BOARD -> CEO when pay starts. The label
+  follows pay while the title stays put.
+- **R44 as designed** keeps the role on one signal and accepts a change
+  when two agree. It would act on about 900 role changes per 270,000
+  stable person-years in the panel.
+
+**Schedule O does not reliably restore Part VII.**
+- **The sample:** 200 lab-panel filings whose Part VII points elsewhere
+  (`SO-P00-T99-SUPPLEMENTAL-INFO`).
+  - All 200 have a Schedule O.
+  - Only 24 have an entry referenced to Part VII.
+- **Title pointers** ("TRUSTEE (SEE SCHEDULE O)", 117 filings) lose nothing.
+  Their Schedule O explains hours or pay, for example that the ED is paid by
+  a university, not by this organization.
+- **Name pointers** (83 filings) leave people out of Part VII. About 1 in 6
+  has the list in Schedule O. Most of those are one preparer's template:
+  "See Supplemental Information", with names and titles run together and
+  all unpaid. The rest point to PDF attachments that the e-file data does
+  not hold:
+  - "SEE ATTACHMENT 1";
+  - "See Attached Sheet";
+  - "SEE SCHEDULE JO SALARY DISCLOSURE - PGS 34 & 38".
+
+  These are features `p7_pointer` and `p7_incomplete`, with rule R48:
+  has-CEO not available, left out of the miss counts.
+
+Outputs: `panel-results/regime-{one-to-zero, multiple-titles}.csv`,
+`signal-{exec-title-lost, pay-onset, hours-shift}.csv`.

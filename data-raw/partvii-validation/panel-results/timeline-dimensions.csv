@@ -1,0 +1,10 @@
+variable,value
+ceo_continuity,91.8
+ceo_coverage,35.2
+ceo_agree_longrun,74.1
+board_persistence,98.5
+board_agree_longrun,97.1
+board_missed_share,0.73
+board_spurious_share,0.56
+churn_new,15.7
+churn_departed,16.1

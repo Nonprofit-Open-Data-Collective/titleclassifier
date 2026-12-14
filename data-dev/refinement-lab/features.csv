@@ -1,0 +1,225 @@
+feature,family,type,encoding,description,source,tasks,runtime,status
+comp_org,A item,numeric,log1p,Reportable compensation from the filing organization,F9_07_COMP_DTK_COMP_ORG,all,filing,proposed
+comp_rltd,A item,numeric,log1p,Reportable compensation from related organizations,F9_07_COMP_DTK_COMP_RLTD,all,filing,proposed
+comp_oth,A item,numeric,log1p,Other compensation (benefits etc.),F9_07_COMP_DTK_COMP_OTH,all,filing,proposed
+comp_total,A item,numeric,log1p,Total compensation as step 09 sees it,tot.comp,all,filing,proposed
+paid,A item,binary,0/1,Any compensation > 0,tot.comp,all,filing,proposed
+paid_rltd_only,A item,binary,0/1,Paid only by related organizations (org pay 0 and related pay > 0),comp_org; comp_rltd,all,filing,proposed
+comp_bin,A item,categorical,"0 / <10k / 10-25k / 25-50k / 50-100k / 100k+",Pay band; the stipend boundaries step 09 uses ($25k) sit on a cut,tot.comp,all,filing,proposed
+hours,A item,numeric,"raw, capped 80",Average hours per week for the organization,tot.hours,all,filing,proposed
+hours_rltd,A item,numeric,"raw, capped 80",Hours for related organizations,tot.hours.incl.rltd - tot.hours,all,filing,proposed
+hours_bin,A item,categorical,"0 / 1-4 / 5-9 / 10-19 / 20-34 / 35+",Hours band; 5 / 10 / 20 / 25 / 35 are step 09 thresholds,tot.hours,all,filing,proposed
+hours_missing_paid,A item,binary,0/1,Paid but 0 hours reported (unreported hours do not rule a holder out),tot.hours; tot.comp,all,filing,proposed
+cb_indiv_trustee,A item,categorical,"yes / no / not_available",Individual trustee or director box; not_available on 990-EZ,dtk.indiv.trustee.x; formtype,all,filing,proposed
+cb_inst_trustee,A item,categorical,"yes / no / not_available",Institutional trustee box,dtk.inst.trustee.x; formtype,all,filing,proposed
+cb_officer,A item,categorical,"yes / no / not_available",Officer box,dtk.officer.x; formtype,all,filing,proposed
+cb_key_empl,A item,categorical,"yes / no / not_available",Key employee box,dtk.key.empl.x; formtype,all,filing,proposed
+cb_high_comp,A item,categorical,"yes / no / not_available",Highest compensated employee box,dtk.high.comp.x; formtype,all,filing,proposed
+cb_former,A item,categorical,"yes / no / not_available",Former officer / director / key employee box,dtk.former.x; formtype,all,filing,proposed
+cb_combo,A item,categorical,"one level per observed combination (about 12), plus not_available",The checkbox pattern as one factor (trustee+officer is the working-board signature),the five boxes,all,filing,proposed
+name_is_org,A item,binary,0/1,The row names an organization rather than a person (institutional trustee),F9_07_COMP_DTK_NAME_ORG_L1,all,filing,proposed
+flag_founder,A item,binary,0/1,Title flag from step 06,founder.x,all,filing,proposed
+flag_former,A item,binary,0/1,"PAST / FORMER / EMERITUS in title",former.x,all,filing,proposed
+flag_future,A item,binary,0/1,"ELECT / INCOMING in title",future.x,all,filing,proposed
+flag_outgoing,A item,binary,0/1,OUTGOING in title,outgoing.x,pick-CEO; role,filing,proposed
+flag_interim,A item,binary,0/1,"INTERIM / ACTING",interim.x,pick-CEO; role,filing,proposed
+flag_partial,A item,binary,0/1,Partial-year marker,partial.x,all,filing,proposed
+flag_date,A item,binary,0/1,"A date in the title (THRU 6/20, SINCE 3/21): a change during the year",date.x,pick-CEO; role,filing,proposed
+flag_ex_officio,A item,binary,0/1,EX OFFICIO,ex.officio.x,board; role,filing,proposed
+flag_at_large,A item,binary,0/1,AT LARGE,at.large.x,board; role,filing,proposed
+flag_region,A item,binary,0/1,Regional / district qualifier,region.x,role,filing,proposed
+flag_co,A item,binary,0/1,"CO- prefix (co-CEO, co-chair)",co.x,pick-CEO; role,filing,proposed
+flag_sched_o,A item,binary,0/1,"Title says SEE SCHEDULE O",sched.o.x,all,filing,proposed
+level,B comparison,categorical,"CEO / OFFICER / MANAGER / PROFESSIONAL / STAFF / none",Crosswalk employee level of the standardized title,emp.level,all,filing,proposed
+board_role_title,B comparison,categorical,"CHAIR / VICE CHAIR / SECRETARY / TREASURER / SECRETARY TREASURER / MEMBER / none",Crosswalk board role of the title,board.role,all,filing,proposed
+domain,B comparison,categorical,"executive / governance / operations / industry-specific / non-job title / none",Crosswalk domain,domain.category,role,filing,proposed
+soc_major,B comparison,categorical,2-digit SOC major group or none,Occupation group of the title,major.group,role,filing,proposed
+title_match,B comparison,categorical,"exact / pattern / none",How the title reached the crosswalk,title.match,all,filing,proposed
+exec_title,B comparison,binary,0/1,Level CEO or OFFICER (step 09 exec_title),emp.level,all,filing,proposed
+lead_title,B comparison,binary,0/1,"Step 09 lead_title: exec level or CHIEF / EXECUTIVE / PRESIDENT / DIRECTOR / MANAGER / ADMINISTRATOR / SUPERINTENDENT / PRINCIPAL / DEAN / HEAD / OFFICER",title.raw; title.standard,all,filing,proposed
+pres_chair,B comparison,binary,0/1,PRESIDENT or CHAIR without VICE (step 09 pres_chair),title.raw; title.standard; board.role,all,filing,proposed
+thesaurus_ceo,B comparison,binary,0/1,The CEO thesaurus names this title a chief executive for the org type and the pay / hours floor holds,ceo.thesaurus; org.type,pick-CEO; has-CEO,filing,proposed (needs step 09 to expose .th_ceo)
+thesaurus_not_ceo,B comparison,binary,0/1,The thesaurus names this title never-CEO at stipend pay for the org type,ceo.thesaurus; org.type,pick-CEO; has-CEO,filing,proposed (needs step 09 to expose .th_not)
+kw_<k> (raw),C presence,binary,0/1 per keyword,"The 38 keyword flags of _nobox-features.R (PRESIDENT, VICE, CHAIR, SECRETARY, TREASURER, DIRECTOR, TRUSTEE, EXECUTIVE, CEO, CHIEF, MANAGER, ADMINISTRATOR, FOUNDER, DEPUTY, PAST, PHYSICIAN, PASTOR, PRINCIPAL, DEAN, FINANCE ...) on the raw title",title.raw,all,filing,proposed
+kw_<k> (tri-state),C presence,categorical,"both / raw only / standard only / neither",The same keywords on the raw vs the standardized title. RAW ONLY catches signals the standardizer dropped (CEO/PRESIDENT -> BOARD PRESIDENT),title.raw; title.standard,all,filing,proposed
+split_title,C presence,binary,0/1,The person's title was split into 2+ rows,title.count; person rows,all,filing,proposed
+split_level_conflict,C presence,binary,0/1,The split halves disagree: one exec-level half and one board half (PRESIDENT & CEO; TRUSTEE / PHYSICIAN),title.count; emp.level; board.role per row,all,filing,proposed
+title_unmapped,C presence,binary,0/1,No standard title (NA after the crosswalk),title.standard,all,filing,proposed
+sim_ceo,D similarity,numeric,0-1,Jaro-Winkler of the cleaned title (v7) to CHIEF EXECUTIVE OFFICER,title.v7,pick-CEO; role,filing,proposed
+sim_ed,D similarity,numeric,0-1,Jaro-Winkler to EXECUTIVE DIRECTOR,title.v7,pick-CEO; role,filing,proposed
+sim_president,D similarity,numeric,0-1,Jaro-Winkler to PRESIDENT,title.v7,pick-CEO; role,filing,proposed
+title_truncated,D similarity,binary,0/1,"Raw title at the e-file field length limit or ending mid-word (EXECUTIVE DI)",title.raw,all,filing,proposed
+title_freq,E rarity,numeric,log1p,How many filings in the population carry this standard title,title.standard (population count),all,filing,proposed
+title_raw_freq,E rarity,numeric,log1p,How many filings carry this exact raw title,title.raw (population count),all,filing,proposed
+title_p_paid,E rarity,numeric,0-1 (smoothed),Share of the title's holders who are paid (population),title.standard; tot.comp,all,filing,proposed
+title_p_officer_box,E rarity,numeric,0-1 (smoothed),Share of the title's full-990 holders with the officer box,title.standard; dtk.officer.x,all,filing,proposed
+title_p_trustee_box,E rarity,numeric,0-1 (smoothed),Share of the title's full-990 holders with a trustee box,title.standard; trustee boxes,all,filing,proposed
+title_med_hours,E rarity,numeric,raw,Median hours of the title's holders (population),title.standard; tot.hours,all,filing,proposed
+amended,F provenance,binary,0/1,The filing is an amended return,RETURN_AMENDED_X,all,filing,proposed
+partial_year,F provenance,binary,0/1,Short tax period (RETURN_TAXPER_DAYS < 360 or partial box),RETURN_PARTIAL_X; RETURN_TAXPER_DAYS,has-CEO; pick-CEO,filing,proposed
+group_return,F provenance,binary,0/1,Group return (one EIN reporting chapters),RETURN_GROUP_X,all,filing,proposed
+list_position,F provenance,numeric,"rank, and first-listed flag",Order of the person on Part VII (TABLE_ID); filers often list the CEO or chair first,TABLE_ID,all,filing,proposed
+list_position_pct,F provenance,numeric,0-1,List position over people on the filing,TABLE_ID; num.dtk,all,filing,proposed
+pay_rank,G structure,numeric,"rank, 1 = top",Rank by pay within the filing,pay.rank,all,filing,proposed
+pay_pct_of_max,G structure,numeric,0-1,Pay over the top pay on the filing,pay.pct.of.max,all,filing,proposed
+pay_pct_of_tot,G structure,numeric,0-1,Pay over total Part VII pay,pay.pct.of.tot,all,filing,proposed
+hours_rank,G structure,numeric,"rank, 1 = top",Rank by hours,hours.rank,all,filing,proposed
+hours_pct_of_max,G structure,numeric,0-1,Hours over the most hours on the filing,hours.pct.of.max,all,filing,proposed
+top_paid,G structure,binary,0/1,Paid and top by pay,pay.rank; tot.comp,all,filing,proposed
+only_paid,G structure,binary,0/1,The only paid person,num.paid; tot.comp,all,filing,proposed
+rank_among_officers,G structure,numeric,rank,Pay rank among people with the officer box or an exec title,pay; cb_officer; exec_title,pick-CEO,filing,proposed
+n_people,H competition,numeric,log1p,People on Part VII,num.dtk,all,filing,proposed
+n_paid,H competition,numeric,log1p,Paid people,num.paid,all,filing,proposed
+n_fte,H competition,numeric,log1p,People at 40+ / 30+ hours,num.fte; num.fte.30h,all,filing,proposed
+n_ceo_titles,H competition,numeric,count,People with a CEO-level title,num.ceos,has-CEO; pick-CEO,filing,proposed
+other_ceo_title,H competition,binary,0/1,Someone else on the filing has a CEO-level title,emp.level,pick-CEO; role,filing,proposed
+n_pres,H competition,numeric,count,People titled PRESIDENT (chair-vs-CEO collisions),num.pres,pick-CEO; board,filing,proposed
+n_board_titles,H competition,numeric,count,People with a board title,num.board,board,filing,proposed
+n_officer_box,H competition,numeric,count,People with the officer box,dtk.officer.x,pick-CEO,filing,proposed
+n_trustee_box,H competition,numeric,count,People with a trustee box,trustee boxes,board,filing,proposed
+same_title_n,H competition,numeric,count,People on the filing sharing this standard title (5 DIRECTORS),title.standard,all,filing,proposed
+pay_gap_next,H competition,numeric,log ratio,Log pay ratio to the next-best-paid person (a clear top earner vs a tie),tot.comp,pick-CEO,filing,proposed
+hours_gap_next,H competition,numeric,difference,Hours gap to the next person,tot.hours,pick-CEO,filing,proposed
+top_paid_tie,H competition,binary,0/1,Two or more people tie for top pay,tot.comp,pick-CEO; has-CEO,filing,proposed
+paid_board_share,H competition,numeric,0-1,Share of board-titled people who are paid (working board),board titles; tot.comp,has-CEO; board,filing,proposed
+prev_seen,I cross-time,binary,0/1,The same person (EMP_ID) is on the org's previous filing,EMP_ID; taxyr,all,panel-past,proposed
+prev_role,I cross-time,categorical,"CEO / OFFICER / BOARD / ... / not_seen",Step 09 role of this person last year (an existing rule output: echo risk),EMP_ID; role.final(t-1),all,panel-past,proposed
+prev_title_same,I cross-time,categorical,"same / changed / not_seen",Standard title equal to last year's,EMP_ID; title.standard,all,panel-past,proposed
+prev_cb_officer,I cross-time,categorical,"yes / no / not_available / not_seen",Officer box last year,EMP_ID; dtk.officer.x(t-1),all,panel-past,proposed
+prev_comp_ratio,I cross-time,numeric,log ratio,Pay this year over last year,EMP_ID; tot.comp,all,panel-past,proposed
+tenure_years,I cross-time,numeric,count,Filings of this org the person has appeared on so far,EMP_ID; taxyr,all,panel-past,proposed
+ever_ceo_before,I cross-time,binary,0/1,Step 09 called this person CEO in any earlier year (echo risk),EMP_ID; role.final,pick-CEO; role,panel-past,proposed
+prev_ceo_here,I cross-time,binary,0/1,"Last year's CEO is on this filing (as anyone) - continuity of the incumbent",EMP_ID; role.final(t-1),has-CEO; pick-CEO,panel-past,proposed
+prev_ceo_is_me,I cross-time,binary,0/1,This person was last year's CEO and is on this filing,EMP_ID; role.final(t-1),pick-CEO,panel-past,proposed
+org_had_ceo_prev,I cross-time,binary,0/1,The org had a CEO last year,role.final(t-1),has-CEO,panel-past,proposed
+form_switch,I cross-time,categorical,"none / EZ->990 / 990->EZ",The org changed form since last year,formtype,all,panel-past,proposed
+next_role,I cross-time,categorical,"as prev_role",Step 09 role of this person next year,EMP_ID; role.final(t+1),all,panel-both,proposed (retrospective use only)
+next_title_same,I cross-time,categorical,"same / changed / not_seen",Title equal to next year's,EMP_ID; title.standard,all,panel-both,proposed (retrospective use only)
+blip_shape,I cross-time,categorical,"none / A-B-A with same title / A-B-A with changed title",Role differs from both neighbors which agree (F-036),EMP_ID; role.final(t-1; t+1),all,panel-both,proposed (retrospective use only)
+consensus_role_loo,I cross-time,categorical,"role / none (fewer than 3 other years or no 2/3 majority)",The person's modal role over their OTHER years at this org,EMP_ID; role.final,all,panel-both,proposed (retrospective use only)
+consensus_share_loo,I cross-time,numeric,0-1,Share of the other years in the modal role,EMP_ID; role.final,all,panel-both,proposed (retrospective use only)
+emp_n_years,I cross-time,numeric,count,Years the person appears at this org (synthid EMP_N_YEARS),EMP_N_YEARS,all,panel-both,proposed
+formtype,J context,categorical,"990 / 990EZ",Form; also the existing 990-EZ route,formtype,all,filing,proposed
+size,J context,categorical,"$0 / $1-150k / $150k-1m / $1m-10m / $10m-100m / $100m+ / missing",Total expenses band as in 12-panel-sample.R,F9_01_EXP_TOT_CY,all,filing,proposed
+log_expenses,J context,numeric,log1p,Total expenses,F9_01_EXP_TOT_CY,all,filing,proposed
+log_revenue,J context,numeric,log1p,Total revenue,F9_01_REV_TOT_CY,all,filing,proposed
+org_type,J context,categorical,"org_type_levels() / none",Thesaurus organization type (veterans; fraternal; union ...),org.type,all,filing,proposed
+ntee_major,J context,categorical,NTEE letter,NTEE major group,ntee_code_clean,all,filing,proposed
+subsection,J context,categorical,"501(c)(3) / (4) / (5) / (6) / (7) / (8) / other",501(c) subsection,subsection_code,all,filing,proposed
+tax_year,J context,numeric,year,Tax year (drift check),taxyr,all,filing,proposed
+board_size_bin,J context,categorical,"1-3 / 4-6 / 7-12 / 13+",Board-titled people (very small boards are a candidate slice),num.board,all,filing,proposed
+rule_position,K rule outputs,categorical,"officer / board_officer / board / staff / unknown",Step 09 layer-1 position,role.position,all,filing,proposed (echo)
+rule_source,K rule outputs,categorical,"title+pay / checkbox / title",What decided the position,role.source,all,filing,proposed (echo)
+rule_role,K rule outputs,categorical,"CEO / OFFICER / BOARD / MANAGER / PROFESSIONAL / STAFF",Step 09 final role,role.final,all,filing,proposed (echo; baseline)
+rule_ceo_type,K rule outputs,categorical,"designated / co-ceo / interim / imputed / thesaurus / model / none",How step 09 named the CEO,role.ceo,pick-CEO; has-CEO,filing,proposed (echo; baseline)
+rule_leadership,K rule outputs,categorical,"designated / thesaurus / imputed / model / board_governed / no_paid",Filing-level leadership type,org.leadership,has-CEO,filing,proposed (echo; baseline)
+rule_method,K rule outputs,categorical,"rules / model",Rules or the 990-EZ model decided the role,role.method,all,filing,proposed (echo)
+model_p_<role>,K rule outputs,numeric,0-1 per role,The 990-EZ role model's class probabilities (also scorable on full 990s with boxes hidden),predict_roles(),all,filing,proposed (needs predict_roles to return probabilities)
+rule_desig / rule_chair_pattern / rule_elig / rule_rule7,K rule outputs,binary,0/1 each,Step 09's intermediate CEO flags (.desig; .chair_pattern; .elig; .rule7),resolve_roles() internals,pick-CEO; has-CEO,filing,proposed (needs resolve_roles to expose them)
+qualifier,B comparison,categorical,"superior / subordinate / duplex / regional / committee / exofficio / none",Crosswalk title qualifier (strata): the rank or shape of the title around its base role,strata,all,filing,proposed
+qualifier_label,B comparison,categorical,"senior / executive / chief / general / grand / assistant / deputy / associate / junior / vice / co / advisory / alternate / at large / chair / lifetime / ... / none (rare levels pooled)",The qualifier word (strata.label),strata.label,all,filing,proposed
+qualifier_x_level,B comparison,categorical,qualifier x level (pooled below 30 filings),"Interaction the rules care about: subordinate CEO-level (DEPUTY / ASSISTANT EXECUTIVE DIRECTOR) is not the CEO; duplex CO- is a co-CEO; committee CHAIR is not the board chair",strata; emp.level,pick-CEO; board; role,filing,proposed
+tax_<flag>,B comparison,binary,0/1 each,"Step 08 taxonomy flags per row: emp, board, ceo, c.level, dir.vp, mgr, spec, pres, vp, treas, sec, mem (aggregated to the person: any)",emp; board; ceo; c.level; dir.vp; mgr; spec; pres; vp; treas; sec; mem,all,filing,proposed
+n_<flag>,H competition,numeric,count,"Filing counts of the same flags: num.emp, num.board, num.ceos, num.clevel, num.dirvp, num.mgr, num.spec, num.pres, num.vp, num.treas, num.sec, num.mem",num.*,all,filing,proposed
+title_mult,F provenance,binary,0/1,The raw title held a conjunction before splitting (step 03 multiple-title marker),title.mult.x,all,filing,proposed
+title_order,F provenance,numeric,position,Which half of a split title this row is (1st / 2nd ...): the first-named role is usually the primary,title.order,all,filing,proposed
+path_<step>,F provenance,binary,0/1 each,"Which steps rewrote the title: dates removed (v1->v2), conjunction (v2->v3), split (v3->v4), spelling (v4->v5), status code stripped (v5->v6), standardized (v6->v7)",title.v1 ... title.v7,all,filing,proposed
+path_n,F provenance,numeric,count,How many steps changed the title (a heavily rewritten title is less certain),title.v1 ... title.v7,all,filing,proposed
+raw_to_std_sim,D similarity,numeric,0-1,Jaro-Winkler between the raw and the final standard title (how far standardization moved it),title.raw; title.standard,all,filing,proposed
+status_current,A item,binary,0/1,"CURRENT / PRESENT in the raw title (step 06 strips it without a flag; a sign of a mid-year change)",title.raw,pick-CEO; role,filing,proposed
+consistency_title_years,I cross-time,numeric,0-1,Share of the person's other years with the same standard title (title consistency),EMP_ID; title.standard,all,panel-both,proposed
+consistency_box_years,I cross-time,numeric,0-1,Share of the person's other 990 years with the same officer / trustee boxes,EMP_ID; boxes,all,panel-both,proposed
+consistency_pay_band,I cross-time,numeric,0-1,Share of the person's other years in the same pay band,EMP_ID; tot.comp,all,panel-both,proposed
+title_change_with_role,I cross-time,categorical,"title same & role same / title same & role changed / title changed & role same / title changed & role changed / not_seen",Joint change vs last year: role moving under an unchanged title is the classifier-error signature (F-036),EMP_ID; title.standard; role.final,all,panel-past,proposed
+chair_identified,L filing structure,binary,0/1,Someone on the filing holds the board role CHAIR (from the crosswalk or step 09),board.role; role.board,all,filing,proposed
+n_chairs,L filing structure,numeric,count,How many chairs or board presidents (2+ = a transition or a chair-vs-president collision),board.role,pick-CEO; board,filing,proposed
+chair_paid,L filing structure,binary,0/1,The chair is paid,board.role; tot.comp,has-CEO; pick-CEO,filing,proposed
+chair_is_exec,L filing structure,binary,0/1,The chair also carries an exec-level title (PRESIDENT & CEO; CHAIR & CEO),board.role; emp.level per person,pick-CEO,filing,proposed
+is_the_chair,L filing structure,binary,0/1,This person is the filing's chair,board.role,pick-CEO; board; role,filing,proposed
+slate_complete,L filing structure,categorical,"count of chair / vice chair / secretary / treasurer present (0-4)",How complete the board officer slate is (a full slate means the PRESIDENT is the board's),board.role,all,filing,proposed
+exec_and_president,L filing structure,binary,0/1,"An EXECUTIVE DIRECTOR or CEO title AND a separate PRESIDENT title on the filing: the president is likely the board's",emp.level; title.standard,pick-CEO; board,filing,proposed
+n_paid_staff,L filing structure,numeric,log1p,Paid people without a board title (paid staff as opposed to stipended board),tot.comp; board.role,has-CEO; pick-CEO,filing,proposed
+paid_share,L filing structure,numeric,0-1,Share of people on Part VII who are paid,tot.comp,all,filing,proposed
+n_ft35,L filing structure,numeric,count,People at 35+ hours a week,tot.hours,has-CEO; pick-CEO,filing,proposed
+director_n,L filing structure,numeric,count,"People whose title is plain DIRECTOR (not DIRECTOR OF X, not EXECUTIVE DIRECTOR)",title.standard; title.v7,board; role,filing,proposed
+director_unpaid_share,L filing structure,numeric,0-1,Share of plain DIRECTORs who are unpaid,title.standard; tot.comp,board; role,filing,proposed
+director_trustee_share,L filing structure,numeric,0-1,Share of plain DIRECTORs with the trustee box (990 only),title.standard; trustee boxes,board; role,filing,proposed
+director_means_board,L filing structure,binary,0/1,"3+ plain DIRECTORs, mostly unpaid or trustee-boxed: DIRECTOR here names the board of directors",derived from the three above,board; role,filing,proposed
+title_repeat_max,L filing structure,numeric,count,Size of the largest group sharing one standard title (TRUSTEE x 12),title.standard,board,filing,proposed
+n_distinct_titles,L filing structure,numeric,count,Distinct standard titles on the filing,title.standard,all,filing,proposed
+board_title_share,L filing structure,numeric,0-1,Share of people with a board title,board.role,all,filing,proposed
+pay_gini,L filing structure,numeric,0-1,Gini of Part VII pay among paid people (one dominant earner vs a flat staff),tot.comp,pick-CEO,filing,proposed
+top_pay_share,L filing structure,numeric,0-1,Top earner's share of Part VII pay,tot.comp,pick-CEO,filing,proposed
+n_clinical,L filing structure,numeric,count,"Clinical titles: PHYSICIAN / DOCTOR / SURGEON / MEDICAL DIRECTOR / NURSE / CMO",title.standard; soc.label,pick-CEO,filing,proposed
+n_academic,L filing structure,numeric,count,"Academic titles: PROFESSOR / DEAN / PROVOST / COACH / ATHLETIC DIRECTOR",title.standard,pick-CEO,filing,proposed
+n_artistic,L filing structure,numeric,count,"Artistic titles: ARTISTIC / MUSIC DIRECTOR / CONDUCTOR / CHOREOGRAPHER",title.standard,pick-CEO,filing,proposed
+n_curatorial,L filing structure,numeric,count,"Content / collections titles: CURATOR / DIRECTOR OF COLLECTIONS / CONSERVATOR / REGISTRAR / ARCHIVIST",title.v7,pick-CEO; role,filing,proposed
+n_investment,L filing structure,numeric,count,"Investment titles: CIO / PORTFOLIO / INVESTMENT OFFICER",title.standard,pick-CEO,filing,proposed
+exec_slate,L filing structure,categorical,"count of CFO / COO / development / general counsel present",Size of the professional executive team (a deep slate means the CEO competes with peers),title.standard,pick-CEO,filing,proposed
+dual_head,L filing structure,categorical,"none / exec + artistic / exec + clinical / exec + academic / exec + paid president",Two leadership lines on one filing (an executive director next to an artistic director),derived,pick-CEO; has-CEO,filing,proposed
+archetype,M archetype,categorical,"hospital / clinic / college-university / school / museum / performing arts / foundation / religious / union / lodge / veterans / club / trust / cemetery / ... / other / unknown",Organization archetype from NTEE + 501(c) subsection + org_type (33-ceo-pay-rank.R mapping and org_type_levels()),ntee_code_clean; subsection_code; org.type,all,filing,proposed
+arch_ceo_not_top_rate,M archetype,numeric,0-1 (smoothed),"Prior: how often the designated CEO is not the top earner in this archetype (hospital 56%, clinic 41%, university 31%, performing arts 15%, museum 5%; F-038), computed on training folds",archetype; population,pick-CEO,filing,proposed
+outearner_title,M archetype,binary,0/1,"This title is in the archetype's out-earner lexicon: titles that out-earn the designated CEO there (DOCTOR in hospitals, ARTISTIC DIRECTOR in performing arts, COACH in universities), learned on training folds",archetype; title.standard,pick-CEO; role,filing,proposed
+outearner_present,M archetype,numeric,count,People on the filing holding an out-earner title for this archetype,archetype; title.standard,pick-CEO; has-CEO,filing,proposed
+functional_director,M archetype,binary,0/1,"DIRECTOR OF <function> or a content title (curator, collections, education, programs): runs a department, not the organization (the museum case)",title.v7; title.standard,pick-CEO; role,filing,proposed
+pay_rank_among_admin,M archetype,numeric,rank,"Pay rank after removing out-earner and clinical / academic / artistic titles: the CEO is usually top among administrators even when not top overall",tot.comp; archetype lexicon,pick-CEO,filing,proposed
+system_pay_rltd_share,M archetype,numeric,0-1,Share of the filing's Part VII pay that comes from related organizations (health systems pay executives through the parent),comp_rltd; comp_org,pick-CEO,filing,proposed
+churn_retained,I cross-time,numeric,0-1,Share of this filing's people (EMP_ID) who were on the previous filing,EMP_ID; taxyr,all,panel-past,proposed
+churn_new,I cross-time,numeric,0-1,Share of this filing's people who are new to the organization this year,EMP_ID; taxyr,all,panel-past,proposed
+churn_departed,I cross-time,numeric,0-1,Share of last year's people who are gone this year,EMP_ID; taxyr,all,panel-past,proposed
+churn_board,I cross-time,numeric,0-1,Board seats turning over (new board-role people / board-role people),EMP_ID; role.final,board; has-CEO,panel-past,proposed
+churn_staff,I cross-time,numeric,0-1,Paid non-board people turning over,EMP_ID; tot.comp; role.final,pick-CEO,panel-past,proposed
+churn_spike,I cross-time,binary,0/1,"Churn far above the org's own median with titles unchanged: a name-format change or missed link, not real turnover",EMP_ID; title.standard,all,panel-past,proposed
+is_new_person,I cross-time,binary,0/1,This person was not on any earlier filing of the org (a new CEO is often new to the filing: 51% of successions; F-036),EMP_ID; taxyr,pick-CEO; role,panel-past,proposed
+pay_cv_person,I cross-time,numeric,"CV of log1p pay, leave-one-year-out",Volatility of the person's pay across their other years at the org,EMP_ID; tot.comp,all,panel-both,proposed
+pay_jump,I cross-time,numeric,|log ratio|,Size of the change in pay since last year,EMP_ID; tot.comp,all,panel-past,proposed
+pay_vs_own_median,I cross-time,numeric,log ratio,"This year's pay over the person's median pay in other years (a partial year: incoming / outgoing CEO, severance)",EMP_ID; tot.comp,pick-CEO; role,panel-both,proposed
+pay_switch,I cross-time,categorical,"none / unpaid->paid / paid->unpaid",The person moved between paid and unpaid since last year,EMP_ID; tot.comp,all,panel-past,proposed
+hours_jump,I cross-time,numeric,|difference|,Change in hours since last year (a board member becoming staff),EMP_ID; tot.hours,all,panel-past,proposed
+rltd_shift,I cross-time,binary,0/1,Pay moved between the org and a related org since last year (a system reorganization rather than a role change),EMP_ID; comp_org; comp_rltd,pick-CEO,panel-past,proposed
+board_paid,L filing structure,categorical,"none / stipend only (< $25k or < 10 h) / some paid / most paid",Whether board-titled people are paid and how much (a paid board changes what a paid PRESIDENT means),board.role; tot.comp; tot.hours,all,filing,proposed
+n_board_paid,L filing structure,numeric,count,Board-titled people with pay > 0,board.role; tot.comp,all,filing,proposed
+box_suspect_high_comp,A item,binary,0/1,Highest-compensated box with reportable pay under the IRS $100k threshold,dtk.high.comp.x; comp_org; comp_rltd,all,filing,proposed
+box_suspect_key,A item,binary,0/1,Key-employee box with reportable pay under the IRS $150k threshold,dtk.key.empl.x; comp_org; comp_rltd,all,filing,proposed
+box_suspect_trustee,A item,binary,0/1,"Trustee box on a full-time (35+ h), paid person with a staff-level title and no board title",trustee boxes; tot.hours; tot.comp; emp.level; board.role,all,filing,proposed
+box_suspect_officer,A item,binary,0/1,"Officer box on an unpaid person with a plain member title (BOARD MEMBER, TRUSTEE, DIRECTOR)",dtk.officer.x; title.standard; tot.comp,all,filing,proposed
+box_suspect_former,A item,binary,0/1,Former box on someone with a current-term title and no FORMER / PAST flag (or the reverse),dtk.former.x; former.x,all,filing,proposed
+box_conflict_n,A item,numeric,count,How many box checks this person fails (0-5),the box_suspect_* flags,all,filing,proposed
+box_pattern,L filing structure,categorical,"none checked / every person the same box / trustee only / mixed (normal) / not_available",How the filer uses the boxes: a filer who ticks nothing or ticks the same box for everyone gives no box evidence,the five boxes,all,filing,proposed
+box_suspect_share,L filing structure,numeric,0-1,Share of the filing's people with any box_suspect flag (a careless or confused filer),box_suspect_*,all,filing,proposed
+inst_actor,A item,binary,0/1,"The row is an institution or acts for one: peopleparser::classify_names() says organisation or person and organisation, or the organization-name field or institutional trustee box is set",peopleparser classify_names(); F9_07_COMP_DTK_NAME_ORG_L1; dtk.inst.trustee.x,all,filing,proposed
+n_inst_actors,L filing structure,numeric,count,Institutional actors on the filing (bank-trusteed charitable trusts; appointed representatives),inst_actor,has-CEO; board,filing,proposed
+inst_only,L filing structure,binary,0/1,Every paid person on the filing is an institution (a bank-run trust: headless by design),inst_actor; tot.comp,has-CEO,filing,proposed
+box_same_as_prev,I cross-time,categorical,"same / changed / not_available / not_seen",The person's box pattern is the same as last year,EMP_ID; boxes,all,panel-past,proposed
+org_box_pattern_change,I cross-time,binary,0/1,The filer's box_pattern changed since last year (a new preparer or software; box evidence shifts for everyone),box_pattern; taxyr,all,panel-past,proposed
+org_box_consistency,I cross-time,numeric,0-1,"Share of the org's returning people whose boxes match last year (low = the boxes are noise at this filer)",EMP_ID; boxes,all,panel-both,proposed
+name_type,A item,categorical,"person / organisation / person and organisation / several people / placeholder","peopleparser::classify_names() (>= 0.2.7; trained on Part VII names, held-out AUC 0.9996). Use name.raw, falling back to name when name.raw is blank",peopleparser classify_names(); name.raw; name,all,filing,proposed
+org_score,A item,numeric,0-1,peopleparser's probability that the name is an organisation,peopleparser classify_names(),all,filing,proposed
+is_placeholder,A item,binary,0/1,"The name is a placeholder (VACANT, SEE SCHEDULE O, NONE): never a person, never a CEO",peopleparser classify_names(),all,filing,proposed
+n_placeholders,L filing structure,numeric,count,Placeholder rows on the filing (a filer pointing to Schedule O rather than listing people),name_type,has-CEO,filing,proposed
+exec_title_lost,I cross-time,binary,0/1,"An executive title held last year (CEO, PRESIDENT, EXECUTIVE DIRECTOR ...) is gone from this year's filing",title.standard; taxyr,has-CEO; pick-CEO,panel-past,proposed
+exec_title_gained,I cross-time,binary,0/1,An executive title appears that the org did not use last year,title.standard; taxyr,has-CEO; pick-CEO,panel-past,proposed
+exec_title_swap,I cross-time,categorical,"none / same person retitled / new person new title / title vanished, nobody new","The org's top title changed (CEO -> EXECUTIVE DIRECTOR): often a succession, sometimes a retitling",title.standard; EMP_ID,pick-CEO,panel-past,proposed
+pay_onset_stable_title,I cross-time,categorical,"none / unpaid->paid / paid->unpaid","Same person, same unique title for 2+ years, then pay starts or stops, with no second title added",EMP_ID; title.standard; tot.comp,all,panel-past,proposed
+hours_shift_stable_title,I cross-time,categorical,"none / up (to 35+ h) / down (from 35+ h) / other big change","Same person, same single title for 2+ years, then hours move across the full-time line or change by 20+ h, with no title added",EMP_ID; title.standard; tot.hours,all,panel-past,proposed
+p6_voting_members,N governance,numeric,count,"Part VI line 1a: voting members of the governing body (990 only; not on the 990-EZ)",F9_06_GVRN_NUM_VOTING_MEMB,board; has-CEO,filing,proposed
+p6_independent_members,N governance,numeric,count,Part VI line 1b: independent voting members,F9_06_GVRN_NUM_VOTING_MEMB_IND,board; has-CEO,filing,proposed
+board_size_gap,N governance,numeric,"labeled BOARD count - p6_voting_members","Independent check on the board task: positive = more board labels than voting seats (non-voting / ex officio / staff labeled BOARD), negative = seats missing from Part VII or mislabeled",role.final; F9_06_GVRN_NUM_VOTING_MEMB,board,filing,proposed
+board_size_match,N governance,categorical,"exact / within 2 / over / under / not_available",Labeled board size against Part VI voting members,board_size_gap,board,filing,proposed
+p6_nonindependent_gap,N governance,numeric,count,"Voting members minus independent members: how many board members are compensated or related (a paid CEO sitting on the board shows up here)",F9_06_GVRN_NUM_VOTING_MEMB; F9_06_GVRN_NUM_VOTING_MEMB_IND,board; has-CEO; pick-CEO,filing,proposed
+p6_ceo_comp_process,N governance,binary,0/1,Part VI 15a: a process to set the CEO / ED's pay (the filer says it has a top management official),F9_06_POLICY_COMP_PROCESS_CEO_X,has-CEO,filing,proposed
+p6_delegated_mgmt,N governance,binary,0/1,Part VI line 3: management duties delegated to a management company (no in-house CEO expected),F9_06_GVRN_DELEGATE_MGMT_DUTY_X,has-CEO,filing,proposed
+p6_members_elect,N governance,binary,0/1,Part VI lines 6-7: members or stockholders elect the board (membership organizations; officers rotate),F9_06_GVRN_MEMB_STCKHLDR_X; F9_06_GVRN_PERS_ELECT_MEMB_X,board; role,filing,proposed
+sj_filed,O schedule J,binary,0/1,Schedule J filed: someone was paid over $150k reportable (the top earners get itemized),SJ-P02 rows,pick-CEO,filing,proposed
+sj_listed,O schedule J,binary,0/1,This person is itemized on Schedule J Part II (matched by name and title),SJ_02_COMP_DTK_NAME_PERS; SJ_02_COMP_DTK_TITLE,pick-CEO; role,filing,proposed
+sj_base_share,O schedule J,numeric,0-1,"Base pay / total pay: executives get bonus, deferred and benefits; clinicians and coaches are mostly base or incentive",SJ_02_COMP_DTK_BASE_ORG; SJ_02_COMP_DTK_TOT_ORG,pick-CEO; role,filing,proposed
+sj_bonus_share,O schedule J,numeric,0-1,Bonus and incentive / total,SJ_02_COMP_DTK_BONUS_ORG; SJ_02_COMP_DTK_TOT_ORG,pick-CEO; role,filing,proposed
+sj_deferred_share,O schedule J,numeric,0-1,Deferred pay / total (long-term retention plans are typical of the chief executive),SJ_02_COMP_DTK_DEFERRED_ORG; SJ_02_COMP_DTK_TOT_ORG,pick-CEO,filing,proposed
+sj_rltd_share,O schedule J,numeric,0-1,"Pay from related orgs / total: system executives paid by the parent, a hospital CEO paid by the health system",SJ_02_COMP_DTK_TOT_RLTD; SJ_02_COMP_DTK_TOT_ORG,pick-CEO,filing,proposed
+sj_prior_990,O schedule J,binary,0/1,"Column F: pay reported as deferred on a prior 990 (a departed / retired executive still paid out, not the current CEO)",SJ_02_COMP_DTK_PRIOR_990_ORG,pick-CEO; role,filing,proposed
+sj_perks,O schedule J,numeric,count,"Part I perks (first class travel, housing, club dues, personal services, residence): usually tied to the top official",SJ_01_COMP_PROV_*_X,pick-CEO; has-CEO,filing,proposed
+sj_severance,O schedule J,binary,0/1,Part I line 4a: severance or change-of-control payment (an outgoing executive this year),SJ_01_COMP_PAY_SEVERANCE_X,pick-CEO; role,filing,proposed
+sj_ceo_rank,O schedule J,numeric,rank,This person's rank by total Schedule J pay (org + related),SJ_02_COMP_DTK_TOT_ORG; SJ_02_COMP_DTK_TOT_RLTD,pick-CEO,filing,proposed
+p7_pointer,L filing structure,categorical,"none / title points elsewhere / name points elsewhere","A Part VII row sends the reader to Schedule O, Schedule J or an attachment. A name pointer means people are missing from Part VII",name.raw; title.raw,has-CEO; board,filing,proposed
+p7_incomplete,L filing structure,binary,0/1,"A name pointer and no recoverable list: the filing's Part VII is incomplete, so has-CEO and board size are unknowable from it",p7_pointer; Schedule O text,has-CEO; board,filing,proposed
+so_paid_elsewhere,A item,binary,0/1,"Schedule O says the person is paid by another organization (a university, a parent system, a management company); seen with 'NAME SEE SCH O' pointers",SO_00_EXPLANATION_TEXT,pick-CEO; has-CEO,filing,proposed

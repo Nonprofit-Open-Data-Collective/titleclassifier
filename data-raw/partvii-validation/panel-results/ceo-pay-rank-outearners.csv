@@ -1,0 +1,171 @@
+arch,top_title,N,share
+clinic / health service,DOCTOR,3683,38.4
+clinic / health service,MEDICAL DIRECTOR,1433,14.9
+clinic / health service,(unmapped),1003,10.5
+clinic / health service,BOARD MEMBER,672,7
+clinic / health service,CHIEF MEDICAL OFFICER,576,6
+clinic / health service,CHIEF MARKETING OFFICER,502,5.2
+clinic / health service,BOARD PRESIDENT,223,2.3
+clinic / health service,CHIEF FINANCIAL OFFICER,206,2.1
+clinic / health service,NURSE,119,1.2
+clinic / health service,DIRECTOR,115,1.2
+college / university,(unmapped),394,23.1
+college / university,BOARD PRESIDENT,351,20.6
+college / university,BOARD MEMBER,303,17.7
+college / university,BOARD SECRETARY,90,5.3
+college / university,BOARD TREASURER,71,4.2
+college / university,CHIEF FINANCIAL OFFICER,65,3.8
+college / university,DEAN,46,2.7
+college / university,BOARD VICE PRESIDENT,40,2.3
+college / university,COACH,31,1.8
+college / university,PROFESSOR,21,1.2
+foundation,BOARD MEMBER,321,16.2
+foundation,CHIEF FINANCIAL OFFICER,313,15.8
+foundation,(unmapped),278,14.1
+foundation,BOARD PRESIDENT,239,12.1
+foundation,CHIEF OPERATING OFFICER,84,4.2
+foundation,BOARD SECRETARY,78,3.9
+foundation,BOARD VICE PRESIDENT,75,3.8
+foundation,BOARD TREASURER,60,3
+foundation,DIRECTOR,50,2.5
+foundation,SENIOR VICE PRESIDENT,28,1.4
+hospital,DOCTOR,7945,41.1
+hospital,(unmapped),3312,17.1
+hospital,BOARD MEMBER,2221,11.5
+hospital,BOARD PRESIDENT,579,3
+hospital,MEDICAL DIRECTOR,556,2.9
+hospital,NURSE,508,2.6
+hospital,CHIEF FINANCIAL OFFICER,465,2.4
+hospital,CHIEF MEDICAL OFFICER,317,1.6
+hospital,BOARD VICE PRESIDENT,294,1.5
+hospital,CHIEF OPERATING OFFICER,250,1.3
+human services,CHIEF FINANCIAL OFFICER,2536,15.2
+human services,(unmapped),2328,14
+human services,BOARD MEMBER,1483,8.9
+human services,BOARD PRESIDENT,1123,6.7
+human services,MEDICAL DIRECTOR,930,5.6
+human services,CHIEF OPERATING OFFICER,866,5.2
+human services,DOCTOR,755,4.5
+human services,DIRECTOR,417,2.5
+human services,BOARD VICE PRESIDENT,415,2.5
+human services,BOARD SECRETARY,354,2.1
+museum,BOARD PRESIDENT,111,14.4
+museum,(unmapped),110,14.3
+museum,BOARD MEMBER,92,11.9
+museum,CHIEF FINANCIAL OFFICER,71,9.2
+museum,DIRECTOR OF OPERATIONS,45,5.8
+museum,CHIEF OPERATING OFFICER,42,5.4
+museum,EXECUTIVE DIRECTOR,38,4.9
+museum,BOARD VICE PRESIDENT,24,3.1
+museum,DIRECTOR,17,2.2
+museum,DEPUTY DIRECTOR,15,1.9
+mutual / membership benefit,BOARD MEMBER,83,18.9
+mutual / membership benefit,CHIEF FINANCIAL OFFICER,46,10.5
+mutual / membership benefit,(unmapped),35,8
+mutual / membership benefit,CHIEF INVESTMENT OFFICER,28,6.4
+mutual / membership benefit,EXECUTIVE VICE PRESIDENT,26,5.9
+mutual / membership benefit,BOARD SECRETARY,25,5.7
+mutual / membership benefit,BOARD VICE PRESIDENT,24,5.5
+mutual / membership benefit,BOARD PRESIDENT,21,4.8
+mutual / membership benefit,CHIEF OFFICER,20,4.5
+mutual / membership benefit,BOARD TREASURER,17,3.9
+other,CHIEF FINANCIAL OFFICER,4113,14.2
+other,(unmapped),3929,13.5
+other,BOARD PRESIDENT,2960,10.2
+other,BOARD MEMBER,2719,9.4
+other,CHIEF OPERATING OFFICER,1685,5.8
+other,BOARD VICE PRESIDENT,998,3.4
+other,BOARD SECRETARY,927,3.2
+other,DOCTOR,863,3
+other,DIRECTOR,794,2.7
+other,BOARD TREASURER,591,2
+other arts,ARTISTIC DIRECTOR,419,13.2
+other arts,BOARD MEMBER,410,13
+other arts,BOARD PRESIDENT,355,11.2
+other arts,(unmapped),333,10.5
+other arts,CHIEF FINANCIAL OFFICER,215,6.8
+other arts,CHIEF OPERATING OFFICER,135,4.3
+other arts,EXECUTIVE DIRECTOR,103,3.3
+other arts,BOARD SECRETARY,90,2.8
+other arts,BOARD TREASURER,79,2.5
+other arts,MANAGING DIRECTOR,70,2.2
+other education,BOARD MEMBER,1501,20.3
+other education,(unmapped),1165,15.8
+other education,BOARD PRESIDENT,848,11.5
+other education,CHIEF FINANCIAL OFFICER,552,7.5
+other education,CHIEF OPERATING OFFICER,378,5.1
+other education,BOARD SECRETARY,294,4
+other education,BOARD TREASURER,245,3.3
+other education,BOARD VICE PRESIDENT,213,2.9
+other education,DIRECTOR,164,2.2
+other education,EXECUTIVE VICE PRESIDENT,115,1.6
+other health,(unmapped),3248,14.7
+other health,BOARD MEMBER,2745,12.5
+other health,DOCTOR,2680,12.2
+other health,CHIEF FINANCIAL OFFICER,1840,8.3
+other health,MEDICAL DIRECTOR,1739,7.9
+other health,BOARD PRESIDENT,1396,6.3
+other health,CHIEF OPERATING OFFICER,701,3.2
+other health,ADMINISTRATOR,643,2.9
+other health,CHIEF MEDICAL OFFICER,476,2.2
+other health,NURSE,473,2.1
+performing arts,ARTISTIC DIRECTOR,1125,42
+performing arts,MUSIC DIRECTOR,450,16.8
+performing arts,BOARD MEMBER,288,10.8
+performing arts,(unmapped),154,5.8
+performing arts,BOARD PRESIDENT,100,3.7
+performing arts,CHIEF FINANCIAL OFFICER,66,2.5
+performing arts,MANAGING DIRECTOR,61,2.3
+performing arts,FOUNDER,59,2.2
+performing arts,BOARD SECRETARY,36,1.3
+performing arts,CHIEF OPERATING OFFICER,33,1.2
+recreation / sports,BOARD MEMBER,235,14.3
+recreation / sports,(unmapped),226,13.8
+recreation / sports,BOARD PRESIDENT,164,10
+recreation / sports,DIRECTOR,138,8.4
+recreation / sports,CHIEF FINANCIAL OFFICER,111,6.8
+recreation / sports,CHIEF OPERATING OFFICER,73,4.5
+recreation / sports,BOARD SECRETARY,62,3.8
+recreation / sports,BOARD VICE PRESIDENT,59,3.6
+recreation / sports,DIRECTOR OF OPERATIONS,57,3.5
+recreation / sports,DIRECTOR OF TECHNOLOGY,51,3.1
+religious,BOARD PRESIDENT,623,21.5
+religious,BOARD MEMBER,430,14.8
+religious,(unmapped),356,12.3
+religious,CHIEF FINANCIAL OFFICER,182,6.3
+religious,CHIEF OPERATING OFFICER,160,5.5
+religious,BOARD SECRETARY,153,5.3
+religious,BOARD TREASURER,104,3.6
+religious,BOARD VICE PRESIDENT,84,2.9
+religious,FOUNDER,80,2.8
+religious,DIRECTOR,68,2.3
+school,(unmapped),1202,21.7
+school,BOARD MEMBER,723,13
+school,BOARD PRESIDENT,531,9.6
+school,CHIEF FINANCIAL OFFICER,517,9.3
+school,DIRECTOR,191,3.4
+school,CHIEF OPERATING OFFICER,189,3.4
+school,DIRECTOR OF OPERATIONS,171,3.1
+school,BOARD SECRETARY,127,2.3
+school,BOARD TREASURER,118,2.1
+school,BUSINESS MANAGER,112,2
+union / employment,CHIEF FINANCIAL OFFICER,233,16.2
+union / employment,(unmapped),226,15.7
+union / employment,BOARD PRESIDENT,160,11.1
+union / employment,BOARD MEMBER,147,10.2
+union / employment,CHIEF OPERATING OFFICER,113,7.8
+union / employment,BOARD VICE PRESIDENT,53,3.7
+union / employment,BOARD SECRETARY,30,2.1
+union / employment,BOARD TREASURER,28,1.9
+union / employment,TRAINING DIRECTOR,25,1.7
+union / employment,CHIEF OFFICER,23,1.6
+unknown NTEE,(unmapped),4322,15
+unknown NTEE,CHIEF FINANCIAL OFFICER,3074,10.7
+unknown NTEE,BOARD MEMBER,2957,10.3
+unknown NTEE,DOCTOR,2512,8.7
+unknown NTEE,BOARD PRESIDENT,2446,8.5
+unknown NTEE,MEDICAL DIRECTOR,1109,3.9
+unknown NTEE,CHIEF OPERATING OFFICER,1058,3.7
+unknown NTEE,BOARD SECRETARY,696,2.4
+unknown NTEE,BOARD VICE PRESIDENT,668,2.3
+unknown NTEE,DIRECTOR,602,2.1
