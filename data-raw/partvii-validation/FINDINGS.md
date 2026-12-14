@@ -3148,3 +3148,85 @@ hours. Thresholds tested on step 09's output:
   draws $327k from related organizations at 40 hours a week, and is now the
   CEO. The reference was re-based (md5 `269c6d93…`).
 - **Tests.** 320 passed.
+
+### F-058 Review of the network labels: consistency pass and a test of the tag types
+
+**Checks on the network labels (F-056).**
+
+- **The CEO mark holds together.** The filer tag sits on the CEO in 1,060
+  of 1,063 rows. Only 3 people drop out of the CEO mark and back in
+  (Y . Y) within one organization. Labelers agreed on the CEO mark for 98.9%
+  of rows.
+- **A gap from the candidate filter.** Rows were relabeled only where they
+  passed that year's candidate filter, so the same person could be labeled
+  differently across years. 197 people carry more than one tag, 30 of them
+  with an unchanged title. For example, R200's president is the rule-2 CEO in
+  2021-22 but a plain board member in 2016-18. In all, 292 rows (71 people,
+  41 organizations) were left out: years of a person who is CEO or tagged
+  in another year.
+- **Consistency pass.** An adjudicator saw each person's whole timeline and
+  decided the left-out rows. They also flagged 7 decided rows that
+  contradicted the person's other years. Both were applied with
+  `52-network-relabel.R consistency`, keeping human and policy rows as
+  before.
+  - Round 0: 27 rows, with 12 role and 12 tag changes.
+  - Round 1: 272 rows, with 27 CEO marks added (rule 2 in years with no
+    local head), 148 role changes (BOARD to DUAL for parent executives listed
+    only as directors or ex officio) and 159 tag changes.
+
+**Do the tag types work?** Labelers almost never said a case fit no tag
+(1 note in 6,502 rows), so the cases are covered. Where the tags fail is
+specificity. A test: map both labelers' tags into a revised scheme and see
+how much of their disagreement disappears (6,502 rows; 521 tag
+disagreements).
+
+| Scheme | Tag agreement A = B |
+|---|---|
+| Current (filer, system, affiliate, unit) | 92.0% |
+| + every CEO is "head" (no filer/system choice for the CEO) | 92.6% |
+| + `system` keeps only system heads; function chiefs are untagged | 95.3% |
+| + a `region` tag for market and regional heads | 95.3% |
+| + affiliate and unit merged ("heads a part of the network") | 96.0% |
+
+1. **`system` lumps the system's head with its function chiefs.** This is
+   the largest source of disagreement: about 170 rows, all on the
+   rule-4 boundary of which system officers count as top executives. A
+   CFO, general counsel or chief nursing officer of the parent is a parent
+   executive either way. What varies is the level, and the title already
+   gives it.
+   - **Proposed split:** `system` for any executive of the parent, plus a
+     derived `system_level` (head / officer) read from the title.
+2. **For a CEO, `filer` vs `system` is mostly not observable.** 93% of
+   "system" CEOs and 23% of "filer" CEOs are paid mainly by a related
+   organization. 310 of the 335 system CEOs carry a plain head title
+   (PRESIDENT, EXECUTIVE DIRECTOR) that does not name the parent.
+   - **Proposed:** the CEO is always tagged `filer`. Add a derived
+     `ceo_paid_by` (own / related / both / none) from Part VII columns D and E.
+     `system` stays on a CEO only when the title names the parent (about 12
+     rows).
+3. **`affiliate` vs `unit`** turns on whether the thing headed is a separate
+   legal organization, which a filing often does not say ("executive
+   director of a GBREB division/affiliate").
+   - **Proposed:** keep one judged tag for heads of a part of the network.
+     Add a derived `separate_org` flag when the name matches a Schedule R
+     related organization.
+4. **A regional layer** (market presidents, regional CFOs, delivery-system
+   heads) is real but small. It accounts for 11.5% of disagreements, and a
+   `region` tag removes almost none of them. **Not proposed;** the guide will
+   say a market head above the filer is `system` and one inside it is `unit`.
+
+After these changes, about 4% of tag disagreements remain, almost all on
+whether a non-executive is system staff at all. None of this changes the
+CEO mark.
+
+**Step 09 on the final network labels, with the continuity step** (rounds 0
+and 1, development):
+
+| Band | Filings | Right | Loss per 100 |
+|---|---|---|---|
+| High | 817 | 98.9% | 6 |
+| Medium | 1,687 | 94.5% | 18 |
+| Low | 1,233 | 68.2% | 94 |
+| All | 3,737 | 86.8% | 40 |
+
+Round 1 alone: high 567 at 98.6%, medium 939 at 96.5%, low 995 at 67.8%.

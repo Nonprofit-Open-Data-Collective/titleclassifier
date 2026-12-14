@@ -184,3 +184,38 @@ if ("apply" %in% args) {
     fwrite(cs, file.path(KEYD, "consensus-network.csv"))
   }
 }
+
+# ---- consistency: the years the candidate filter left out (F-058) -------------------
+# A person who is CEO or tagged in a relabeled year was sometimes left
+# unlabeled in other years (their row did not pass the candidate filter that
+# year). An adjudicator saw each such person's whole timeline and decided
+# those rows (consistency/decided-*.csv), and flagged already-decided rows
+# that contradict the person's other years (consistency/flags-*.csv). Both
+# are applied to round{0,1}/consensus-network.csv; human (tier 3) and policy
+# (tier 4) rows keep their role and CEO label, as in apply.
+if ("consistency" %in% args) {
+  CD <- file.path(WS, "consistency")   # run after apply: apply rewrites consensus-network.csv
+  dec <- rbindlist(lapply(list.files(CD, "^decided-.*csv$", full.names = TRUE), fread, colClasses = "character"))
+  flg <- rbindlist(lapply(list.files(CD, "^flags-.*csv$", full.names = TRUE), fread, colClasses = "character"))
+  flg <- flg[, .(row_id, role = proposed_role, ceo = proposed_ceo, net_tag = proposed_net_tag,
+                 board_role = fifelse(grepl("CHAIR", reason), "CHAIR", NA_character_),
+                 ceo_note = fifelse(grepl("outgoing", reason), "outgoing", NA_character_))]
+  dec <- rbind(dec[, .(row_id, role, board_role, ceo, ceo_note, net_tag, src = "decided")], flg[, src := "flag"], fill = TRUE)
+  dec <- dec[!duplicated(row_id, fromLast = TRUE)]
+  for (R in 0:1) {
+    f  <- file.path(PV, sprintf("round%d/consensus-network.csv", R))
+    cs <- fread(f, colClasses = "character")
+    old <- copy(cs)
+    d  <- dec[row_id %in% cs$row_id]
+    keep <- cs[grepl("^[34]", tier), row_id]
+    d[, ceo := fifelse(ceo %in% c("Y", "TRUE"), "TRUE", "FALSE")]
+    cs[d[!row_id %in% keep], on = "row_id", `:=`(role = i.role, ceo = i.ceo, net_tag = fcoalesce(i.net_tag, ""),
+        board_role = fifelse(is.na(i.board_role), board_role, i.board_role),
+        ceo_note = fifelse(is.na(i.ceo_note), ceo_note, i.ceo_note), tier = "N3: consistency")]
+    cs[d[row_id %in% keep], on = "row_id", net_tag := fcoalesce(i.net_tag, "")]
+    m <- merge(old[, .(row_id, ceo0 = ceo, role0 = role, tag0 = net_tag)], cs[, .(row_id, ceo, role, net_tag)], by = "row_id")
+    cat(sprintf("round %d: rows decided %d; ceo flips %d (to Y %d); role changes %d; tag changes %d\n", R, nrow(d),
+                m[ceo0 != ceo, .N], m[ceo0 != ceo & ceo == "TRUE", .N], m[role0 != role, .N], m[tag0 != net_tag, .N]))
+    fwrite(cs, f)
+  }
+}

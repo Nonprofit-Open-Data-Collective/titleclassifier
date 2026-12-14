@@ -35,7 +35,7 @@ suppressMessages({ library(data.table); library(arrow) })
 options(width = 200)
 args <- commandArgs(trailingOnly = TRUE)
 PV  <- Sys.getenv("PARTVII_DIR", file.path(Sys.getenv("USERPROFILE", "~"), "Documents", "PARTVII"))
-OUT <- file.path(PV, "net-features"); dir.create(OUT, showWarnings = FALSE)
+OUT <- Sys.getenv("NET_OUT", file.path(PV, "net-features")); dir.create(OUT, showWarnings = FALSE)   # NET_OUT: another output folder
 RES <- "data-raw/partvii-validation/panel-results"
 num <- function(x) { x <- suppressWarnings(as.numeric(x)); x[is.na(x)] <- 0; x }
 nm  <- function(x) gsub("[^A-Z0-9]", "", toupper(gsub("\\b(INC|INCORPORATED|THE|OF|CORP|CORPORATION|FOUNDATION|FDN)\\b", "", toupper(x))))
@@ -49,7 +49,7 @@ if ("resolve" %in% args) {
   fn <- fread(file.path(PV, "n990-pilot/filing-network.csv"))
   for (R in 0:1) {
     rk <- fread(file.path(PV, sprintf("round%d/row-key.csv", R)))
-    cs <- fread(file.path(PV, sprintf("round%d/consensus.csv", R)))
+    cs <- fread(file.path(PV, sprintf("round%d/%s", R, Sys.getenv("LABELS_FILE", "consensus.csv"))))
     rk[cs, on = "row_id", l := toupper(as.character(i.ceo)) %in% c("Y", "TRUE")]
     org <- fread(file.path(PV, sprintf("lab-panel/label-round%d-orgs.csv", R)), select = c("ein", "holdout"))
     rk <- rk[org, on = "ein", nomatch = 0][holdout == FALSE]
