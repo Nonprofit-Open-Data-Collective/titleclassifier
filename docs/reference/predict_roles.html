@@ -70,7 +70,7 @@ installed.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">predict_roles</span><span class="op">(</span><span class="va">comp.data</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">predict_roles</span><span class="op">(</span><span class="va">comp.data</span>, prob <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -80,10 +80,16 @@ installed.</p>
 <dl><dt id="arg-comp-data">comp.data<a class="anchor" aria-label="anchor" href="#arg-comp-data"></a></dt>
 <dd><p>The output of <code><a href="categorize_titles.html">categorize_titles()</a></code>.</p></dd>
 
+
+<dt id="arg-prob">prob<a class="anchor" aria-label="anchor" href="#arg-prob"></a></dt>
+<dd><p>Return the class probabilities rather than the predicted role.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A character vector, one role per row of <code>comp.data</code>, or <code>NULL</code>.</p>
+    <p>A character vector, one role per row of <code>comp.data</code>, or <code>NULL</code>.
+With <code>prob = TRUE</code>, a numeric matrix of class probabilities instead, one
+row per row of <code>comp.data</code> and one column per role.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
