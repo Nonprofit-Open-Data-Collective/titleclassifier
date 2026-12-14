@@ -154,7 +154,8 @@ cat("\nconfusion (rows = label, cols = model):\n"); print(confusion)
 cat("\nerror filings (first 25):\n")
 print(head(fe[ok == FALSE][order(-loss), .(org_id, taxyr, err, regime)], 25))
 
-tag <- if (use_holdout) "-with-holdout" else ""
+tag <- paste0(if (use_holdout) "-with-holdout" else "",
+              if (nzchar(Sys.getenv("PEOPLE_FILE"))) paste0("-", sub("\\.parquet$", "", basename(Sys.getenv("PEOPLE_FILE")))) else "")
 fwrite(rbind(ceo_all[, subset := "all"], ceo_closed[, subset := "no open question"], ceo_reg[, subset := paste("regime:", regime)][, regime := NULL],
              ceo_staffed[, subset := "staffed"], ceo_unstaffed[, subset := "below staffed threshold"],
              ceo_reg_st[, subset := paste("staffed, regime:", regime)][, regime := NULL]),
