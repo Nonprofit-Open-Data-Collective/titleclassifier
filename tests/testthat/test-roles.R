@@ -194,3 +194,25 @@ test_that("a secretary-treasurer keeps the combined office (F-032)", {
   ps <- pr_of(st)
   expect_equal(ps$role.board[match(c("st1", "st2"), ps$person.id)], c("SECRETARY TREASURER", "SECRETARY TREASURER"))
 })
+
+test_that("the part-time leadership flags describe the filing (F-043)", {
+  pf <- function(df, v) unique(resolve_roles(df, use_model = FALSE)[[v]])
+  # A: full-time paid ED, volunteer board: nothing part-time but the board
+  expect_false(pf(d[d$object.id == "A", ], "org.ceo.parttime"))
+  expect_true(pf(d[d$object.id == "A", ], "org.board.parttime"))
+  # a part-time ED paid less than a full-time program director
+  q <- rbind(person("Q", "q1", "EXECUTIVE DIRECTOR", "CEO", comp = 20000, hours = 20, officer = 1),
+             person("Q", "q2", "PROGRAM DIRECTOR", "MANAGER", comp = 45000, hours = 40, key = 1),
+             person("Q", "q3", "BOARD PRESIDENT", board.role = "CHAIR", hours = 2, trustee = 1))
+  expect_true(pf(q, "org.ceo.parttime"))
+  expect_true(pf(q, "org.leader.parttime"))
+  # an all-volunteer group whose president is part-time, and a treasurer who
+  # works 30 hours: the board is not part-time
+  v <- rbind(person("V", "v1", "BOARD PRESIDENT", board.role = "CHAIR", hours = 10, trustee = 1, officer = 1),
+             person("V", "v2", "BOARD TREASURER", board.role = "TREASURER", hours = 30, trustee = 1, officer = 1),
+             person("V", "v3", "BOARD MEMBER", board.role = "MEMBER", hours = 1, trustee = 1),
+             person("V", "v4", "BOARD MEMBER", board.role = "MEMBER", hours = 1, trustee = 1))
+  expect_true(pf(v, "org.volunteer"))
+  expect_true(pf(v, "org.leader.parttime"))
+  expect_false(pf(v, "org.board.parttime"))
+})

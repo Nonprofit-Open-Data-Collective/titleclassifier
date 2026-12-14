@@ -103,7 +103,19 @@ conditional_logic <- function(comp.data)
 #'     \item{org.leadership}{per filing: designated, thesaurus, imputed, model, board_governed, or no_paid}
 #'     \item{org.type}{per filing: the organization type of [org_types()], or NA}
 #'     \item{org.type.source}{where `org.type` came from: supplied, codes, inferred, or none}
+#'     \item{org.ceo.parttime}{per filing: a CEO works under 35 hours a week
+#'       and is not the top-paid person (every CEO, when there are several)}
+#'     \item{org.volunteer}{per filing: the listed staff are mostly unpaid and
+#'       most board seats work under 20 hours a week}
+#'     \item{org.leader.parttime}{per filing: `org.ceo.parttime`, or the top
+#'       position (the CEO, else the board chair) works under 35 hours in a
+#'       volunteer organization}
+#'     \item{org.board.parttime}{per filing: no board seat other than the CEO
+#'       works over 20 hours a week}
 #'   }
+#'
+#'   The four flags describe the filing; they do not change any role (F-043).
+#'   Hours are this organization's, and unreported hours count as 0.
 #'
 #'   With `diagnostics = TRUE`, also the intermediate CEO evidence, per person
 #'   (for the refinement lab, `data-dev/refinement-lab/`):
@@ -402,6 +414,30 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
   p <- merge( p, pb, by = c( "object.id", "person.id" ), all.x = TRUE )
   p[ role.final != "BOARD", role.board := NA_character_ ]
 
+  # ---- 6. part-time leadership flags, per filing (F-043) --------------------------
+  # Hours are this organization's (tot.hours; unreported hours count as 0).
+  # A seat: a BOARD role or a trustee position. Staff: everyone else but the
+  # top position, which is the CEO (the one working most hours), else the chair.
+  p[ , .seat := role.final == "BOARD" | role.position %in% c( "board", "board_officer" ) ]
+  p[ , .ceo := role.final == "CEO" ]
+  pt <- p[ , {
+    ci   <- which( .ceo )
+    top  <- if( length(ci) ) ci[ which.max( .p_hrs[ci] ) ] else which( role.board %in% "CHAIR" )[1]
+    # a CEO is part-time when they work under 35 hours and are not the top paid
+    # person (paid, and paid at least as much as everyone else)
+    top_paid <- function(i) .p_comp[i] > 0 && .p_comp[i] >= max( c( 0, .p_comp[-i] ) )
+    ceo_pt <- length(ci) > 0 && all( vapply( ci, function(i) .p_hrs[i] < 35 && ! top_paid(i), TRUE ) )
+    rest  <- if( is.na(top) ) seq_len(.N) else setdiff( seq_len(.N), top )
+    staff <- setdiff( which( ! .seat ), top )
+    seats <- which( .seat )
+    unpaid_staff <- if( length(staff) ) mean( .p_comp[staff] == 0 ) > 0.5 else all( .p_comp[rest] == 0 )
+    vol <- unpaid_staff && length(seats) > 0 && mean( .p_hrs[seats] < 20 ) > 0.5
+    .( org.ceo.parttime    = ceo_pt,
+       org.volunteer       = vol,
+       org.leader.parttime = ceo_pt || ( vol && ! is.na(top) && .p_hrs[top] < 35 ),
+       org.board.parttime  = ! any( .p_hrs[ .seat & ! .ceo ] > 20 ) )
+  }, by = object.id ]
+
   # ---- map back onto every row ---------------------------------------------------
   out <- merge( d[ , .( .row, object.id, person.id, role.position, role.source = .src,
                         role.primary = .primary ) ],
@@ -409,11 +445,15 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
                 by = c( "object.id", "person.id" ), all.x = TRUE )
   data.table::setorder( out, .row )
   out[ ot, on = "object.id", `:=`( org.type = i.org.type, org.type.source = i.org.type.source ) ]
+  out[ pt, on = "object.id", `:=`( org.ceo.parttime = i.org.ceo.parttime, org.volunteer = i.org.volunteer,
+                                   org.leader.parttime = i.org.leader.parttime,
+                                   org.board.parttime = i.org.board.parttime ) ]
 
   res <- as.data.frame( comp.data )
   for( v in c( "role.position", "role.final", "role.board", "role.ceo",
                "role.source", "role.method", "role.primary", "org.leadership",
-               "org.type", "org.type.source" ) )
+               "org.type", "org.type.source", "org.ceo.parttime", "org.volunteer",
+               "org.leader.parttime", "org.board.parttime" ) )
   { res[[v]] <- out[[v]] }
 
   if( diagnostics )

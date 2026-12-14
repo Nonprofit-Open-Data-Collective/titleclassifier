@@ -29,7 +29,19 @@ each of the person's rows):
 \item{org.leadership}{per filing: designated, thesaurus, imputed, model, board_governed, or no_paid}
 \item{org.type}{per filing: the organization type of \code{\link[=org_types]{org_types()}}, or NA}
 \item{org.type.source}{where \code{org.type} came from: supplied, codes, inferred, or none}
+\item{org.ceo.parttime}{per filing: a CEO works under 35 hours a week
+and is not the top-paid person (every CEO, when there are several)}
+\item{org.volunteer}{per filing: the listed staff are mostly unpaid and
+most board seats work under 20 hours a week}
+\item{org.leader.parttime}{per filing: \code{org.ceo.parttime}, or the top
+position (the CEO, else the board chair) works under 35 hours in a
+volunteer organization}
+\item{org.board.parttime}{per filing: no board seat other than the CEO
+works over 20 hours a week}
 }
+
+The four flags describe the filing; they do not change any role (F-043).
+Hours are this organization's, and unreported hours count as 0.
 
 With \code{diagnostics = TRUE}, also the intermediate CEO evidence, per person
 (for the refinement lab, \verb{data-dev/refinement-lab/}):
