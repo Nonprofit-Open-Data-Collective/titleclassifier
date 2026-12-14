@@ -1,0 +1,18 @@
+arch,filings,ceo_not_top,median_ratio_if_not,median_n_above_if_not,median_paid
+hospital,34243,56.4,2.36,5,11
+clinic / health service,23564,40.7,1.56,3,5
+college / university,5607,30.5,1.94,2,3
+other health,108858,20.3,1.71,2,2
+mutual / membership benefit,2526,17.4,1.59,1,3
+performing arts,17890,15,1.34,1,1
+religious,24618,11.8,1.51,1,1
+other education,63023,11.7,1.57,1,1
+foundation,18747,10.5,1.61,1,1
+unknown NTEE,302922,9.5,1.49,1,1
+human services,178738,9.3,1.45,1,1
+other,320060,9.1,1.44,1,1
+school,61033,9.1,1.32,1,2
+union / employment,17916,8,1.4,1,2
+recreation / sports,22210,7.4,1.47,1,1
+other arts,46961,6.7,1.4,1,1
+museum,14868,5.2,1.62,1,1

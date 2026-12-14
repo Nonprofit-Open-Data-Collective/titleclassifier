@@ -92,10 +92,7 @@
 
     
     
-<p>Filers often add the dates a person held a position to the title.
-<strong><code><a href="../reference/remove_dates.html">remove_dates()</a></code></strong> detects them, sets a
-<code>DATE.X</code> flag, and strips the date. The words left behind
-(THRU, UNTIL, SINCE) are read as status qualifiers in <a href="step-06-gen-status-codes.html">step 06</a>.</p>
+<p>Filers often add the dates a person held a position to the title. <strong><code><a href="../reference/remove_dates.html">remove_dates()</a></code></strong> detects them, sets a <code>DATE.X</code> flag, and strips the date. The words left behind (THRU, UNTIL, SINCE) are read as status qualifiers in <a href="step-06-gen-status-codes.html">step 06</a>.</p>
 <div class="section level2">
 <h2 id="before-and-after">Before and after<a class="anchor" aria-label="anchor" href="#before-and-after"></a>
 </h2>
@@ -162,9 +159,7 @@
 +- convert_ordinal()  1ST/2ND/3RD -&gt; FIRST/SECOND/THIRD
 +- has_date()         does the string contain a date?        -&gt; DATE.X
 +- remove_date()      strip 'YY, YY-YY, mm/dd/yyyy, month names, trailing numbers</code></pre>
-<p>Ordinals are spelled out first, so “1ST VICE PRESIDENT” is not read
-as a date. The ordinal itself (FIRST, SECOND) is removed later, in step
-06.</p>
+<p>Ordinals are spelled out first, so “1ST VICE PRESIDENT” is not read as a date. The ordinal itself (FIRST, SECOND) is removed later, in step 06.</p>
 </div>
 <div class="section level2">
 <h2 id="assets">Assets<a class="anchor" aria-label="anchor" href="#assets"></a>
@@ -211,9 +206,7 @@ as a date. The ordinal itself (FIRST, SECOND) is removed later, in step
 <span></span>
 <span><span class="fu"><a href="../reference/convert_ordinal.html">convert_ordinal</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"1ST VICE PRESIDENT"</span>, <span class="st">"2ND LIEUTENANT GOVERNOR"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "FIRST VICE PRESIDENT"       "SECOND LIEUTENANT GOVERNOR"</span></span></code></pre></div>
-<p><strong>Input:</strong> the cleaned title from step 01.
-<strong>Output:</strong> <code>TitleTxt2</code>, the title without
-dates, and the <code>DATE.X</code> flag. Continue with <a href="step-03-standardize-conj.html">step 03</a>.</p>
+<p><strong>Input:</strong> the cleaned title from step 01. <strong>Output:</strong> <code>TitleTxt2</code>, the title without dates, and the <code>DATE.X</code> flag. Continue with <a href="step-03-standardize-conj.html">step 03</a>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

@@ -35,6 +35,24 @@ stipend title (a lodge secretary) is never imputed.
 
 
 
+Never imputed from pay: physicians, nurses and other clinicians,
+medical directors, counsel, academics, IT, HR / marketing and development
+staff, whose titles name no chief-executive job (F-048). A finance or
+operations title is imputed only when no other candidate exists.
+Optional network flag. When comp.data has a network.x column (1
+for a filing whose organization belongs to a Schedule R network, 0 for
+one that does not), the best-paid full-time president of a filing with
+network.x = 0 and no designated CEO is the imputed CEO (F-047). Inside
+a network a president often heads a unit under the system CEO, so the
+rule is not used there, nor when the column is absent.
+Optional network position. A network.role column gives the
+filing's place in its network, as networked990's constellations define
+it: apex, intermediate, member, peer, or singleton (none is
+read as singleton). It sets org.network.review. When network.x is
+absent, it also sets the network flag: singleton is 0, any other role
+is 1. No roles change because of it. On the 2022-23 lab filings, CEO picks
+in member and intermediate filings lost about three times as much as the
+rest (95 against 32 per 100 filings; 48-networked990-pilot.R, F-050).
 A past president or president-elect (a FORMER or FUTURE status from step
 06, with no date) holds a board seat (MEMBER), not the office. An imputed
 leader who reports hours must work at least 5 a week, unless they are a
@@ -58,7 +76,13 @@ for 88.1%; on 126 held-out filings of the thesaurus's organization types,
 81.7% (FINDINGS.md F-031 to F-034). On 990-EZ
 people the model agrees for 92.5%, and the rules for 82.5%. On 23,931 people
 from organizations that switch between the forms, labeled by their
-full-990-year role, the model agrees for 95.0% and the rules for 92.0%."><meta property="og:description" content="Adds role columns to the output of categorize_titles(). The rules were
+full-990-year role, the model agrees for 95.0% and the rules for 92.0%.
+On the refinement lab's 2,501 round-1 filings of 2010-2024 (200
+organizations; FINDINGS F-046 to F-051), step 09 names the right chief
+executive for 83.9% (85.0% of staffed filings; 93.0% weighted to the
+panel's population). org.ceo.confidence rates each pick: high picks are
+right 98.0% of the time, medium 93.2%, low 65.8%. These rules were tuned
+on those labels."><meta property="og:description" content="Adds role columns to the output of categorize_titles(). The rules were
 developed and checked against a hand-labeled sample in
 synthid/dev (06_role_cascade_prototype.R, 10_role_passes.R). They work in
 three layers:
@@ -94,6 +118,24 @@ stipend title (a lodge secretary) is never imputed.
 
 
 
+Never imputed from pay: physicians, nurses and other clinicians,
+medical directors, counsel, academics, IT, HR / marketing and development
+staff, whose titles name no chief-executive job (F-048). A finance or
+operations title is imputed only when no other candidate exists.
+Optional network flag. When comp.data has a network.x column (1
+for a filing whose organization belongs to a Schedule R network, 0 for
+one that does not), the best-paid full-time president of a filing with
+network.x = 0 and no designated CEO is the imputed CEO (F-047). Inside
+a network a president often heads a unit under the system CEO, so the
+rule is not used there, nor when the column is absent.
+Optional network position. A network.role column gives the
+filing's place in its network, as networked990's constellations define
+it: apex, intermediate, member, peer, or singleton (none is
+read as singleton). It sets org.network.review. When network.x is
+absent, it also sets the network flag: singleton is 0, any other role
+is 1. No roles change because of it. On the 2022-23 lab filings, CEO picks
+in member and intermediate filings lost about three times as much as the
+rest (95 against 32 per 100 filings; 48-networked990-pilot.R, F-050).
 A past president or president-elect (a FORMER or FUTURE status from step
 06, with no date) holds a board seat (MEMBER), not the office. An imputed
 leader who reports hours must work at least 5 a week, unless they are a
@@ -117,7 +159,13 @@ for 88.1%; on 126 held-out filings of the thesaurus's organization types,
 81.7% (FINDINGS.md F-031 to F-034). On 990-EZ
 people the model agrees for 92.5%, and the rules for 82.5%. On 23,931 people
 from organizations that switch between the forms, labeled by their
-full-990-year role, the model agrees for 95.0% and the rules for 92.0%."></head><body>
+full-990-year role, the model agrees for 95.0% and the rules for 92.0%.
+On the refinement lab's 2,501 round-1 filings of 2010-2024 (200
+organizations; FINDINGS F-046 to F-051), step 09 names the right chief
+executive for 83.9% (85.0% of staffed filings; 93.0% weighted to the
+panel's population). org.ceo.confidence rates each pick: high picks are
+right 98.0% of the time, medium 93.2%, low 65.8%. These rules were tuned
+on those labels."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -208,7 +256,25 @@ It is named when the filing has no CEO, when its CEO was only
 imputed, or when its CEO's title is one the entry outranks. A
 stipend title (a lodge secretary) is never imputed.</p></li>
 </ul></li>
-</ol><p>A past president or president-elect (a FORMER or FUTURE status from step
+</ol><p><strong>Never imputed from pay:</strong> physicians, nurses and other clinicians,
+medical directors, counsel, academics, IT, HR / marketing and development
+staff, whose titles name no chief-executive job (F-048). A finance or
+operations title is imputed only when no other candidate exists.</p>
+<p><strong>Optional network flag.</strong> When <code>comp.data</code> has a <code>network.x</code> column (1
+for a filing whose organization belongs to a Schedule R network, 0 for
+one that does not), the best-paid full-time president of a filing with
+<code>network.x = 0</code> and no designated CEO is the imputed CEO (F-047). Inside
+a network a president often heads a unit under the system CEO, so the
+rule is not used there, nor when the column is absent.</p>
+<p><strong>Optional network position.</strong> A <code>network.role</code> column gives the
+filing's place in its network, as networked990's constellations define
+it: <code>apex</code>, <code>intermediate</code>, <code>member</code>, <code>peer</code>, or <code>singleton</code> (<code>none</code> is
+read as <code>singleton</code>). It sets <code>org.network.review</code>. When <code>network.x</code> is
+absent, it also sets the network flag: <code>singleton</code> is 0, any other role
+is 1. No roles change because of it. On the 2022-23 lab filings, CEO picks
+in member and intermediate filings lost about three times as much as the
+rest (95 against 32 per 100 filings; <code>48-networked990-pilot.R</code>, F-050).</p>
+<p>A past president or president-elect (a FORMER or FUTURE status from step
 06, with no date) holds a board seat (MEMBER), not the office. An imputed
 leader who reports hours must work at least 5 a week, unless they are a
 president.</p>
@@ -232,11 +298,17 @@ for 88.1%; on 126 held-out filings of the thesaurus's organization types,
 people the model agrees for 92.5%, and the rules for 82.5%. On 23,931 people
 from organizations that switch between the forms, labeled by their
 full-990-year role, the model agrees for 95.0% and the rules for 92.0%.</p>
+<p>On the refinement lab's 2,501 round-1 filings of 2010-2024 (200
+organizations; FINDINGS F-046 to F-051), step 09 names the right chief
+executive for 83.9% (85.0% of staffed filings; 93.0% weighted to the
+panel's population). <code>org.ceo.confidence</code> rates each pick: high picks are
+right 98.0% of the time, medium 93.2%, low 65.8%. These rules were tuned
+on those labels.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">resolve_roles</span><span class="op">(</span><span class="va">comp.data</span>, use_model <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">resolve_roles</span><span class="op">(</span><span class="va">comp.data</span>, use_model <span class="op">=</span> <span class="cn">TRUE</span>, diagnostics <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -250,6 +322,11 @@ full-990-year role, the model agrees for 95.0% and the rules for 92.0%.</p>
 <dt id="arg-use-model">use_model<a class="anchor" aria-label="anchor" href="#arg-use-model"></a></dt>
 <dd><p>Use the no-checkbox role model for 990-EZ filings when
 xgboost is installed (default <code>TRUE</code>).</p></dd>
+
+
+<dt id="arg-diagnostics">diagnostics<a class="anchor" aria-label="anchor" href="#arg-diagnostics"></a></dt>
+<dd><p>Add the <code>diag.*</code> columns (default <code>FALSE</code>). The roles
+themselves do not change.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -284,6 +361,74 @@ each of the person's rows):</p><dl><dt>role.position</dt>
 
 <dt>org.type.source</dt>
 <dd><p>where <code>org.type</code> came from: supplied, codes, inferred, or none</p></dd>
+
+<dt>org.ceo.parttime</dt>
+<dd><p>per filing: a CEO works under 35 hours a week
+and is not the top-paid person (every CEO, when there are several)</p></dd>
+
+<dt>org.volunteer</dt>
+<dd><p>per filing: the listed staff are mostly unpaid and
+most board seats work under 20 hours a week</p></dd>
+
+<dt>org.leader.parttime</dt>
+<dd><p>per filing: <code>org.ceo.parttime</code>, or the top
+position (the CEO, else the board chair) works under 35 hours in a
+volunteer organization</p></dd>
+
+<dt>org.network.review</dt>
+<dd><p>per filing: TRUE when <code>network.role</code> is
+member or intermediate, so the CEO pick deserves less trust (a
+system executive and a local head are easily confused); FALSE for
+another role; NA without <code>network.role</code></p></dd>
+
+<dt>org.ceo.confidence</dt>
+<dd><p>per filing: high, medium or low trust in the
+CEO pick (F-051). High: one person holds a CEO title and is the best
+paid (98% right on the round-1 labels). Medium: a CEO title not best
+paid outside a network, a clear pay-based pick outside a network, or
+no paid people (89-95%). Low: everything else (41-79%), including
+every network member when <code>network.role</code> is given. See
+<code><a href="ceo_review_queue.html">ceo_review_queue()</a></code></p></dd>
+
+<dt>org.ceo.review</dt>
+<dd><p>per filing: why the band is not high, NA when it is</p></dd>
+
+<dt>org.board.parttime</dt>
+<dd><p>per filing: no board seat other than the CEO
+works over 20 hours a week</p></dd>
+
+
+</dl><p>The four flags describe the filing; they do not change any role (F-043).
+Hours are this organization's, and unreported hours count as 0.</p>
+<p>With <code>diagnostics = TRUE</code>, also the intermediate CEO evidence, per person
+(for the refinement lab, <code>data-dev/refinement-lab/</code>):</p><dl><dt>diag.desig</dt>
+<dd><p>holds a CEO title in a non-board position</p></dd>
+
+<dt>diag.chair_pattern</dt>
+<dd><p>a trustee president working under 25 hours</p></dd>
+
+<dt>diag.elig</dt>
+<dd><p>could be imputed CEO from pay (paid, leader, not a stipend)</p></dd>
+
+<dt>diag.rule7</dt>
+<dd><p>an unpaid full-time leader candidate (labeling rule 7)</p></dd>
+
+<dt>diag.th_ceo, diag.th_not, diag.th_out</dt>
+<dd><p>the CEO thesaurus: a "ceo"
+title for the organization type, a "not_ceo" stipend title, and the
+titles the entry outranks</p></dd>
+
+<dt>diag.th_pick, diag.th_apply</dt>
+<dd><p>the thesaurus pick, and (per filing,
+repeated on each person) whether the
+thesaurus overrode the filing's CEO</p></dd>
+
+<dt>diag.rules_role</dt>
+<dd><p>the role the rules give, before the 990-EZ model</p></dd>
+
+<dt>diag.p_BOARD ... diag.p_STAFF</dt>
+<dd><p>the no-checkbox role model's class
+probabilities, for every row, on any form (NA without xgboost)</p></dd>
 
 
 </dl></div>

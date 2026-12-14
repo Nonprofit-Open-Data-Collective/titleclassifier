@@ -4,13 +4,16 @@
 \alias{resolve_roles}
 \title{resolve roles from checkboxes, pay, and title}
 \usage{
-resolve_roles(comp.data, use_model = TRUE)
+resolve_roles(comp.data, use_model = TRUE, diagnostics = FALSE)
 }
 \arguments{
 \item{comp.data}{The output of \code{categorize_titles()}.}
 
 \item{use_model}{Use the no-checkbox role model for 990-EZ filings when
 xgboost is installed (default \code{TRUE}).}
+
+\item{diagnostics}{Add the \verb{diag.*} columns (default \code{FALSE}). The roles
+themselves do not change.}
 }
 \value{
 \code{comp.data} with these columns added (person-level values repeat on
@@ -26,6 +29,48 @@ each of the person's rows):
 \item{org.leadership}{per filing: designated, thesaurus, imputed, model, board_governed, or no_paid}
 \item{org.type}{per filing: the organization type of \code{\link[=org_types]{org_types()}}, or NA}
 \item{org.type.source}{where \code{org.type} came from: supplied, codes, inferred, or none}
+\item{org.ceo.parttime}{per filing: a CEO works under 35 hours a week
+and is not the top-paid person (every CEO, when there are several)}
+\item{org.volunteer}{per filing: the listed staff are mostly unpaid and
+most board seats work under 20 hours a week}
+\item{org.leader.parttime}{per filing: \code{org.ceo.parttime}, or the top
+position (the CEO, else the board chair) works under 35 hours in a
+volunteer organization}
+\item{org.network.review}{per filing: TRUE when \code{network.role} is
+member or intermediate, so the CEO pick deserves less trust (a
+system executive and a local head are easily confused); FALSE for
+another role; NA without \code{network.role}}
+\item{org.ceo.confidence}{per filing: high, medium or low trust in the
+CEO pick (F-051). High: one person holds a CEO title and is the best
+paid (98\% right on the round-1 labels). Medium: a CEO title not best
+paid outside a network, a clear pay-based pick outside a network, or
+no paid people (89-95\%). Low: everything else (41-79\%), including
+every network member when \code{network.role} is given. See
+\code{\link[=ceo_review_queue]{ceo_review_queue()}}}
+\item{org.ceo.review}{per filing: why the band is not high, NA when it is}
+\item{org.board.parttime}{per filing: no board seat other than the CEO
+works over 20 hours a week}
+}
+
+The four flags describe the filing; they do not change any role (F-043).
+Hours are this organization's, and unreported hours count as 0.
+
+With \code{diagnostics = TRUE}, also the intermediate CEO evidence, per person
+(for the refinement lab, \verb{data-dev/refinement-lab/}):
+\describe{
+\item{diag.desig}{holds a CEO title in a non-board position}
+\item{diag.chair_pattern}{a trustee president working under 25 hours}
+\item{diag.elig}{could be imputed CEO from pay (paid, leader, not a stipend)}
+\item{diag.rule7}{an unpaid full-time leader candidate (labeling rule 7)}
+\item{diag.th_ceo, diag.th_not, diag.th_out}{the CEO thesaurus: a "ceo"
+title for the organization type, a "not_ceo" stipend title, and the
+titles the entry outranks}
+\item{diag.th_pick, diag.th_apply}{the thesaurus pick, and (per filing,
+repeated on each person) whether the
+thesaurus overrode the filing's CEO}
+\item{diag.rules_role}{the role the rules give, before the 990-EZ model}
+\item{diag.p_BOARD ... diag.p_STAFF}{the no-checkbox role model's class
+probabilities, for every row, on any form (NA without xgboost)}
 }
 }
 \description{
@@ -68,6 +113,27 @@ stipend title (a lodge secretary) is never imputed.
 }
 }
 
+\strong{Never imputed from pay:} physicians, nurses and other clinicians,
+medical directors, counsel, academics, IT, HR / marketing and development
+staff, whose titles name no chief-executive job (F-048). A finance or
+operations title is imputed only when no other candidate exists.
+
+\strong{Optional network flag.} When \code{comp.data} has a \code{network.x} column (1
+for a filing whose organization belongs to a Schedule R network, 0 for
+one that does not), the best-paid full-time president of a filing with
+\code{network.x = 0} and no designated CEO is the imputed CEO (F-047). Inside
+a network a president often heads a unit under the system CEO, so the
+rule is not used there, nor when the column is absent.
+
+\strong{Optional network position.} A \code{network.role} column gives the
+filing's place in its network, as networked990's constellations define
+it: \code{apex}, \code{intermediate}, \code{member}, \code{peer}, or \code{singleton} (\code{none} is
+read as \code{singleton}). It sets \code{org.network.review}. When \code{network.x} is
+absent, it also sets the network flag: \code{singleton} is 0, any other role
+is 1. No roles change because of it. On the 2022-23 lab filings, CEO picks
+in member and intermediate filings lost about three times as much as the
+rest (95 against 32 per 100 filings; \code{48-networked990-pilot.R}, F-050).
+
 A past president or president-elect (a FORMER or FUTURE status from step
 06, with no date) holds a board seat (MEMBER), not the office. An imputed
 leader who reports hours must work at least 5 a week, unless they are a
@@ -95,4 +161,11 @@ for 88.1\%; on 126 held-out filings of the thesaurus's organization types,
 people the model agrees for 92.5\%, and the rules for 82.5\%. On 23,931 people
 from organizations that switch between the forms, labeled by their
 full-990-year role, the model agrees for 95.0\% and the rules for 92.0\%.
+
+On the refinement lab's 2,501 round-1 filings of 2010-2024 (200
+organizations; FINDINGS F-046 to F-051), step 09 names the right chief
+executive for 83.9\% (85.0\% of staffed filings; 93.0\% weighted to the
+panel's population). \code{org.ceo.confidence} rates each pick: high picks are
+right 98.0\% of the time, medium 93.2\%, low 65.8\%. These rules were tuned
+on those labels.
 }

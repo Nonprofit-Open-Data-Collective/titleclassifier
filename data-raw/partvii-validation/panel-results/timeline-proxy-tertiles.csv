@@ -1,0 +1,4 @@
+tertile,orgs,ceo_right,board_recall,board_precision
+least consistent,68,71.9,89.5,95.1
+middle,68,92.9,97.1,99.5
+most consistent,69,95.9,96.5,98

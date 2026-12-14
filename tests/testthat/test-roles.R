@@ -194,3 +194,59 @@ test_that("a secretary-treasurer keeps the combined office (F-032)", {
   ps <- pr_of(st)
   expect_equal(ps$role.board[match(c("st1", "st2"), ps$person.id)], c("SECRETARY TREASURER", "SECRETARY TREASURER"))
 })
+
+test_that("the part-time leadership flags describe the filing (F-043)", {
+  pf <- function(df, v) unique(resolve_roles(df, use_model = FALSE)[[v]])
+  # A: full-time paid ED, volunteer board: nothing part-time but the board
+  expect_false(pf(d[d$object.id == "A", ], "org.ceo.parttime"))
+  expect_true(pf(d[d$object.id == "A", ], "org.board.parttime"))
+  # a part-time ED paid less than a full-time program director
+  q <- rbind(person("Q", "q1", "EXECUTIVE DIRECTOR", "CEO", comp = 20000, hours = 20, officer = 1),
+             person("Q", "q2", "PROGRAM DIRECTOR", "MANAGER", comp = 45000, hours = 40, key = 1),
+             person("Q", "q3", "BOARD PRESIDENT", board.role = "CHAIR", hours = 2, trustee = 1))
+  expect_true(pf(q, "org.ceo.parttime"))
+  expect_true(pf(q, "org.leader.parttime"))
+  # an all-volunteer group whose president is part-time, and a treasurer who
+  # works 30 hours: the board is not part-time
+  v <- rbind(person("V", "v1", "BOARD PRESIDENT", board.role = "CHAIR", hours = 10, trustee = 1, officer = 1),
+             person("V", "v2", "BOARD TREASURER", board.role = "TREASURER", hours = 30, trustee = 1, officer = 1),
+             person("V", "v3", "BOARD MEMBER", board.role = "MEMBER", hours = 1, trustee = 1),
+             person("V", "v4", "BOARD MEMBER", board.role = "MEMBER", hours = 1, trustee = 1))
+  expect_true(pf(v, "org.volunteer"))
+  expect_true(pf(v, "org.leader.parttime"))
+  expect_false(pf(v, "org.board.parttime"))
+})
+
+test_that("network position flags member filings for review (F-050)", {
+  pf <- function(df, v) unique(resolve_roles(df, use_model = FALSE)[[v]])
+  a <- d[d$object.id == "A", ]
+  expect_true(is.na(pf(a, "org.network.review")))
+  a$network.role <- "member";    expect_true(pf(a, "org.network.review"))
+  a$network.role <- "apex";      expect_false(pf(a, "org.network.review"))
+  a$network.role <- "none";      expect_false(pf(a, "org.network.review"))
+  # roles do not change
+  b <- d[d$object.id == "A", ]; b$network.role <- "intermediate"
+  expect_equal(resolve_roles(b, use_model = FALSE)$role.final, resolve_roles(d[d$object.id == "A", ], use_model = FALSE)$role.final)
+})
+
+test_that("the CEO pick carries a confidence band, and review round-trips (F-051)", {
+  r <- resolve_roles(d, use_model = FALSE)
+  expect_true(all(r$org.ceo.confidence %in% c("high", "medium", "low")))
+  expect_true(all(is.na(r$org.ceo.review[r$org.ceo.confidence == "high"])))
+  expect_true(all(!is.na(r$org.ceo.review[r$org.ceo.confidence != "high"])))
+  q <- ceo_review_queue(r, bands = c("high", "medium", "low"))
+  expect_equal(nrow(q), length(unique(r$object.id)))
+  expect_match(q$case[1], "person_id \\| name")
+  expect_match(ceo_review_prompt(), "object.id,ceo_person_ids")
+  # name someone else as CEO of filing A
+  a <- r[r$object.id == "A" & r$role.primary, ]
+  other <- setdiff(a$person.id, a$person.id[a$role.final == "CEO"])[1]
+  rv <- apply_ceo_review(r, data.frame(object.id = "A", ceo_person_ids = other, note = "test"))
+  ra <- rv[rv$object.id == "A", ]
+  expect_equal(unique(ra$person.id[ra$role.final == "CEO"]), other)
+  expect_true(all(ra$org.ceo.confidence == "reviewed"))
+  expect_warning(apply_ceo_review(r, data.frame(object.id = "A", ceo_person_ids = "nobody")), "skipped")
+  # NONE removes every CEO
+  rn <- apply_ceo_review(r, data.frame(object.id = "A", ceo_person_ids = "NONE"))
+  expect_false(any(rn$role.final[rn$object.id == "A"] == "CEO"))
+})

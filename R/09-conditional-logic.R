@@ -62,6 +62,27 @@ conditional_logic <- function(comp.data)
 #'      imputed, or when its CEO's title is one the entry outranks. A
 #'      stipend title (a lodge secretary) is never imputed.
 #'
+#' **Never imputed from pay:** physicians, nurses and other clinicians,
+#' medical directors, counsel, academics, IT, HR / marketing and development
+#' staff, whose titles name no chief-executive job (F-048). A finance or
+#' operations title is imputed only when no other candidate exists.
+#'
+#' **Optional network flag.** When `comp.data` has a `network.x` column (1
+#' for a filing whose organization belongs to a Schedule R network, 0 for
+#' one that does not), the best-paid full-time president of a filing with
+#' `network.x = 0` and no designated CEO is the imputed CEO (F-047). Inside
+#' a network a president often heads a unit under the system CEO, so the
+#' rule is not used there, nor when the column is absent.
+#'
+#' **Optional network position.** A `network.role` column gives the
+#' filing's place in its network, as networked990's constellations define
+#' it: `apex`, `intermediate`, `member`, `peer`, or `singleton` (`none` is
+#' read as `singleton`). It sets `org.network.review`. When `network.x` is
+#' absent, it also sets the network flag: `singleton` is 0, any other role
+#' is 1. No roles change because of it. On the 2022-23 lab filings, CEO picks
+#' in member and intermediate filings lost about three times as much as the
+#' rest (95 against 32 per 100 filings; `48-networked990-pilot.R`, F-050).
+#'
 #' A past president or president-elect (a FORMER or FUTURE status from step
 #' 06, with no date) holds a board seat (MEMBER), not the office. An imputed
 #' leader who reports hours must work at least 5 a week, unless they are a
@@ -90,6 +111,13 @@ conditional_logic <- function(comp.data)
 #' from organizations that switch between the forms, labeled by their
 #' full-990-year role, the model agrees for 95.0% and the rules for 92.0%.
 #'
+#' On the refinement lab's 2,501 round-1 filings of 2010-2024 (200
+#' organizations; FINDINGS F-046 to F-051), step 09 names the right chief
+#' executive for 83.9% (85.0% of staffed filings; 93.0% weighted to the
+#' panel's population). `org.ceo.confidence` rates each pick: high picks are
+#' right 98.0% of the time, medium 93.2%, low 65.8%. These rules were tuned
+#' on those labels.
+#'
 #' @return `comp.data` with these columns added (person-level values repeat on
 #'   each of the person's rows):
 #'   \describe{
@@ -103,13 +131,57 @@ conditional_logic <- function(comp.data)
 #'     \item{org.leadership}{per filing: designated, thesaurus, imputed, model, board_governed, or no_paid}
 #'     \item{org.type}{per filing: the organization type of [org_types()], or NA}
 #'     \item{org.type.source}{where `org.type` came from: supplied, codes, inferred, or none}
+#'     \item{org.ceo.parttime}{per filing: a CEO works under 35 hours a week
+#'       and is not the top-paid person (every CEO, when there are several)}
+#'     \item{org.volunteer}{per filing: the listed staff are mostly unpaid and
+#'       most board seats work under 20 hours a week}
+#'     \item{org.leader.parttime}{per filing: `org.ceo.parttime`, or the top
+#'       position (the CEO, else the board chair) works under 35 hours in a
+#'       volunteer organization}
+#'     \item{org.network.review}{per filing: TRUE when `network.role` is
+#'       member or intermediate, so the CEO pick deserves less trust (a
+#'       system executive and a local head are easily confused); FALSE for
+#'       another role; NA without `network.role`}
+#'     \item{org.ceo.confidence}{per filing: high, medium or low trust in the
+#'       CEO pick (F-051). High: one person holds a CEO title and is the best
+#'       paid (98% right on the round-1 labels). Medium: a CEO title not best
+#'       paid outside a network, a clear pay-based pick outside a network, or
+#'       no paid people (89-95%). Low: everything else (41-79%), including
+#'       every network member when `network.role` is given. See
+#'       [ceo_review_queue()]}
+#'     \item{org.ceo.review}{per filing: why the band is not high, NA when it is}
+#'     \item{org.board.parttime}{per filing: no board seat other than the CEO
+#'       works over 20 hours a week}
+#'   }
+#'
+#'   The four flags describe the filing; they do not change any role (F-043).
+#'   Hours are this organization's, and unreported hours count as 0.
+#'
+#'   With `diagnostics = TRUE`, also the intermediate CEO evidence, per person
+#'   (for the refinement lab, `data-dev/refinement-lab/`):
+#'   \describe{
+#'     \item{diag.desig}{holds a CEO title in a non-board position}
+#'     \item{diag.chair_pattern}{a trustee president working under 25 hours}
+#'     \item{diag.elig}{could be imputed CEO from pay (paid, leader, not a stipend)}
+#'     \item{diag.rule7}{an unpaid full-time leader candidate (labeling rule 7)}
+#'     \item{diag.th_ceo, diag.th_not, diag.th_out}{the CEO thesaurus: a "ceo"
+#'       title for the organization type, a "not_ceo" stipend title, and the
+#'       titles the entry outranks}
+#'     \item{diag.th_pick, diag.th_apply}{the thesaurus pick, and (per filing,
+#'       repeated on each person) whether the
+#'       thesaurus overrode the filing's CEO}
+#'     \item{diag.rules_role}{the role the rules give, before the 990-EZ model}
+#'     \item{diag.p_BOARD ... diag.p_STAFF}{the no-checkbox role model's class
+#'       probabilities, for every row, on any form (NA without xgboost)}
 #'   }
 #'
 #' @export
 #' @param comp.data The output of `categorize_titles()`.
 #' @param use_model Use the no-checkbox role model for 990-EZ filings when
 #'   xgboost is installed (default `TRUE`).
-resolve_roles <- function( comp.data, use_model = TRUE )
+#' @param diagnostics Add the `diag.*` columns (default `FALSE`). The roles
+#'   themselves do not change.
+resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
 {
   d <- data.table::as.data.table( comp.data )
   d[ , .row := .I ]
@@ -136,6 +208,28 @@ resolve_roles <- function( comp.data, use_model = TRUE )
                  ( grepl( "PRESIDENT|CHAIR", title ) & ! grepl( "VICE", title ) )
   lead_title  <- level %in% c( "CEO", "OFFICER", "MANAGER" ) |
                  grepl( "\\bCEO\\b|CHIEF|EXECUTIVE|PRESIDENT|\\bDIRECTOR\\b|MANAGER|ADMINISTRATOR|SUPERINTENDENT|PRINCIPAL|\\bDEAN\\b|\\bHEAD\\b|OFFICER", title )
+  # never-CEO families (F-048): specialist jobs that are often the best paid
+  # in a filing but are never its chief executive (0 of 1,326 labeled paid
+  # people). They are never imputed CEO from pay. Finance and operations
+  # titles are CEO about 2% of the time, always when no one else could be: they
+  # are imputed only when no other candidate exists. A title with a
+  # chief-executive word ("President & CEO, MD") is not in a family.
+  ceo_word    <- grepl( "\\bCEO\\b|CHIEF EXECUTIVE|PRESIDENT|EXECUTIVE DIRECTOR|ADMINISTRATOR|HEAD OF SCHOOL|SUPERINTENDENT|GENERAL MANAGER|MANAGING DIRECTOR",
+                        gsub( "VICE[- ]?PRESIDENT|\\bVP\\b|\\bSVP\\b|\\bEVP\\b", " ", title ) )
+  never_fam   <- ! ceo_word & grepl( never_ceo_pattern(), title )
+  finops_fam  <- ! ceo_word & ! never_fam &
+                 grepl( "\\bCFO\\b|CHIEF FINANCIAL|FINANCE|FINANCIAL OFFICER|CONTROLLER|COMPTROLLER|\\bCOO\\b|CHIEF OPERATING|OPERATIONS", title ) &
+                 ! grepl( "TREASURER|SECRETARY", title )
+  # a paid full-time president outside a network (F-047): used only when the
+  # input says which filings belong to a network (network.x, 1 or 0; from
+  # Schedule R), since inside one a "president" often heads a unit
+  pres_only   <- grepl( "\\bPRES(IDENT)?\\b", title ) &
+                 ! grepl( "VICE|\\bVP\\b|PAST|FORMER|\\bEX\\b|ELECT|ASST|ASSISTANT|MEDICAL STAFF|AUXILIARY|GUILD", title )
+  nrole       <- if( is.null( d$network.role ) ) rep( NA_character_, nrow(d) ) else tolower( trimws( chr( d$network.role ) ) )
+  nrole[ nrole == "none" ] <- "singleton"
+  nrole[ ! nrole %in% c( "apex", "intermediate", "member", "peer", "singleton" ) ] <- NA_character_
+  network     <- if( ! is.null( d$network.x ) ) suppressWarnings( as.numeric( d$network.x ) ) else
+                 data.table::fifelse( is.na( nrole ), NA_real_, as.numeric( nrole != "singleton" ) )
 
   # ---- 1. position, per row ----------------------------------------------------
   position <- data.table::fcase(
@@ -158,7 +252,9 @@ resolve_roles <- function( comp.data, use_model = TRUE )
              .cb_tru = cb_tru, .cb_off = cb_off, .ceo_t = level == "CEO",
              .exec = exec_title, .board_t = board_title, .pres = pres_chair,
              .lead = lead_title, .level = level, .brole = brole,
-             .interim = box( d$interim.x ), .boxes = boxes ) ]
+             .interim = box( d$interim.x ), .boxes = boxes,
+             .never = never_fam, .finops = finops_fam, .ceo_word = ceo_word, .pres_only = pres_only,
+             .network = network, .nrole = nrole ) ]
 
   # ---- 2. one position per person ----------------------------------------------
   rank <- c( officer = 1L, board_officer = 2L, board = 3L, staff = 4L, unknown = 5L )
@@ -205,6 +301,8 @@ resolve_roles <- function( comp.data, use_model = TRUE )
              .p_pres = any(.pres), .p_interim = any(.interim),
              .p_th_ceo = any(.th_ceo), .p_th_not = any(.th_not) & ! any(.th_ceo),
              .p_th_out = .th_out[ .th_ceo ][1], .p_titles = paste( unique(.v7), collapse = " | " ),
+             .p_never = any(.never) & ! any(.ceo_word), .p_finops = any(.finops) & ! any(.ceo_word) & ! any(.never),
+             .p_pres_only = any(.pres_only),
              .p_titles6 = paste( unique(.v6), collapse = " | " ) ),
      by = .( object.id, person.id ) ]
 
@@ -213,13 +311,25 @@ resolve_roles <- function( comp.data, use_model = TRUE )
   # an unpaid executive director with no checkbox is still the executive
   # director: only a board-only position rules a CEO title out
   p[ , .desig := .p_ceo_t & role.position %in% c( "officer", "board_officer", "unknown" ) & ! .p_th_not ]
-  p[ , .chair_pattern := .p_tru & .p_hrs < 25 & .p_pres ]
+  # a trustee president working under 25 hours chairs the board, unless they
+  # are the filing's best paid at $100k or more: a salaried president
+  # who reports board hours (F-049)
+  p[ , .top_pay := .p_comp >= 100000 & .p_comp == max( .p_comp ), by = object.id ]
+  p[ , .chair_pattern := .p_tru & .p_hrs < 25 & .p_pres & ! .top_pay ]
   # an imputed leader must do more than token work: 15+ hours a week or $25k+,
   # and, when hours are reported, at least 5 a week: pay for a seat held an
   # hour a week is a stipend or comes from a related organization (F-032).
   # A thesaurus "not_ceo" title is never imputed (F-033)
   p[ , .elig := .p_paid & ! .chair_pattern & ( .p_off | .p_lead ) & ! .p_th_not &
                 ( .p_hrs >= 15 | .p_comp >= 25000 ) & ( .p_hrs >= 5 | .p_hrs == 0 | .p_pres ) ]
+  # never-CEO families are never imputed; finance and operations only when
+  # no one else is eligible (F-048)
+  p[ , .elig := .elig & ! .p_never ]
+  p[ , .elig := .elig & ( ! .p_finops | ! any( .elig & ! .p_finops ) ), by = object.id ]
+  # outside a network (network.x = 0), the best-paid full-time president is
+  # the one imputed (F-047)
+  p[ , .pres_ft := .elig & .p_pres_only & .p_hrs >= 35 & .network %in% 0 ]
+  p[ , .elig := .elig & ( .pres_ft | ! any( .pres_ft ) ), by = object.id ]
   p[ , `:=`( .n_desig = sum(.desig), .any_paid = any(.p_paid),
              .best = if( any(.elig) ) max( .p_comp[.elig] ) else NA_real_ ),
      by = object.id ]
@@ -295,15 +405,18 @@ resolve_roles <- function( comp.data, use_model = TRUE )
           .level %in% c( "MANAGER", "PROFESSIONAL", "STAFF" ),            .level,
           default = "STAFF" ) ]
   p[ , role.method := "rules" ]
+  if( diagnostics ) p[ , .diag_rules := role.final ]
 
   # ---- 5. 990-EZ: the no-checkbox role model (F-028, F-029) ----------------------
   # Without the boxes the rules miss most officers and over-call staff; the
   # model, trained on full-990 people with the boxes hidden, does better
   # (labeled 990-EZ people: 92.5% against 82.5%). It replaces role.final for
   # 990-EZ people when xgboost is installed.
+  # with diagnostics, the model's probabilities for every row (one model call)
+  probs <- if( diagnostics ) predict_roles( comp.data, prob = TRUE ) else NULL
   if( use_model && any( ! p$.boxes ) )
   {
-    pred <- predict_roles( comp.data )
+    pred <- if( ! is.null( probs ) ) colnames( probs )[ max.col( probs, ties.method = "first" ) ] else predict_roles( comp.data )
     if( ! is.null(pred) )
     {
       d[ , .model := pred[ .row ] ]
@@ -379,6 +492,69 @@ resolve_roles <- function( comp.data, use_model = TRUE )
   p <- merge( p, pb, by = c( "object.id", "person.id" ), all.x = TRUE )
   p[ role.final != "BOARD", role.board := NA_character_ ]
 
+  # ---- 6. part-time leadership flags, per filing (F-043) --------------------------
+  # Hours are this organization's (tot.hours; unreported hours count as 0).
+  # A seat: a BOARD role or a trustee position. Staff: everyone else but the
+  # top position, which is the CEO (the one working most hours), else the chair.
+  p[ , .seat := role.final == "BOARD" | role.position %in% c( "board", "board_officer" ) ]
+  p[ , .ceo := role.final == "CEO" ]
+  pt <- p[ , {
+    ci   <- which( .ceo )
+    top  <- if( length(ci) ) ci[ which.max( .p_hrs[ci] ) ] else which( role.board %in% "CHAIR" )[1]
+    # a CEO is part-time when they work under 35 hours and are not the top paid
+    # person (paid, and paid at least as much as everyone else)
+    top_paid <- function(i) .p_comp[i] > 0 && .p_comp[i] >= max( c( 0, .p_comp[-i] ) )
+    ceo_pt <- length(ci) > 0 && all( vapply( ci, function(i) .p_hrs[i] < 35 && ! top_paid(i), TRUE ) )
+    rest  <- if( is.na(top) ) seq_len(.N) else setdiff( seq_len(.N), top )
+    staff <- setdiff( which( ! .seat ), top )
+    seats <- which( .seat )
+    unpaid_staff <- if( length(staff) ) mean( .p_comp[staff] == 0 ) > 0.5 else all( .p_comp[rest] == 0 )
+    vol <- unpaid_staff && length(seats) > 0 && mean( .p_hrs[seats] < 20 ) > 0.5
+    .( org.ceo.parttime    = ceo_pt,
+       org.volunteer       = vol,
+       org.leader.parttime = ceo_pt || ( vol && ! is.na(top) && .p_hrs[top] < 35 ),
+       org.board.parttime  = ! any( .p_hrs[ .seat & ! .ceo ] > 20 ) )
+  }, by = object.id ]
+
+  # network position (F-050): a member or intermediate filing's CEO pick is
+  # flagged for review
+  nr <- d[ , .( org.network.review = { r <- .nrole[ ! is.na( .nrole ) ][1]
+                                       if( is.na( r ) ) NA else r %in% c( "member", "intermediate" ) } ),
+           by = object.id ]
+
+  # ---- 7. confidence in the filing's CEO pick (F-051) ------------------------------
+  # Bands from the round-1 labels (2,501 filings): high when one person holds
+  # a CEO title and is the best paid (98% right); medium for a clear pick or a
+  # filing with no paid people (89-95%); low for co-CEOs, pay-based picks in a
+  # network or with a close second, paid staff with no CEO found, 990-EZ model
+  # picks and network members (41-79%). Low-band filings are the ones
+  # ceo_review_queue() sends for review.
+  cf <- p[ , {
+    ci   <- which( role.final == "CEO" )
+    lead <- org.leadership[1]
+    netw <- .network[1] %in% 1
+    memb <- isTRUE( nr$org.network.review[ match( object.id[1], nr$object.id ) ] )
+    topc <- max( c( 0, .p_comp ) )
+    top  <- length(ci) > 0 && any( .p_comp[ci] >= topc & .p_comp[ci] > 0 )
+    ft   <- length(ci) > 0 && any( .p_hrs[ci] >= 35 )
+    sec  <- if( length(ci) == 1 && .p_comp[ci] > 0 )
+              max( c( 0, .p_comp[ -ci ][ role.final[ -ci ] != "BOARD" ] ) ) / .p_comp[ci] else NA_real_
+    band <- "low"; why <- NA_character_
+    if( memb )                                           why <- "network member: system and local heads are easily confused"
+    else if( lead == "designated" && length(ci) == 1 && top ) band <- "high"
+    else if( lead == "designated" && length(ci) == 1 && ! netw ) { band <- "medium"; why <- "CEO title, not the best paid" }
+    else if( lead == "designated" && length(ci) == 1 )   why <- "CEO title, not the best paid, in a network"
+    else if( lead == "designated" )                      why <- "several CEOs"
+    else if( lead == "no_paid" )                         { band <- "medium"; why <- "no paid people" }
+    else if( lead == "imputed" && ! netw && top && ft && ( is.na(sec) | sec <= 0.8 ) )
+                                                         { band <- "medium"; why <- "CEO inferred from pay" }
+    else if( lead == "imputed" && netw )                 why <- "CEO inferred from pay, in a network"
+    else if( lead == "imputed" )                         why <- "CEO inferred from pay: not clearly the top full-time person"
+    else if( lead == "board_governed" )                  why <- "paid people but no CEO found"
+    else                                                 why <- paste0( "CEO from the ", lead, " path" )
+    .( org.ceo.confidence = band, org.ceo.review = why )
+  }, by = object.id ]
+
   # ---- map back onto every row ---------------------------------------------------
   out <- merge( d[ , .( .row, object.id, person.id, role.position, role.source = .src,
                         role.primary = .primary ) ],
@@ -386,12 +562,32 @@ resolve_roles <- function( comp.data, use_model = TRUE )
                 by = c( "object.id", "person.id" ), all.x = TRUE )
   data.table::setorder( out, .row )
   out[ ot, on = "object.id", `:=`( org.type = i.org.type, org.type.source = i.org.type.source ) ]
+  out[ pt, on = "object.id", `:=`( org.ceo.parttime = i.org.ceo.parttime, org.volunteer = i.org.volunteer,
+                                   org.leader.parttime = i.org.leader.parttime,
+                                   org.board.parttime = i.org.board.parttime ) ]
+  out[ nr, on = "object.id", org.network.review := i.org.network.review ]
+  out[ cf, on = "object.id", `:=`( org.ceo.confidence = i.org.ceo.confidence, org.ceo.review = i.org.ceo.review ) ]
 
   res <- as.data.frame( comp.data )
   for( v in c( "role.position", "role.final", "role.board", "role.ceo",
                "role.source", "role.method", "role.primary", "org.leadership",
-               "org.type", "org.type.source" ) )
+               "org.type", "org.type.source", "org.ceo.parttime", "org.volunteer",
+               "org.leader.parttime", "org.board.parttime", "org.network.review",
+               "org.ceo.confidence", "org.ceo.review" ) )
   { res[[v]] <- out[[v]] }
+
+  if( diagnostics )
+  {
+    dg <- p[ , .( object.id, person.id, diag.desig = .desig, diag.chair_pattern = .chair_pattern,
+                  diag.elig = .elig, diag.rule7 = .rule7 & .k7 %in% TRUE,
+                  diag.th_ceo = .p_th_ceo, diag.th_not = .p_th_not, diag.th_out = .p_th_out,
+                  diag.th_pick = .th_pick, diag.th_apply = .th_apply, diag.rules_role = .diag_rules ) ]
+    dg <- merge( d[ , .( .row, object.id, person.id ) ], dg, by = c( "object.id", "person.id" ), all.x = TRUE )
+    data.table::setorder( dg, .row )
+    for( v in setdiff( names(dg), c( ".row", "object.id", "person.id" ) ) ) res[[v]] <- dg[[v]]
+    for( k in c( "BOARD", "CEO", "OFFICER", "MANAGER", "PROFESSIONAL", "STAFF" ) )
+      res[[ paste0( "diag.p_", k ) ]] <- if( is.null( probs ) || ! k %in% colnames( probs ) ) NA_real_ else probs[ , k ]
+  }
   res
 }
 
@@ -439,3 +635,15 @@ director_correction <- function(df)
 
   return(df)
 }
+
+# Title families never imputed CEO from pay (F-048): clinical, legal, academic,
+# IT, HR / marketing and development jobs. On the round-0 and round-1 labels,
+# none of the 1,326 paid people with such a title (and no chief-executive word)
+# is the chief executive, though 137 of them are their filing's best paid.
+never_ceo_pattern <- function()
+  paste( "PHYSICIAN|\\bMD\\b|DOCTOR|SURGEON|HOSPITALIST|RADIOLOG|ANESTHESI|PATHOLOG|ONCOLOG|CARDIOLOG|PSYCHIATR|PEDIATRIC|NEUROLOG",
+         "MEDICAL DIRECTOR|CHIEF MEDICAL|\\bCMO\\b|MEDICAL AFFAIRS|CHIEF OF (STAFF|MEDICINE|SURGERY)|DIVISION CHIEF",
+         "NURS|\\bRN\\b|\\bCNO\\b|\\bCRNA\\b|PHARMAC|DENTIST|DENTAL|THERAPIST|PSYCHOLOGIST|OPTOMETR|VETERINAR|PODIATR",
+         "COUNSEL|ATTORNEY|LAWYER|LEGAL|PROFESSOR|FACULTY|\\bDEAN\\b|PROVOST|LECTURER|RESEARCH|SCIENTIST",
+         "INFORMATION OFFICER|TECHNOLOGY|\\bCTO\\b|SOFTWARE|ENGINEER|INFORMATICS|HUMAN RESOURCES|\\bHR\\b|MARKETING|COMMUNICATIONS|SALES",
+         "DEVELOPMENT|ADVANCEMENT|FUNDRAIS|PHILANTHROP", sep = "|" )

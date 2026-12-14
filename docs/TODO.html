@@ -58,7 +58,6 @@
     </div>
 
 <div id="titleclassifier--todo--maintenance-notes" class="section level1">
-
 <div class="section level2">
 <h2 id="export-surface-keep-public-vs-make-internal-deferred">Export surface: keep-public vs. make-internal (deferred)<a class="anchor" aria-label="anchor" href="#export-surface-keep-public-vs-make-internal-deferred"></a></h2>
 <p>Right now <strong>every function is exported</strong> — intentional for the beta, since being able to call and test individual helpers aids debugging and refinement. Before a 1.0 release we should shrink the public API so <code><a href="reference/titleclassifier-package.html">?titleclassifier</a></code> and the pkgdown reference show only what users need. Suggested split below. To demote a function: remove its <code>@export</code> tag (add <code>@keywords internal</code> and <code>@noRd</code> if we also want to drop the <code>.Rd</code>), then re-run <code><a href="https://devtools.r-lib.org/reference/document.html" class="external-link">devtools::document()</a></code>. No behavior change — internal functions still work package-wide.</p>

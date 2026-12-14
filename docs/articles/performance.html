@@ -92,21 +92,14 @@
 
     
     
-<p>How much of Part VII does <code>titleclassifier</code> code, and how
-often is it right? This page reports two kinds of evidence:</p>
+<p>How much of Part VII does <code>titleclassifier</code> code, and how often is it right? This page reports two kinds of evidence:</p>
 <ul>
 <li>
-<strong>Coverage</strong>: the share of titles that reach a standard
-title, measured on a large stratified sample of recent filings.</li>
+<strong>Coverage</strong>: the share of titles that reach a standard title, measured on a large stratified sample of recent filings.</li>
 <li>
-<strong>Accuracy</strong>: agreement with hand labels, broken out by
-form, role, pay and organization size. It is backed by checks that need
-no labels: agreement with the filer’s own checkboxes, and stability over
-time.</li>
+<strong>Accuracy</strong>: agreement with hand labels, broken out by form, role, pay and organization size. It is backed by checks that need no labels: agreement with the filer’s own checkboxes, and stability over time.</li>
 </ul>
-<p>Every number comes from the scripts in
-<code>data-raw/partvii-validation/</code> of the source repository, run
-on the NCCS efile tables (release <code>efile_v2_3</code>).</p>
+<p>Every number comes from the scripts in <code>data-raw/partvii-validation/</code> of the source repository, run on the NCCS efile tables (release <code>efile_v2_3</code>).</p>
 <div class="section level2">
 <h2 id="the-data">The data<a class="anchor" aria-label="anchor" href="#the-data"></a>
 </h2>
@@ -124,73 +117,44 @@ on the NCCS efile tables (release <code>efile_v2_3</code>).</p>
 <tbody>
 <tr class="odd">
 <td><strong>Calibration sample</strong></td>
-<td>60,520 filings from 2019-2023: 6,000 organizations followed for all
-five years, plus 6,000 fresh organizations a year. Stratified by form
-(990, 990-EZ), size (total expenses, Part I) and number of paid people,
-with design weights</td>
+<td>60,520 filings from 2019-2023: 6,000 organizations followed for all five years, plus 6,000 fresh organizations a year. Stratified by form (990, 990-EZ), size (total expenses, Part I) and number of paid people, with design weights</td>
 <td>coverage; checkbox agreement; stability over time</td>
 </tr>
 <tr class="even">
 <td><strong>Hand-labeled set</strong></td>
-<td>316 people on 2010-2012 filings (276 on full 990s, 40 on 990-EZs),
-drawn to over-represent hard cases: paid presidents, board-run
-organizations, managers. Each was labeled from the whole filing in two
-independent passes, with disagreements settled by hand</td>
+<td>316 people on 2010-2012 filings (276 on full 990s, 40 on 990-EZs), drawn to over-represent hard cases: paid presidents, board-run organizations, managers. Each was labeled from the whole filing in two independent passes, with disagreements settled by hand</td>
 <td>accuracy</td>
 </tr>
 <tr class="odd">
 <td><strong>Form switchers</strong></td>
-<td>23,931 people at organizations that filed a 990-EZ one year and a
-full 990 the next (or the reverse), matched across years with <a href="https://github.com/Nonprofit-Open-Data-Collective/synthid" class="external-link">synthid</a>.
-Their full-990 role, decided with the checkboxes, labels their 990-EZ
-year</td>
+<td>23,931 people at organizations that filed a 990-EZ one year and a full 990 the next (or the reverse), matched across years with <a href="https://github.com/Nonprofit-Open-Data-Collective/synthid" class="external-link">synthid</a>. Their full-990 role, decided with the checkboxes, labels their 990-EZ year</td>
 <td>accuracy on 990-EZ returns</td>
 </tr>
 <tr class="even">
 <td><strong>CEO label set</strong></td>
-<td>750 filings from 2019-2023: 150 organizations over five years, in 14
-strata chosen where the chief executive is hard to find (unions, clubs,
-lodges, veterans posts, universities, ministries, fire departments,
-multi-CEO systems…) plus ordinary charities. Two independent labelers
-gave every row a role and board role, and named each filing’s chief
-executive; the scores use the rows where they agree</td>
+<td>750 filings from 2019-2023: 150 organizations over five years, in 14 strata chosen where the chief executive is hard to find (unions, clubs, lodges, veterans posts, universities, ministries, fire departments, multi-CEO systems…) plus ordinary charities. Two independent labelers gave every row a role and board role, and named each filing’s chief executive; the scores use the rows where they agree</td>
 <td>chief executive and board role, by kind of organization</td>
 </tr>
 <tr class="odd">
+<td><strong>Refinement-lab panel, round 1</strong></td>
+<td>2,501 filings from 2010-2024: 200 organizations followed over up to 15 years, drawn from a 15-year panel of organizations matched across years with synthid and weighted to it. Each row was labeled by two independent LLM labelers who saw the organization’s whole timeline; disagreements were settled by an adjudicator and the hardest by hand</td>
+<td>the current chief executive scores and the confidence bands</td>
+</tr>
+<tr class="even">
 <td><strong>Held-out CEO set</strong></td>
-<td>126 filings (2021 and 2023) from 64 other organizations of the 8
-types the CEO thesaurus covers, labeled the same way. The thesaurus was
-written before they were labeled; one threshold was adjusted after</td>
+<td>126 filings (2021 and 2023) from 64 other organizations of the 8 types the CEO thesaurus covers, labeled the same way. The thesaurus was written before they were labeled; one threshold was adjusted after</td>
 <td>the same, on organizations the rules were not written from</td>
 </tr>
 </tbody>
 </table>
-<p>Size bins are total expenses: $0, $1-150k, $150k-1m, $1m-10m,
-$10m-100m and $100m+. Filers reporting $0 get their own bin because they
-almost never pay anyone.</p>
+<p>Size bins are total expenses: $0, $1-150k, $150k-1m, $1m-10m, $10m-100m and $100m+. Filers reporting $0 get their own bin because they almost never pay anyone.</p>
 </div>
 <div class="section level2">
 <h2 id="coverage">Coverage<a class="anchor" aria-label="anchor" href="#coverage"></a>
 </h2>
-<p>A title row is <strong>coded</strong> when step 07 finds its standard
-title, by exact match in the crosswalk or by a pattern rule. It is
-<strong>uncoded</strong> when neither applies. A few coded titles are
-not job titles at all (blank, “SEE SCHEDULE O”).</p>
-<p>Weighted to the population of 2019-2023 filers, <strong>96.1% of
-title rows are coded</strong> (95.3% exactly and 0.8% by pattern) and
-<strong>3.7% remain uncoded</strong>. Every person still gets a role:
-step 09 resolves an uncoded title from the checkboxes, pay and
-hours.</p>
-<table style="width:100%;" class="table">
-<colgroup>
-<col width="25%">
-<col width="12%">
-<col width="6%">
-<col width="8%">
-<col width="15%">
-<col width="8%">
-<col width="21%">
-</colgroup>
+<p>A title row is <strong>coded</strong> when step 07 finds its standard title, by exact match in the crosswalk or by a pattern rule. It is <strong>uncoded</strong> when neither applies. A few coded titles are not job titles at all (blank, “SEE SCHEDULE O”).</p>
+<p>Weighted to the population of 2019-2023 filers, <strong>96.1% of title rows are coded</strong> (95.3% exactly and 0.8% by pattern) and <strong>3.7% remain uncoded</strong>. Every person still gets a role: step 09 resolves an uncoded title from the checkboxes, pay and hours.</p>
+<table class="table">
 <thead><tr class="header">
 <th align="left">Filings</th>
 <th align="right">Title rows</th>
@@ -239,10 +203,7 @@ hours.</p>
 </tr>
 </tbody>
 </table>
-<p>By size, coverage is highest for small and mid-sized organizations
-and lowest for the largest. Their Part VII lists many specialized staff,
-and their titles often include unit or system names (“HOSPITAL GROUP
-RETURN SCHE”, “MEMBER AND PHYSICIAN AND NGPG”):</p>
+<p>By size, coverage is highest for small and mid-sized organizations and lowest for the largest. Their Part VII lists many specialized staff, and their titles often include unit or system names (“HOSPITAL GROUP RETURN SCHE”, “MEMBER AND PHYSICIAN AND NGPG”):</p>
 <table class="table">
 <thead><tr class="header">
 <th align="left">Form</th>
@@ -338,11 +299,7 @@ RETURN SCHE”, “MEMBER AND PHYSICIAN AND NGPG”):</p>
 </tr>
 </tbody>
 </table>
-<p>Uncoded titles are a long tail. The 20,723 distinct uncoded titles in
-the sample are mostly one-offs: the 25 most common account for only 2.3%
-of uncoded rows. The most common are truncations, acronyms and
-organization names (“TAF”, “AHF”, “CLASS A POS”, “DIRECTOR CATALIGHT”),
-which a crosswalk entry would fix one at a time.</p>
+<p>Uncoded titles are a long tail. The 20,723 distinct uncoded titles in the sample are mostly one-offs: the 25 most common account for only 2.3% of uncoded rows. The most common are truncations, acronyms and organization names (“TAF”, “AHF”, “CLASS A POS”, “DIRECTOR CATALIGHT”), which a crosswalk entry would fix one at a time.</p>
 <table class="table">
 <thead><tr class="header">
 <th align="left">Uncoded title</th>
@@ -395,14 +352,8 @@ which a crosswalk entry would fix one at a time.</p>
 <div class="section level2">
 <h2 id="accuracy">Accuracy<a class="anchor" aria-label="anchor" href="#accuracy"></a>
 </h2>
-<p>Accuracy is the share of hand-labeled people whose resolved role
-(<code>role.final</code>) matches the label. A person labeled DUAL (a
-board seat and a paid executive job at once) counts as correct when
-resolved as CEO, OFFICER or BOARD.</p>
-<p><strong>Overall, 90.4% of 312 labeled people get the right
-role.</strong> Board members on the right seat: 98.2% of correctly
-identified board members also get the right board role (chair, vice
-chair, secretary, treasurer or member).</p>
+<p>Accuracy is the share of hand-labeled people whose resolved role (<code>role.final</code>) matches the label. A person labeled DUAL (a board seat and a paid executive job at once) counts as correct when resolved as CEO, OFFICER or BOARD.</p>
+<p><strong>Overall, 90.4% of 312 labeled people get the right role.</strong> Board members on the right seat: 98.2% of correctly identified board members also get the right board role (chair, vice chair, secretary, treasurer or member).</p>
 <div class="section level3">
 <h3 id="by-form">By form<a class="anchor" aria-label="anchor" href="#by-form"></a>
 </h3>
@@ -428,9 +379,7 @@ chair, secretary, treasurer or member).</p>
 </tr>
 </tbody>
 </table>
-<p>On 990-EZ returns the model replaced rules that scored 82.5% on the
-same 40 people. On 23,931 form switchers, the model agrees with the
-full-990-year role more often than the rules do:</p>
+<p>On 990-EZ returns the model replaced rules that scored 82.5% on the same 40 people. On 23,931 form switchers, the model agrees with the full-990-year role more often than the rules do:</p>
 <table class="table">
 <thead><tr class="header">
 <th align="left">990-EZ people</th>
@@ -465,18 +414,12 @@ full-990-year role more often than the rules do:</p>
 </tr>
 </tbody>
 </table>
-<p>These scores come from the first version of the model, before the
-switchers were added to its training data. The shipped model, scored on
-the half of the switchers it did not train on, agrees 96.7% (rules
-95.1%) on people with the same title in both years, and 74.0% (rules
-63.6%) on those not on the board.</p>
+<p>These scores come from the first version of the model, before the switchers were added to its training data. The shipped model, scored on the half of the switchers it did not train on, agrees 96.7% (rules 95.1%) on people with the same title in both years, and 74.0% (rules 63.6%) on those not on the board.</p>
 </div>
 <div class="section level3">
 <h3 id="by-role">By role<a class="anchor" aria-label="anchor" href="#by-role"></a>
 </h3>
-<p>Recall is the share of people with a given label who get that role.
-Precision is the share of people given a role whose label matches
-it.</p>
+<p>Recall is the share of people with a given label who get that role. Precision is the share of people given a role whose label matches it.</p>
 <table class="table">
 <thead><tr class="header">
 <th align="left">Role</th>
@@ -537,12 +480,7 @@ it.</p>
 </tr>
 </tbody>
 </table>
-<p>Board members, who are most of the people on Part VII, and chief
-executives are identified reliably. The hard boundaries are below the
-CEO: officers versus managers versus staff. Those lines depend on duties
-that a title, pay and hours only partly reveal. STAFF is the weakest
-role: few people on Part VII are rank-and-file staff, and step 09
-assigns STAFF to more people than are labeled so.</p>
+<p>Board members, who are most of the people on Part VII, and chief executives are identified reliably. The hard boundaries are below the CEO: officers versus managers versus staff. Those lines depend on duties that a title, pay and hours only partly reveal. STAFF is the weakest role: few people on Part VII are rank-and-file staff, and step 09 assigns STAFF to more people than are labeled so.</p>
 </div>
 <div class="section level3">
 <h3 id="by-pay">By pay<a class="anchor" aria-label="anchor" href="#by-pay"></a>
@@ -566,10 +504,7 @@ assigns STAFF to more people than are labeled so.</p>
 </tr>
 </tbody>
 </table>
-<p>Unpaid people are almost all board members, and nearly always
-classified correctly. Paid people carry the hard cases: is a paid
-president the CEO, is a paid director a board member or a department
-head?</p>
+<p>Unpaid people are almost all board members, and nearly always classified correctly. Paid people carry the hard cases: is a paid president the CEO, is a paid director a board member or a department head?</p>
 </div>
 <div class="section level3">
 <h3 id="by-size">By size<a class="anchor" aria-label="anchor" href="#by-size"></a>
@@ -608,23 +543,17 @@ head?</p>
 </tr>
 </tbody>
 </table>
-<p>The labeled set has no $0 filers and only 10 people at $100m+
-organizations, so the size breakdown is indicative only. The checks
-below cover every size at scale.</p>
+<p>The labeled set has no $0 filers and only 10 people at $100m+ organizations, so the size breakdown is indicative only. The checks below cover every size at scale.</p>
 </div>
 </div>
 <div class="section level2">
 <h2 id="checks-at-scale">Checks at scale<a class="anchor" aria-label="anchor" href="#checks-at-scale"></a>
 </h2>
-<p>These checks use the calibration sample and need no labels. They
-measure consistency: they flag problems, but agreement does not prove
-the answer is right.</p>
+<p>These checks use the calibration sample and need no labels. They measure consistency: they flag problems, but agreement does not prove the answer is right.</p>
 <div class="section level3">
 <h3 id="agreement-with-the-filers-checkboxes">Agreement with the filer’s checkboxes<a class="anchor" aria-label="anchor" href="#agreement-with-the-filers-checkboxes"></a>
 </h3>
-<p>On a full 990 the filer ticks a box for each person’s position. A
-board title should come with the trustee box, and a paid executive title
-with the officer box:</p>
+<p>On a full 990 the filer ticks a box for each person’s position. A board title should come with the trustee box, and a paid executive title with the officer box:</p>
 <table style="width:100%;" class="table">
 <colgroup>
 <col width="6%">
@@ -693,20 +622,12 @@ with the officer box:</p>
 </tr>
 </tbody>
 </table>
-<p>Nearly every trustee box goes with a board title (92-96% at every
-size). The reverse is weaker at small organizations: at $1-150k only 77%
-of board titles carry the trustee box, because board officers there
-often tick only the officer box. At $100m+ only 53% of paid executive
-titles carry the officer box: large organizations list many vice
-presidents as key employees rather than corporate officers. Step 09
-treats a paid executive title as an officer position with or without the
-box.</p>
+<p>Nearly every trustee box goes with a board title (92-96% at every size). The reverse is weaker at small organizations: at $1-150k only 77% of board titles carry the trustee box, because board officers there often tick only the officer box. At $100m+ only 53% of paid executive titles carry the officer box: large organizations list many vice presidents as key employees rather than corporate officers. Step 09 treats a paid executive title as an officer position with or without the box.</p>
 </div>
 <div class="section level3">
 <h3 id="finding-the-chief-executive">Finding the chief executive<a class="anchor" aria-label="anchor" href="#finding-the-chief-executive"></a>
 </h3>
-<p>The share of filings that pay someone and in which step 09 names a
-CEO, and how the leadership was found:</p>
+<p>The share of filings that pay someone and in which step 09 names a CEO, and how the leadership was found:</p>
 <table class="table">
 <colgroup>
 <col width="6%">
@@ -851,20 +772,13 @@ CEO, and how the leadership was found:</p>
 </tr>
 </tbody>
 </table>
-<p>Among full-990 filings that pay anyone, a CEO is named in 64% at
-$1-150k and over 95% from $1m up. The rest are
-<code>board_governed</code>: small organizations whose only paid people
-are a bookkeeper or a part-time helper, or whose paid president works a
-few hours for a stipend.</p>
+<p>Among full-990 filings that pay anyone, a CEO is named in 64% at $1-150k and over 95% from $1m up. The rest are <code>board_governed</code>: small organizations whose only paid people are a bookkeeper or a part-time helper, or whose paid president works a few hours for a stipend.</p>
 </div>
 <div class="section level3">
 <h3 id="the-chief-executive-by-kind-of-organization">The chief executive, by kind of organization<a class="anchor" aria-label="anchor" href="#the-chief-executive-by-kind-of-organization"></a>
 </h3>
-<p>Naming a CEO is not the same as naming the right one. The CEO label
-sets test that on 2019-2023 filings, where the labelers chose each
-filing’s chief executive (or none, for a board-run organization).</p>
-<p>The two labelers named the same chief executive for 98.4% of the 750
-filings and 96.9% of the held-out ones.</p>
+<p>Naming a CEO is not the same as naming the right one. The CEO label sets test that on 2019-2023 filings, where the labelers chose each filing’s chief executive (or none, for a board-run organization).</p>
+<p>The two labelers named the same chief executive for 98.4% of the 750 filings and 96.9% of the held-out ones.</p>
 <table class="table">
 <colgroup>
 <col width="26%">
@@ -1005,35 +919,158 @@ filings and 96.9% of the held-out ones.</p>
 </tr>
 </tbody>
 </table>
-<p>Step 09 names the right chief executive for <strong>88.1% of the 750
-filings</strong> and for 81.7% of the held-out ones. Board seats get the
-right board role 98.7% of the time.</p>
+<p>Step 09 names the right chief executive for <strong>88.1% of the 750 filings</strong> and for 81.7% of the held-out ones. Board seats get the right board role 98.7% of the time.</p>
 <p>Two rounds of changes were made against the 750 filings:</p>
 <ol style="list-style-type: decimal">
-<li>Rules for stipends, past presidents and unpaid full-time leaders
-raised the right-CEO share from 80.9% to 85.1%.</li>
-<li>The <a href="step-09-conditional-logic.html#the-ceo-thesaurus">CEO
-thesaurus</a> raised it to 87.6%.</li>
-<li>Letting a better-paid university president outrank a paid chancellor
-(F-034) raised it to 88.1%.</li>
+<li>Rules for stipends, past presidents and unpaid full-time leaders raised the right-CEO share from 80.9% to 85.1%.</li>
+<li>The <a href="step-09-conditional-logic.html#the-ceo-thesaurus">CEO thesaurus</a> raised it to 87.6%.</li>
+<li>Letting a better-paid university president outrank a paid chancellor (F-034) raised it to 88.1%.</li>
 </ol>
-<p>On the held-out filings the thesaurus raised it from 79.4% to 81.7%,
-all of it in lodges (68.8% to 87.5%).</p>
-<p>Veterans posts are the hardest of the 750. Their adjutants,
-quartermasters and commanders split the work, and often the labelers
-name no CEO at all. Unions come next: the one in charge may be a
-business manager, a paid president or a secretary-treasurer.</p>
-<p>In the held-out set, ministries and universities are the weakest,
-each with only 14-16 filings: * a ministry run by two people, such as a
-married couple; * an unpaid religious president of a college; * a
-president who reports one hour a week while a chancellor is listed.</p>
+<p>On the held-out filings the thesaurus raised it from 79.4% to 81.7%, all of it in lodges (68.8% to 87.5%).</p>
+<p>Veterans posts are the hardest of the 750. Their adjutants, quartermasters and commanders split the work, and often the labelers name no CEO at all. Unions come next: the one in charge may be a business manager, a paid president or a secretary-treasurer.</p>
+<p>In the held-out set, ministries and universities are the weakest, each with only 14-16 filings: * a ministry run by two people, such as a married couple; * an unpaid religious president of a college; * a president who reports one hour a week while a chancellor is listed.</p>
+</div>
+<div class="section level3">
+<h3 id="the-chief-executive-on-the-2010-2024-panel">The chief executive on the 2010-2024 panel<a class="anchor" aria-label="anchor" href="#the-chief-executive-on-the-2010-2024-panel"></a>
+</h3>
+<p>The refinement lab (<code>data-raw/partvii-validation/</code>, FINDINGS F-037 to F-051) labeled a second, larger CEO set: 2,501 filings from 200 organizations over up to 15 years. Each filing’s CEO pick is scored as right, a <strong>swap</strong> (the wrong person), a <strong>miss</strong> (no CEO named when there is one) or an <strong>extra</strong> (a CEO named when there is none, or one too many). <strong>Staffed</strong> filings have three or more employees and a full-time paid person.</p>
+<table class="table">
+<thead><tr class="header">
+<th align="left">Filings</th>
+<th align="right">N</th>
+<th align="right">CEO right</th>
+<th align="right">95% CI</th>
+<th align="right">Weighted</th>
+<th align="right">Swaps</th>
+<th align="right">Misses</th>
+<th align="right">Extras</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">All</td>
+<td align="right">2,501</td>
+<td align="right">83.9%</td>
+<td align="right">80.1-87.4</td>
+<td align="right">93.0%</td>
+<td align="right">134</td>
+<td align="right">139</td>
+<td align="right">94</td>
+</tr>
+<tr class="even">
+<td align="left">Staffed</td>
+<td align="right">1,071</td>
+<td align="right">85.0%</td>
+<td align="right">79.6-90.1</td>
+<td align="right">91.2%</td>
+<td align="right">88</td>
+<td align="right">11</td>
+<td align="right">59</td>
+</tr>
+<tr class="odd">
+<td align="left">Below the staffed threshold</td>
+<td align="right">1,430</td>
+<td align="right">83.1%</td>
+<td align="right">77.7-87.9</td>
+<td align="right">93.4%</td>
+<td align="right">46</td>
+<td align="right">128</td>
+<td align="right">35</td>
+</tr>
+</tbody>
+</table>
+<p>Step 09 names the right chief executive for <strong>83.9% of these filings</strong> (85.0% of staffed ones), and for 93.0% once weighted to the panel’s population, where small board-run organizations are common and easy. The confidence interval resamples organizations. Before the round-1 changes (the never-CEO title families, the paid-president rule and the chair pay exemption, F-048 and F-049) the shares were 83.4% and 84.1%. Those rules were written from these labels, so these shares are optimistic; the panel’s held-out organizations have not been scored yet.</p>
+<p>Precision by the way step 09 found the CEO (<code>role.ceo</code>):</p>
+<table class="table">
+<thead><tr class="header">
+<th align="left">CEO found by</th>
+<th align="right">Named</th>
+<th align="right">Precision</th>
+<th align="right">Lower 95% bound</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">designated</td>
+<td align="right">873</td>
+<td align="right">95.4%</td>
+<td align="right">93.8%</td>
+</tr>
+<tr class="even">
+<td align="left">imputed</td>
+<td align="right">535</td>
+<td align="right">80.6%</td>
+<td align="right">77.0%</td>
+</tr>
+<tr class="odd">
+<td align="left">co-ceo</td>
+<td align="right">422</td>
+<td align="right">57.6%</td>
+<td align="right">52.8%</td>
+</tr>
+<tr class="even">
+<td align="left">model</td>
+<td align="right">44</td>
+<td align="right">77.3%</td>
+<td align="right">63.0%</td>
+</tr>
+<tr class="odd">
+<td align="left">interim</td>
+<td align="right">30</td>
+<td align="right">80.0%</td>
+<td align="right">62.7%</td>
+</tr>
+<tr class="even">
+<td align="left">thesaurus</td>
+<td align="right">3</td>
+<td align="right">100.0%</td>
+<td align="right">43.8%</td>
+</tr>
+</tbody>
+</table>
+<p>Board seats are found with 96.7% recall and 99.1% precision, and 98.2% of seats get the right board role.</p>
+<p><strong>Confidence bands.</strong> <code>org.ceo.confidence</code> rates each filing’s pick, and <code>org.ceo.review</code> says why it is not high (F-051). The low band is what <a href="../reference/ceo_review_queue.html">ceo_review_queue()</a> sends for review:</p>
+<table class="table">
+<thead><tr class="header">
+<th align="left">Band</th>
+<th align="right">Filings</th>
+<th align="right">Share of filings</th>
+<th align="right">CEO right</th>
+<th align="right">Lower 95% bound</th>
+<th align="right">Share of errors</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">high</td>
+<td align="right">604</td>
+<td align="right">24.2%</td>
+<td align="right">98.0%</td>
+<td align="right">96.6%</td>
+<td align="right">2.7%</td>
+</tr>
+<tr class="even">
+<td align="left">medium</td>
+<td align="right">790</td>
+<td align="right">31.6%</td>
+<td align="right">93.2%</td>
+<td align="right">91.2%</td>
+<td align="right">12.1%</td>
+</tr>
+<tr class="odd">
+<td align="left">low</td>
+<td align="right">1,107</td>
+<td align="right">44.3%</td>
+<td align="right">65.8%</td>
+<td align="right">62.9%</td>
+<td align="right">85.2%</td>
+</tr>
+</tbody>
+</table>
+<p>The high band (one person holds a CEO title and is the best paid) meets the lab’s working target of a 96% lower bound. In a pilot, two LLM reviewers given 60 low-band filings through <code><a href="../reference/ceo_review_queue.html">ceo_review_queue()</a></code> and <code><a href="../reference/ceo_review_queue.html">ceo_review_prompt()</a></code> raised the right share among them from 65% to 88%. They were the same family of model as the labelers, so that gain awaits a human check.</p>
+<p>The 750-filing and held-out sets above were rescored with the current code on 2026-12-14; their shares did not change.</p>
 </div>
 <div class="section level3">
 <h3 id="stability-over-time">Stability over time<a class="anchor" aria-label="anchor" href="#stability-over-time"></a>
 </h3>
-<p>For the 6,000 organizations followed for five years, people were
-matched from one year to the next with synthid. A person’s role should
-rarely change from one year to the next, and neither should the CEO:</p>
+<p>For the 6,000 organizations followed for five years, people were matched from one year to the next with synthid. A person’s role should rarely change from one year to the next, and neither should the CEO:</p>
 <table class="table">
 <thead><tr class="header">
 <th align="left">Form</th>
@@ -1181,10 +1218,7 @@ rarely change from one year to the next, and neither should the CEO:</p>
 </tr>
 </tbody>
 </table>
-<p>95-98% of people keep their role from one year to the next, and in
-most groups 88-92% of organizations keep the same CEO. Some change is
-real (CEOs turn over, board members become officers), so these rates are
-a floor on consistency, not an error rate.</p>
+<p>95-98% of people keep their role from one year to the next, and in most groups 88-92% of organizations keep the same CEO. Some change is real (CEOs turn over, board members become officers), so these rates are a floor on consistency, not an error rate.</p>
 </div>
 </div>
 <div class="section level2">
@@ -1209,8 +1243,7 @@ a floor on consistency, not an error rate.</p>
 </tr>
 <tr class="even">
 <td>
-<code>14-panel-calibrate.R</code>,
-<code>15-panel-synthid.R</code>
+<code>14-panel-calibrate.R</code>, <code>15-panel-synthid.R</code>
 </td>
 <td>checkbox agreement, CEO coverage, stability over time</td>
 </tr>
@@ -1220,8 +1253,7 @@ a floor on consistency, not an error rate.</p>
 </tr>
 <tr class="even">
 <td>
-<code>18-switch-labels.R</code>,
-<code>20-role-model-ship.R</code>
+<code>18-switch-labels.R</code>, <code>20-role-model-ship.R</code>
 </td>
 <td>the form-switcher test set and the shipped model</td>
 </tr>
@@ -1231,10 +1263,21 @@ a floor on consistency, not an error rate.</p>
 </tr>
 <tr class="even">
 <td>
+<code>32-lab-panel.R</code> to <code>40-round0-score.R</code>, <code>43-label-round1.R</code>, <code>45-round1-human.R</code>
+</td>
+<td>the 2010-2024 lab panel, its round-1 labels and scores (<code>LAB_ROUND=1</code>)</td>
+</tr>
+<tr class="odd">
+<td>
+<code>46-ceo-rules-test.R</code> to <code>49-review-pilot.R</code>
+</td>
+<td>the round-1 rule tests, never-CEO families, network pilots, confidence bands and review pilot</td>
+</tr>
+<tr class="even">
+<td>
 <code>24-ceo-sample.R</code> to <code>27-ceo-rerun.R</code>
 </td>
-<td>the CEO label sets (<code>CEO_SET=ceo-holdout</code> for the
-held-out one): sample, blind case files, scores</td>
+<td>the CEO label sets (<code>CEO_SET=ceo-holdout</code> for the held-out one): sample, blind case files, scores</td>
 </tr>
 </tbody>
 </table>

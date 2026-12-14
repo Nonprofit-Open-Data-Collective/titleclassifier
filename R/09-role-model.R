@@ -127,10 +127,13 @@ role_model_features <- function( comp.data )
 #' installed.
 #'
 #' @return A character vector, one role per row of `comp.data`, or `NULL`.
+#'   With `prob = TRUE`, a numeric matrix of class probabilities instead, one
+#'   row per row of `comp.data` and one column per role.
 #'
 #' @export
 #' @param comp.data The output of `categorize_titles()`.
-predict_roles <- function( comp.data )
+#' @param prob Return the class probabilities rather than the predicted role.
+predict_roles <- function( comp.data, prob = FALSE )
 {
   m <- .role_model()
   if( is.null(m) ) return( NULL )
@@ -140,5 +143,6 @@ predict_roles <- function( comp.data )
   X <- X[ , m$features, drop = FALSE ]
   pr <- stats::predict( m$fit, xgboost::xgb.DMatrix(X) )
   if( is.null( dim(pr) ) ) pr <- matrix( pr, ncol = length(.role_classes), byrow = TRUE )
+  if( prob ) { colnames(pr) <- .role_classes; return( pr ) }
   .role_classes[ max.col( pr, ties.method = "first" ) ]
 }

@@ -1,0 +1,4 @@
+split,set,measure,rows,a,b
+folds,ceo-sample,board,6894,97.1,99.1
+folds,ceo-sample,role agree,6777,94.6,
+folds,gold-v2,role agree,217,88.9,

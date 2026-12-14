@@ -1,0 +1,15 @@
+side,role,N,share
+incoming: role the year before,NEW,90613,51.3
+incoming: role the year before,BOARD,37276,21.1
+incoming: role the year before,OFFICER,32844,18.6
+incoming: role the year before,RETURNING,7204,4.1
+incoming: role the year before,STAFF,4986,2.8
+incoming: role the year before,MANAGER,3357,1.9
+incoming: role the year before,PROFESSIONAL,425,0.2
+outgoing: role the year after,GONE,103289,58
+outgoing: role the year after,BOARD,30336,17
+outgoing: role the year after,OFFICER,26587,14.9
+outgoing: role the year after,STAFF,7694,4.3
+outgoing: role the year after,RETURNS_LATER,6818,3.8
+outgoing: role the year after,MANAGER,2907,1.6
+outgoing: role the year after,PROFESSIONAL,319,0.2
