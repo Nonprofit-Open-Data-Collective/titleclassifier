@@ -21,20 +21,21 @@
 suppressMessages({ library(data.table); library(arrow) })
 source("data-raw/partvii-validation/lab-eval-helpers.R")
 PV  <- Sys.getenv("PARTVII_DIR", file.path(Sys.getenv("USERPROFILE", "~"), "Documents", "PARTVII"))
-LAB <- file.path(PV, "lab-panel"); KEYD <- file.path(PV, "round0")
+ROUND <- as.integer(Sys.getenv("LAB_ROUND", "0"))   # the labeling round (0, 1, ...)
+LAB <- file.path(PV, "lab-panel"); KEYD <- file.path(PV, sprintf("round%d", ROUND))
 RES <- "data-raw/partvii-validation/panel-results"
 use_holdout <- "holdout" %in% commandArgs(trailingOnly = TRUE)
 
 lab <- fread(file.path(KEYD, "consensus.csv"), colClasses = list(character = c("board_role", "ceo_note")))
 lab[, ceo := ceo %in% c(TRUE, "TRUE", "Y")]
-orgs <- fread(file.path(LAB, "label-round0-orgs.csv"))
+orgs <- fread(file.path(LAB, sprintf("label-round%d-orgs.csv", ROUND)))
 lab[orgs, on = "ein", `:=`(holdout = i.holdout, w = 1 / i.p_label)]
 keep <- if (use_holdout) c(FALSE, TRUE) else FALSE
 lab <- lab[holdout %in% keep]
 lab[, open := tier %in% c("3: open", "pending tier 2")]
 
 # model 0, one row per Part VII line
-pp <- as.data.table(read_parquet(file.path(LAB, "people.parquet"),
+pp <- as.data.table(read_parquet(Sys.getenv("PEOPLE_FILE", file.path(LAB, "people.parquet")),   # PEOPLE_FILE: score another run
         col_select = c("OBJECTID", "TABLE_ID", "role.final", "role.board", "role.ceo")))
 pp <- pp[OBJECTID %in% lab$OBJECTID]
 PRI <- c("CEO", "BOARD", "OFFICER", "MANAGER", "PROFESSIONAL", "STAFF")
@@ -157,8 +158,8 @@ tag <- if (use_holdout) "-with-holdout" else ""
 fwrite(rbind(ceo_all[, subset := "all"], ceo_closed[, subset := "no open question"], ceo_reg[, subset := paste("regime:", regime)][, regime := NULL],
              ceo_staffed[, subset := "staffed"], ceo_unstaffed[, subset := "below staffed threshold"],
              ceo_reg_st[, subset := paste("staffed, regime:", regime)][, regime := NULL]),
-       file.path(RES, sprintf("eval-model0-round0-ceo%s.csv", tag)))
-fwrite(rbind(conf[, scope := "all"], conf_st[, scope := "staffed"]), file.path(RES, sprintf("eval-model0-round0-confidence%s.csv", tag)))
-fwrite(cbind(board, brole_rows = brole$rows, brole_agree = brole$agree), file.path(RES, sprintf("eval-model0-round0-board%s.csv", tag)))
-fwrite(confusion, file.path(RES, sprintf("eval-model0-round0-confusion%s.csv", tag)))
+       file.path(RES, sprintf("eval-model0-round%d-ceo%s.csv", ROUND, tag)))
+fwrite(rbind(conf[, scope := "all"], conf_st[, scope := "staffed"]), file.path(RES, sprintf("eval-model0-round%d-confidence%s.csv", ROUND, tag)))
+fwrite(cbind(board, brole_rows = brole$rows, brole_agree = brole$agree), file.path(RES, sprintf("eval-model0-round%d-board%s.csv", ROUND, tag)))
+fwrite(confusion, file.path(RES, sprintf("eval-model0-round%d-confusion%s.csv", ROUND, tag)))
 fwrite(fe[ok == FALSE], file.path(KEYD, sprintf("model0-errors%s.csv", tag)))

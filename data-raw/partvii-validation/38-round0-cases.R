@@ -19,14 +19,16 @@
 suppressMessages({ library(data.table); library(arrow) })
 PV   <- Sys.getenv("PARTVII_DIR", file.path(Sys.getenv("USERPROFILE", "~"), "Documents", "PARTVII"))
 LAB  <- file.path(PV, "lab-panel")
-WS   <- file.path(PV, "round0-labeling"); KEYD <- file.path(PV, "round0")
+ROUND <- as.integer(Sys.getenv("LAB_ROUND", "0"))   # the labeling round (0, 1, ...)
+WS   <- file.path(PV, sprintf("round%d-labeling", ROUND)); KEYD <- file.path(PV, sprintf("round%d", ROUND))
 for (d in c(file.path(WS, c("cases", "labels-A", "labels-B", "adjudication")), KEYD)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 HERE <- "data-raw/partvii-validation"
 ROWS_PER_BATCH <- 350
 
-r0 <- fread(file.path(LAB, "label-round0-orgs.csv"))
+r0 <- fread(file.path(LAB, sprintf("label-round%d-orgs.csv", ROUND)))
 orgs <- fread(file.path(LAB, "orgs.csv"))[ein %in% r0$ein, .(ein, ntee, subsection, org.name)]
-set.seed(2038); r0 <- r0[sample(.N)]; r0[, org_id := sprintf("R%03d", .I)]   # blind ids, strata mixed
+# blind ids, strata mixed: R001... in round 0, S001... in round 1
+set.seed(2038 + ROUND); r0 <- r0[sample(.N)]; r0[, org_id := sprintf("%s%03d", LETTERS[18 + ROUND], .I)]
 orgs[r0, on = "ein", org_id := i.org_id]
 
 cols <- c("ein", "taxyr", "OBJECTID", "TABLE_ID", "formtype", "F9_07_COMP_DTK_NAME_PERS", "F9_07_COMP_DTK_NAME_ORG_L1",
@@ -96,8 +98,8 @@ sz[, batch := { b <- 1L; acc <- 0L; out <- integer(.N)
   for (i in seq_len(.N)) { if (acc > 0 && acc + N[i] > ROWS_PER_BATCH) { b <- b + 1L; acc <- 0L }; acc <- acc + N[i]; out[i] <- b }; out }]
 for (b in unique(sz$batch)) {
   o <- sz[batch == b, org_id]; n <- sz[batch == b, sum(N)]
-  md <- c(sprintf("# CEO and board labeling, round 0: batch %02d (%d organizations, %d rows)", b, length(o), n), "",
-          "Label every row following `../LABELING-GUIDE-round0.md`. Columns T, I, O, K, H, F are the Part VII boxes:",
+  md <- c(sprintf("# CEO and board labeling, round %d: batch %02d (%d organizations, %d rows)", ROUND, b, length(o), n), "",
+          sprintf("Label every row following `../LABELING-GUIDE-round%d.md`. Columns T, I, O, K, H, F are the Part VII boxes:", ROUND),
           "individual trustee, institutional trustee, officer, key employee, highly compensated, former. 990-EZ filings have no boxes (`-`).",
           "Pay is reportable compensation from this organization; related pay is from related organizations.", "",
           unlist(lapply(o, case_md)))
@@ -105,7 +107,13 @@ for (b in unique(sz$batch)) {
 }
 fwrite(sz, file.path(KEYD, "batches.csv"))
 
-# the guide: the F-031 guide, retitled for timelines of up to 15 years
+# the guide. Round 1 on: the round's guide in this folder (round 1 carries
+# the human decisions after round 0, F-042)
+if (ROUND >= 1) {
+  file.copy(file.path(HERE, sprintf("LABELING-GUIDE-round%d.md", ROUND)),
+            file.path(WS, sprintf("LABELING-GUIDE-round%d.md", ROUND)), overwrite = TRUE)
+} else {
+# round 0: the F-031 guide, retitled for timelines of up to 15 years
 g <- readLines(file.path(HERE, "ceo-sample", "LABELING-GUIDE-ceo.md"))
 g[1] <- "# Labeling guide: CEO and board, round 0 (2010-2024)"
 g <- sub("^This guide is for the CEO / board sample \\(FINDINGS.md F-031\\)\\. It is the v2 role$",
@@ -113,7 +121,8 @@ g <- sub("^This guide is for the CEO / board sample \\(FINDINGS.md F-031\\)\\. I
 g <- sub("^Each case is one organization with its Part VII for five tax years, 2019-2023\\.$",
          "Each case is one organization with its Part VII for every year it filed, up to 15 tax years (2010-2024). Years it did not file are absent.", g)
 writeLines(g, file.path(WS, "LABELING-GUIDE-round0.md"), useBytes = TRUE)
+}
 
-cat(sprintf("round 0: %d organizations, %d filings, %d rows to label, %d batches (rows per batch %d-%d)\n",
-            uniqueN(raw$org_id), nrow(fil), nrow(raw), uniqueN(sz$batch),
+cat(sprintf("round %d: %d organizations, %d filings, %d rows to label, %d batches (rows per batch %d-%d)\n",
+            ROUND, uniqueN(raw$org_id), nrow(fil), nrow(raw), uniqueN(sz$batch),
             min(sz[, sum(N), by = batch]$V1), max(sz[, sum(N), by = batch]$V1)))

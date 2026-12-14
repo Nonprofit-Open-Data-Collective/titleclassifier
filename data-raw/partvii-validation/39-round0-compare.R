@@ -15,7 +15,8 @@
 
 suppressMessages(library(data.table))
 PV  <- Sys.getenv("PARTVII_DIR", file.path(Sys.getenv("USERPROFILE", "~"), "Documents", "PARTVII"))
-WS  <- file.path(PV, "round0-labeling"); KEYD <- file.path(PV, "round0")
+ROUND <- as.integer(Sys.getenv("LAB_ROUND", "0"))   # the labeling round (0, 1, ...)
+WS  <- file.path(PV, sprintf("round%d-labeling", ROUND)); KEYD <- file.path(PV, sprintf("round%d", ROUND))
 args <- commandArgs(trailingOnly = TRUE)
 mode <- if (length(args)) args[1] else "compare"
 key <- fread(file.path(KEYD, "row-key.csv")); bt <- fread(file.path(KEYD, "batches.csv"))
