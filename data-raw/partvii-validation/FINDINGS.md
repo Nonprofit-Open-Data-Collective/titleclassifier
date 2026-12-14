@@ -3230,3 +3230,144 @@ and 1, development):
 | All | 3,737 | 86.8% | 40 |
 
 Round 1 alone: high 567 at 98.6%, medium 939 at 96.5%, low 995 at 67.8%.
+
+### F-059 The lab on the low-confidence filings: models, router, and what structure is missing
+
+**Setup** (REFINEMENT-LAB-FRAMEWORK.md, tier 2).
+- **Data.** One candidate table: 51,504 people in 3,737 filings of 360
+  development organizations, rounds 0 and 1, scored against the network labels
+  after the consistency pass (F-058). The holdout is never read. The table is
+  built by `53-lab-low-band.R`.
+- **Features.** About 110 person, field, filing, panel and step-09 features.
+- **Folds and scoring.** Five folds by organization, and one evaluator
+  (`lab_decide`, `lab_err`, `lab_score`).
+- **Paradigms.** Four agents worked in parallel from one brief
+  (`lab-lowband/LAB-BRIEF.md`): choice models, gradient boosting, a rule miner,
+  and joint decoding across years.
+- **Referee.** `54-lab-router.R` re-decided every model's out-of-fold scores
+  with one nested threshold procedure and ran the router search. Scripts and
+  reports are in `data-raw/partvii-validation/lab-lowband/`.
+
+**Results** (out of fold, thresholds nested; right % and loss per 100):
+
+| Model | Low band (1,233) | All filings, model in the low band only | All filings, model everywhere |
+|---|---|---|---|
+| Step 09 | 68.2% / 94 | 86.8% / 40 | |
+| Rules on top of step 09 | 72.6% / 76 | 88.2% / 35 | |
+| Joint decoding across years | 80.7% / 54 | 90.9% / 27 | 90.9% / 24 |
+| Penalized logit (person rows) | 80.9% / 53 | 91.0% / 27 | 90.7% / 26 |
+| Boosted ranker + has-CEO model | 83.0% / 48 | 91.7% / 25 | 92.0% / 22 |
+| **Ensemble (mean of the three models)** | **83.6% / 49** | **91.9% / 26** | **92.7% / 23** |
+
+- **Every model beats step 09 in the low band by 12-15 points, and cuts its
+  loss about in half.** The gain is mostly misses (133 to 40) and extra CEOs
+  (73 to 1). Swaps fall less (136 to 96).
+- **The ensemble also helps outside the low band.** Run everywhere, it is
+  97.2% right on high and medium together, against step 09's 95.9%.
+- **What drives the models.** They mostly re-weigh step 09's own evidence:
+  - the 990-EZ role model's CEO probability (26% of the boosted model's
+    SHAP);
+  - the officer box;
+  - a head title;
+  - hours against the roster's maximum;
+  - how many other years step 09 named the person CEO at high or medium.
+
+  In the ablation, step 09's echo is worth 4.6 points and the panel features
+  2.4. Depth adds little to a ranker (0.2 points); a ranker's grouping by
+  filing does the comparison.
+- **Leakage check.** The role model was trained on step 09's own outputs
+  for another sample, not on human labels.
+
+**Paradigm lessons.**
+- **Modeling the rivals** (a conditional logit with a "no CEO" option) cuts
+  swaps (58 against 81 when tuned for loss) but not the error rate. The hard
+  question is *whether* there is a CEO, not *which person*.
+- **Joint decoding across years** adds 0.3 points over the same model per
+  filing. Labels are stable (the CEO changes in 14% of year pairs, 24% in
+  low-band years). But uncertain years cluster, so there is little firm
+  ground to copy from: only 77 of 392 low-band errors sit next to a
+  confident year. Transition marks matter: the label changes in 36% of
+  year pairs with a dated, interim or former title, against 8% without.
+- **Rules** found three keepers. When step 09 names no one, take the
+  neighboring year's confident CEO, or the role model's CEO. When several
+  CEOs are named, keep the one confirmed in a neighboring year. Together
+  they give +4.4 points. No rule reached the 96% bar to move filings out of
+  the low band. A swap rule is about half right, and a wrong swap costs 5.
+- **Training on all filings beats training on the low band alone** for the
+  ranker (84.3 against 82.3 at the best depth). Models trained on the low band
+  alone break the medium band.
+
+**Router search: can any of it be certified?** Not at the 96% bar, in the
+low band.
+
+| Region (ensemble router) | Filings | Right | Wilson low |
+|---|---|---|---|
+| Step 09 high, all agree | 816 | 98.9% | 97.9% |
+| Step 09 medium, all agree | 1,367 | 94.8% | 93.5% |
+| Low; step 09 and all three models agree | 672 | 86.6% | 83.8% |
+| Low; the three models agree, step 09 differs | 307 | 87.6% | 83.5% |
+| Low; two models agree | 204 | 70% | |
+
+An out-of-fold tree on the ensemble's score, margin and agreement did no
+better (its top region: 96.4%, lower bound 94.8%). The models share their
+blind spots: when they are wrong, they are wrong together. Accuracy can
+rise, but confidence cannot, without new information.
+
+**A test of new structure: filing size.** Adding Part I employees, total
+expenses and revenue to a boosted model gains 1.0 point in the low band
+(80.6 to 81.6; misses 68 to 43, swaps +8). Size predicts whether a filing
+has a CEO at all: 36% of filings under $100k in expenses do, 90% of those
+over $2M.
+
+**Problem map: the low-band errors left** (ensemble router: 96 swaps,
+40 misses, 65 board-run, 1 extra).
+
+1. **System head vs local head in networks** (most swaps; large
+   organizations: 41 swaps at $10M+ in expenses). Both people are stable
+   across years and both hold head titles, so neither a timeline nor a model
+   separates them.
+   - **Missing information:** which organization employs each person.
+2. **Changeovers without a dated title** (swaps in "several CEOs").
+   - **Missing information:** start and end dates to the month.
+3. **"Is there an executive?" in small organizations** (board-run calls
+   and misses). Volunteer presidents score like real small-organization CEOs.
+4. **Labeled CEOs with no head title** (a paid treasurer, "employee",
+   director of operations): scores of 0-0.2.
+
+**Structure to add, in order of expected value.**
+
+1. **A person-to-organization link across the network.** It resolves the
+   largest error group, archetype 1. Two steps:
+   - Find each person's other filings: synthid's EMP_ID across
+     organizations, and the related organizations' own Part VII.
+   - Ask whether this person is the CEO of the parent or of the filer.
+   This is the cross-organization analogue of joint decoding across years:
+   decide a network's filings together, with "one CEO per organization" and
+   "the parent's head is the subsidiary's head only when the subsidiary has
+   none" as constraints. networked990 covers 2022-23 only; synthid covers
+   2010-24.
+2. **Dates parsed to the month** (THRU 6/30/15, EFFECTIVE 4/2023) instead
+   of a yes/no flag. These would order co-CEOs in changeover years and set
+   the timeline's change points. It addresses archetype 2.
+3. **Filing-level executive evidence** from the rest of the 990:
+   - Part I employees, expenses and revenue (tested: +1.0 point);
+   - Part IX officer compensation and salaries;
+   - whether Schedule J is filed.
+
+   A has-CEO model can use these before any person is picked. It addresses
+   archetype 3.
+4. **A two-stage task.** First decide whether the filing has a CEO, then
+   pick who, with the "none" option separate. The boosted model's has-CEO
+   stage already shows this is where the errors are.
+5. **The label scheme of F-058.** The CEO is always `filer`, with
+   `ceo_paid_by` and `system_level` derived from data. This removes a
+   judgment the data cannot support.
+
+**Shipping options.** The models use panel features: step 09's picks in
+other years of the organization. A package version would run as a second
+pass over a panel, as `ceo_panel_continuity()` does now. Without the panel
+features the gain is about 2.4 points smaller.
+- **The simplest candidate** is the boosted ranker, used in the low band
+  only. It is one xgboost model like the 990-EZ role model, trained on all
+  labeled filings: 83.0% right in the low band and 91.7% on all filings.
+- **The ensemble** adds 0.6 points for three models.

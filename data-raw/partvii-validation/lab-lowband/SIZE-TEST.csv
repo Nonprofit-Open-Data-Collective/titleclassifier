@@ -1,0 +1,5 @@
+filings,right,swap,miss,extra,board_run,loss_per_100,set,model
+1233,80.6,95,68,0,76,55.7,low band,s_base
+3737,90.8,122,108,1,112,25.3,everywhere,s_base
+1233,81.6,103,43,1,80,53,low band,s_size
+3737,90.9,130,76,1,134,23.9,everywhere,s_size

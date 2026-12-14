@@ -1,0 +1,11 @@
+suppressMessages(library(data.table))
+p <- readRDS("../cand.rds"); fl <- readRDS("../filings.rds")
+cat(names(p), "\n")
+print(fl[, .N, by=.(org_id, taxyr)][, table(N)])
+print(fl[, .N, by=org_id][, summary(N)])
+print(fl[, table(band)])
+print(fl[, table(n_lab)])
+print(p[, .(na_emp=sum(is.na(EMP_ID)), emp_eq_pid=sum(EMP_ID==person.id, na.rm=T))])
+print(str(p[, .(yr, taxyr, round, EMP_ID, person.id, OBJECTID, s9_pick, ceo09_prev, tenure)]))
+# label stability: per org, sequence of label CEO sets across years
+e <- readRDS("../baseline-err.rds"); print(head(e)); print(lab_score <- e[, .N, by=.(band,err)][order(band,err)])

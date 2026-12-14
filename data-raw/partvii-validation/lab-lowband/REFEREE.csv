@@ -1,0 +1,21 @@
+model,set,filings,right,swap,miss,extra,board_run,loss_per_100
+step 09,low band,1233,68.2,136,133,73,50,93.8
+step 09,"router, all filings",3737,86.8,163,205,73,53,40.4
+s_rules,low band,1233,72.6,149,46,50,93,76.4
+s_rules,"router, all filings",3737,88.2,176,118,50,96,34.6
+s_boost,low band,1233,83,103,23,0,83,48
+s_boost,"router, all filings",3737,91.7,130,95,0,86,25.3
+s_boost,"model everywhere, all filings",3737,92,133,54,0,112,22.4
+s_boost,"model everywhere, high+medium",2504,96.4,30,31,0,29,9.8
+s_choice,low band,1233,80.9,85,72,2,77,52.8
+s_choice,"router, all filings",3737,91,112,144,2,80,26.8
+s_choice,"model everywhere, all filings",3737,90.7,113,137,2,94,26.4
+s_choice,"model everywhere, high+medium",2504,95.6,28,65,0,17,13.4
+s_panel,low band,1233,80.7,100,54,0,84,54.4
+s_panel,"router, all filings",3737,90.9,127,126,0,87,27.3
+s_panel,"model everywhere, all filings",3737,90.9,128,83,0,128,24.1
+s_panel,"model everywhere, high+medium",2504,96,28,29,0,44,9.2
+s_ens,low band,1233,83.6,96,40,1,65,49.3
+s_ens,"router, all filings",3737,91.9,123,112,1,68,25.7
+s_ens,"model everywhere, all filings",3737,92.7,124,75,1,73,22.8
+s_ens,"model everywhere, high+medium",2504,97.2,28,35,0,8,9.8

@@ -1,0 +1,23 @@
+band,agree09,n_agree,filings,right,lo95,table,cert,low_band,band_new
+high,TRUE,3,816,98.9,97.9,agreement,,,
+high,TRUE,2,1,100,20.7,agreement,,,
+low,TRUE,3,672,86.6,83.8,agreement,,,
+low,TRUE,2,110,78.2,69.6,agreement,,,
+low,TRUE,1,32,93.8,79.9,agreement,,,
+low,FALSE,3,307,87.6,83.5,agreement,,,
+low,FALSE,2,94,59.6,49.5,agreement,,,
+low,FALSE,1,17,47.1,26.2,agreement,,,
+low,FALSE,0,1,0,0,agreement,,,
+medium,TRUE,3,1367,94.8,93.5,agreement,,,
+medium,TRUE,2,222,90.5,86,agreement,,,
+medium,TRUE,1,94,98.9,94.2,agreement,,,
+medium,TRUE,0,4,100,51,agreement,,,
+,,,330,76.1,71.2,tree,<0.80,295,
+,,,2215,92.2,91,tree,0.90-0.96,694,
+,,,496,94.6,92.2,tree,0.96-0.985,100,
+,,,696,96.4,94.8,tree,>=0.985,144,
+,,,2183,96.3,95.5,bands,,,high
+,,,148,91.2,85.6,bands,,,low
+,,,307,87.6,83.5,bands,,,medium
+,,,672,86.6,83.8,bands,,,high (from low)
+,,,427,80.6,76.5,bands,,,medium-low
