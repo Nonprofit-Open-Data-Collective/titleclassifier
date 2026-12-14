@@ -55,5 +55,5 @@ utils::globalVariables(c(
   "org.leader.parttime", "org.board.parttime", "i.org.ceo.parttime", "i.org.volunteer",
   "i.org.leader.parttime", "i.org.board.parttime", ".nrole", "org.network.review", "i.org.network.review", "org.ceo.confidence", "org.ceo.review", "i.org.ceo.confidence", "i.org.ceo.review",
   ".name", ".title", ".hrs", ".pay", ".rpay", ".boxes", ".line", "role.primary", "org.name",
-  "taxyr", "formtype", "ein", "org.ceo.review", "note", "ceo_person_ids", ".r"
+  "taxyr", "formtype", "ein", "org.ceo.review", "note", "ceo_person_ids", ".r", ".fmr", ".tmark", ".p_fmr0", ".p_tmark", ".th_ok", "trans"
 ))

@@ -112,10 +112,12 @@ conditional_logic <- function(comp.data)
 #' full-990-year role, the model agrees for 95.0% and the rules for 92.0%.
 #'
 #' On the refinement lab's 2,501 round-1 filings of 2010-2024 (200
-#' organizations; FINDINGS F-046 to F-051), step 09 names the right chief
-#' executive for 83.9% (85.0% of staffed filings; 93.0% weighted to the
+#' organizations; FINDINGS F-046 to F-053), step 09 names the right chief
+#' executive for 84.8% (85.9% of staffed filings; 93.2% weighted to the
 #' panel's population). `org.ceo.confidence` rates each pick: high picks are
-#' right 98.0% of the time, medium 93.2%, low 65.8%. These rules were tuned
+#' right 98.1% of the time, medium 93.7%, low 67.1%. A former officer (FORMER
+#' in the title, or the Part VII former box) who reports no hours is never
+#' the CEO. These rules were tuned
 #' on those labels.
 #'
 #' @return `comp.data` with these columns added (person-level values repeat on
@@ -147,7 +149,10 @@ conditional_logic <- function(comp.data)
 #'       paid (98% right on the round-1 labels). Medium: a CEO title not best
 #'       paid outside a network, a clear pay-based pick outside a network, or
 #'       no paid people (89-95%). Low: everything else (41-79%), including
-#'       every network member when `network.role` is given. See
+#'       every network member when `network.role` is given. A CEO-level
+#'       title marked as changing during the year (a date, partial year,
+#'       outgoing, incoming or interim), held by the CEO or a paid person,
+#'       lowers the band one step (F-053). See
 #'       [ceo_review_queue()]}
 #'     \item{org.ceo.review}{per filing: why the band is not high, NA when it is}
 #'     \item{org.board.parttime}{per filing: no board seat other than the CEO
@@ -251,13 +256,22 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
     cb_off | cb_tru | cb_key,           "checkbox",
     default = "title" )
 
+  # a flag column the input lacks reads as unset
+  bx <- function(v) if( is.null( d[[v]] ) ) rep( FALSE, nrow(d) ) else box( d[[v]] )
   d[ , `:=`( .pos = position, .src = source, .comp = comp, .hrs = hrs, .paid = paid,
              .cb_tru = cb_tru, .cb_off = cb_off, .ceo_t = level == "CEO",
              .exec = exec_title, .board_t = board_title, .pres = pres_chair,
              .lead = lead_title, .level = level, .brole = brole,
              .interim = box( d$interim.x ), .boxes = boxes,
              .never = never_fam, .finops = finops_fam, .ceo_word = ceo_word, .pres_only = pres_only,
-             .network = network, .nrole = nrole ) ]
+             .network = network, .nrole = nrole,
+             # transition evidence (F-053): a former officer (FORMER in the title
+             # or the Part VII former box), and a CEO-level title marked as
+             # changing during the year (a date, partial year, outgoing,
+             # incoming or interim)
+             .fmr = bx( "former.x" ) | bx( "dtk.former.x" ),
+             .tmark = ceo_word & ( bx( "date.x" ) | bx( "partial.x" ) | bx( "outgoing.x" ) |
+                                   bx( "future.x" ) | bx( "interim.x" ) ) ) ]
 
   # ---- 2. one position per person ----------------------------------------------
   rank <- c( officer = 1L, board_officer = 2L, board = 3L, staff = 4L, unknown = 5L )
@@ -306,6 +320,8 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
              .p_th_out = .th_out[ .th_ceo ][1], .p_titles = paste( unique(.v7), collapse = " | " ),
              .p_never = any(.never) & ! any(.ceo_word), .p_finops = any(.finops) & ! any(.ceo_word) & ! any(.never),
              .p_pres_only = any(.pres_only),
+             .p_fmr0 = any(.fmr) & max(.hrs) == 0,
+             .p_tmark = any(.tmark) | ( any(.fmr & .ceo_word) & max(.hrs) > 0 ),
              .p_titles6 = paste( unique(.v6), collapse = " | " ) ),
      by = .( object.id, person.id ) ]
 
@@ -313,7 +329,9 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
   p <- d[ .primary == TRUE ]
   # an unpaid executive director with no checkbox is still the executive
   # director: only a board-only position rules a CEO title out
-  p[ , .desig := .p_ceo_t & role.position %in% c( "officer", "board_officer", "unknown" ) & ! .p_th_not ]
+  # a former officer who reports no hours this year is listed for pay or a
+  # past role and is never the CEO (F-053: 59 of 65 such picks were wrong)
+  p[ , .desig := .p_ceo_t & role.position %in% c( "officer", "board_officer", "unknown" ) & ! .p_th_not & ! .p_fmr0 ]
   # a trustee president working under 25 hours chairs the board, unless they
   # are the filing's best paid at $100k or more: a salaried president
   # who reports board hours (F-049)
@@ -327,7 +345,7 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
                 ( .p_hrs >= 15 | .p_comp >= 25000 ) & ( .p_hrs >= 5 | .p_hrs == 0 | .p_pres ) ]
   # never-CEO families are never imputed; finance and operations only when
   # no one else is eligible (F-048)
-  p[ , .elig := .elig & ! .p_never ]
+  p[ , .elig := .elig & ! .p_never & ! .p_fmr0 ]
   p[ , .elig := .elig & ( ! .p_finops | ! any( .elig & ! .p_finops ) ), by = object.id ]
   # outside a network (network.x = 0), the best-paid full-time president is
   # the one imputed (F-047)
@@ -373,8 +391,9 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
     hit6 <- cur[ grepl( o, titles6[cur], perl = TRUE ) ]
     length( hit6 ) > 0 && comp[k] >= max( comp[hit6] )
   }
-  p[ , .th_best := if( any( .p_th_ceo ) ) max( .p_comp[ .p_th_ceo ] ) else NA_real_, by = object.id ]
-  p[ , .th_pick := .p_th_ceo & .p_comp == .th_best ]
+  p[ , .th_ok := .p_th_ceo & ! .p_fmr0 ]
+  p[ , .th_best := if( any( .th_ok ) ) max( .p_comp[ .th_ok ] ) else NA_real_, by = object.id ]
+  p[ , .th_pick := .th_ok & .p_comp == .th_best ]
   p[ .th_pick == TRUE, .kt := seq_len(.N), by = object.id ]
   p[ .th_pick & .kt > 1, .th_pick := FALSE ]
   p[ , .th_apply := th_apply( .th_pick, role.ceo, .p_th_out, .p_titles, .p_titles6, .p_comp ), by = object.id ]
@@ -430,6 +449,8 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
            .model := data.table::fifelse( role.final == "CEO",
                        data.table::fifelse( .level %in% c( "MANAGER", "PROFESSIONAL", "STAFF" ), .level,
                          data.table::fifelse( .p_board_t, "BOARD", "STAFF" ) ), role.final ) ]
+      # nor is a former officer with no hours (F-053)
+      p[ ! .boxes & .model %in% "CEO" & .p_fmr0, .model := role.final ]
       ez <- ! p$.boxes
       p[ , .rules_final := role.final ]
       p[ ez, `:=`( role.final = .model, role.method = "model" ) ]
@@ -555,6 +576,14 @@ resolve_roles <- function( comp.data, use_model = TRUE, diagnostics = FALSE )
     else if( lead == "imputed" )                         why <- "CEO inferred from pay: not clearly the top full-time person"
     else if( lead == "board_governed" )                  why <- "paid people but no CEO found"
     else                                                 why <- paste0( "CEO from the ", lead, " path" )
+    # a CEO-level title marked as changing during the year, held by the
+    # named CEO or a paid person: one band lower (F-053). Unpaid board titles
+    # (PAST PRESIDENT, CHAIR ELECT) mark the chair's term, not the executive's
+    trans <- any( .p_tmark & ( role.final == "CEO" | .p_paid ) )
+    if( trans && band != "low" ) {
+      band <- if( band == "high" ) "medium" else "low"
+      why  <- if( is.na( why ) ) "transition year" else paste0( why, "; transition year" )
+    } else if( trans ) why <- paste0( why, "; transition year" )
     .( org.ceo.confidence = band, org.ceo.review = why )
   }, by = object.id ]
 

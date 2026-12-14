@@ -2835,3 +2835,73 @@ are matched across years by synthid's `EMP_ID`, and years are ignored.
 - **Where to look next.** The transition years. A filing that lists both an
   outgoing and an incoming chief executive is labeled with both, and step 09
   usually names one.
+
+### F-053 Rules for CEO transition years
+
+**Data.** The data are rounds 0 and 1 together, development organizations
+only, with step 09 as of F-052.
+- **Transition filings:** 298 filings carry an incoming, outgoing or interim
+  CEO. Step 09 gets 55% of them right, against 84% elsewhere.
+- **Policy:** in a changeover year the labels name both the outgoing and the
+  incoming CEO.
+- **Evidence:** the step 06 status flags (`former.x`, `future.x`,
+  `outgoing.x`, `interim.x`, `partial.x`, `date.x`) and the Part VII former
+  box (`dtk.former.x`). They mark 76% of labeled outgoing CEOs, 98% of
+  interim CEOs and 26% of incoming CEOs.
+
+**Candidates tested** (label counts, no rerun):
+
+| Rule | Who it touches | Labeled CEO | Verdict |
+|---|---|---|---|
+| T1. A former title or the former box with 0 hours is never CEO | 65 people now named CEO | 6 (9%) | **Adopt.** 59 wrong picks removed. They are 34 co-CEO extras, 22 pay-based picks and 9 title picks ("FORMER CEO", "FORMER OFFICER (END 6/2020)") |
+| T2. Dated pair: same CEO-level title, one ending ("THRU 6/28/10", "TERMED"), one starting or undated, so both are CEO | 46 people beside a named partner | 39 (85%) | **Low value.** Step 09 already names both in most pairs; only 8 would be added (5 right) |
+| T3. Timeline: a neighbor year's designated CEO, listed here, fills a filing with no CEO | 27 filings | 16 (59%) | **No** as a rule; a review signal instead |
+| T3b. The same, replacing the current pick | 102 people | 24 (24%) | **No** |
+| T4. A transition mark on a CEO-level title lowers the confidence band one step | 298 filings | high-band marked 93% right (98% unmarked); medium-band marked 83% (93%) | **Adopt.** It feeds the review queue |
+
+**Remaining transition errors** are mostly organizational, not about dates:
+- a regional or system president beside the local head (S053, S184);
+- a membership organization's officer (R050, R100, S176);
+- an unpaid incoming head at few hours (S010, S191).
+F-047 and F-050 cover these.
+
+**Implemented in step 09** (T1 and T4).
+
+*T1: a former officer at 0 hours is never CEO.* A FORMER title or the
+former box, with 0 hours, rules a person out of every CEO path:
+designated, thesaurus, imputed and the 990-EZ model.
+
+| | Before | After |
+|---|---|---|
+| Round 1, development: CEO right | 83.9% | **84.8%** (CI 81.0–88.2) |
+| Round 1, development: swaps / misses / extras | 134 / 139 / 94 | 119 / 148 / 82 |
+| Round 1, staffed filings | 85.0% | 85.9% |
+| Round 0, development | 89.5% | 90.0% (extras 23 → 16) |
+| Holdout (40 organizations) | 89.2% | 89.2% (unchanged) |
+| Demo roles | | unchanged |
+
+- Precision by CEO path:
+  - co-ceo: 57.6% → 60.4%;
+  - imputed: 80.6% → 82.3%.
+- Per organization, round 1:
+  - recall 88.1% → 87.3%: 3 real CEOs are now found in no year;
+  - precision 76.2% → 76.6%.
+- The cost, as estimated: outgoing CEOs found 72.1% → 68.4%. These are
+  people still labeled CEO while listed as former with 0 hours.
+
+*T4: transition mark lowers the confidence band.* As first written, the
+mark fired on unpaid board titles ("PAST PRESIDENT", "CHAIR ELECT"). That
+moved 134 high filings that were 98% right. It now counts only when the
+named CEO, or a paid person, holds the marked title.
+
+| Band (round 1) | Before | After |
+|---|---|---|
+| High | 604 filings, 98.0% right (lo95 96.6) | 582 filings, 98.1% (lo95 96.6) |
+| Medium | 790, 93.2% | 804, 93.7% |
+| Low | 1,107, 65.8%, 85% of errors | 1,115, 67.1%, 86% of errors |
+
+The 26 filings moved from high to medium are 88.5% right. The 15 moved from
+medium to low are 53% right.
+
+Demo: CEO picks are unchanged; only confidence bands and their reasons
+shift. Reference md5 `fbc691ecbdc56d238e6df1150a4a4b5d`.

@@ -284,7 +284,7 @@ only 14-16 filings:
 
 ### The chief executive on the 2010-2024 panel
 
-The refinement lab (`data-raw/partvii-validation/`, FINDINGS F-037 to F-051)
+The refinement lab (`data-raw/partvii-validation/`, FINDINGS F-037 to F-053)
 labeled a second, larger CEO set: 2,501 filings from 200 organizations over
 up to 15 years. Each filing's CEO pick is scored as right, a **swap** (the
 wrong person), a **miss** (no CEO named when there is one) or an **extra**

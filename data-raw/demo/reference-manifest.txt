@@ -3,7 +3,7 @@ source_file: F9-P07-T01-COMPENSATION-2023.CSV
 seed: 1234   target_rows: 4000
 demo_rows: 4000   demo_orgs: 493
 reference_rows: 4125   reference_cols: 121
-reference_hash_md5: 72d88fad271ab9ada44d8c00f5a1d9c1
+reference_hash_md5: fbc691ecbdc56d238e6df1150a4a4b5d
 title.standard_NA_rate: 0.0448
 
 per-column NA rate:
@@ -127,4 +127,4 @@ per-column NA rate:
   org.board.parttime: 0
   org.network.review: 1
   org.ceo.confidence: 0
-  org.ceo.review: 0.2427
+  org.ceo.review: 0.24

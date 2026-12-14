@@ -45,7 +45,10 @@ CEO pick (F-051). High: one person holds a CEO title and is the best
 paid (98\% right on the round-1 labels). Medium: a CEO title not best
 paid outside a network, a clear pay-based pick outside a network, or
 no paid people (89-95\%). Low: everything else (41-79\%), including
-every network member when \code{network.role} is given. See
+every network member when \code{network.role} is given. A CEO-level
+title marked as changing during the year (a date, partial year,
+outgoing, incoming or interim), held by the CEO or a paid person,
+lowers the band one step (F-053). See
 \code{\link[=ceo_review_queue]{ceo_review_queue()}}}
 \item{org.ceo.review}{per filing: why the band is not high, NA when it is}
 \item{org.board.parttime}{per filing: no board seat other than the CEO
@@ -163,9 +166,11 @@ from organizations that switch between the forms, labeled by their
 full-990-year role, the model agrees for 95.0\% and the rules for 92.0\%.
 
 On the refinement lab's 2,501 round-1 filings of 2010-2024 (200
-organizations; FINDINGS F-046 to F-051), step 09 names the right chief
-executive for 83.9\% (85.0\% of staffed filings; 93.0\% weighted to the
+organizations; FINDINGS F-046 to F-053), step 09 names the right chief
+executive for 84.8\% (85.9\% of staffed filings; 93.2\% weighted to the
 panel's population). \code{org.ceo.confidence} rates each pick: high picks are
-right 98.0\% of the time, medium 93.2\%, low 65.8\%. These rules were tuned
+right 98.1\% of the time, medium 93.7\%, low 67.1\%. A former officer (FORMER
+in the title, or the Part VII former box) who reports no hours is never
+the CEO. These rules were tuned
 on those labels.
 }
