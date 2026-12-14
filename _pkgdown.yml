@@ -86,6 +86,7 @@ articles:
   contents:
   - starts_with("step-")
   - articles/identifying-ceos
+  - articles/network-ceos
   - articles/classifiers
 - title: Reference
   contents:

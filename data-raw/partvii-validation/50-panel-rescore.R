@@ -64,7 +64,7 @@ if (identical(STAGE, "run")) {
   cat(sprintf("round %d: %d filings, %d rows -> %s\n", ROUND, uniqueN(out$OBJECTID), nrow(out), OUTP))
 
 } else if (identical(STAGE, "distinct")) {
-  lab  <- fread(file.path(KEYD, "consensus.csv"), select = c("row_id", "ceo"))
+  lab  <- fread(file.path(KEYD, Sys.getenv("LABELS_FILE", "consensus.csv")), select = c("row_id", "ceo"))
   lab[, ceo := ceo %in% c(TRUE, "TRUE", "Y")]
   rk   <- fread(file.path(KEYD, "row-key.csv"), select = c("row_id", "ein", "OBJECTID", "TABLE_ID"))
   orgs <- fread(file.path(LAB, sprintf("label-round%d-orgs.csv", ROUND)), select = c("ein", "holdout", "p_label"))
@@ -101,7 +101,7 @@ if (identical(STAGE, "run")) {
   f <- file.path(RES, sprintf("eval-distinct-ceo-round%d%s.csv", ROUND, if (HOLD) "-holdout" else ""))
   fwrite(res, f); cat("wrote", f, "\n")
 } else if (identical(STAGE, "breakdown")) {
-  lab  <- fread(file.path(KEYD, "consensus.csv"), select = c("row_id", "ceo", "ceo_note"), colClasses = list(character = "ceo_note"))
+  lab  <- fread(file.path(KEYD, Sys.getenv("LABELS_FILE", "consensus.csv")), select = c("row_id", "ceo", "ceo_note"), colClasses = list(character = "ceo_note"))
   lab[, ceo := ceo %in% c(TRUE, "TRUE", "Y")]
   rk   <- fread(file.path(KEYD, "row-key.csv"), select = c("row_id", "ein", "taxyr", "OBJECTID", "TABLE_ID", "title_raw"))
   orgs <- fread(file.path(LAB, sprintf("label-round%d-orgs.csv", ROUND)), select = c("ein", "holdout"))

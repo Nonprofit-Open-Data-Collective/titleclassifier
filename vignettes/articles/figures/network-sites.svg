@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 478" width="100%" role="img" aria-label="Several site heads inside one organization are unit heads; titled co-executive directors are both CEOs" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5E4FC8"/></marker></defs>
+<ellipse cx="215" cy="120" rx="170" ry="78" fill="#F4F2FB" stroke="#5E4FC8" stroke-dasharray="5,4"/>
+<text x="215" y="30" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">One organization, one Form 990</text>
+<circle cx="120" cy="125" r="22" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"/>
+<text x="120" y="164" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">North site</text>
+<circle cx="215" cy="125" r="22" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"/>
+<text x="215" y="164" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">South site</text>
+<circle cx="310" cy="125" r="22" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"/>
+<text x="310" y="164" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">West site</text>
+<rect x="20" y="230" width="400" height="194" rx="7" fill="#FFFFFF" stroke="#BDBDBD"/>
+<text x="32" y="252" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Part VII</text>
+<rect x="32" y="266" width="86" height="20" rx="10" fill="#5E4FC8"/>
+<text x="75" y="280" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer CEO</text>
+<text x="128" y="279" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Executive Director</text>
+<text x="128" y="295" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">runs the whole organization: CEO</text>
+<rect x="32" y="306" width="86" height="20" rx="10" fill="#009E73"/>
+<text x="75" y="320" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">unit head</text>
+<text x="128" y="319" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Executive Director, North site</text>
+<text x="128" y="335" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">heads a site of the same organization: MANAGER</text>
+<rect x="32" y="346" width="86" height="20" rx="10" fill="#009E73"/>
+<text x="75" y="360" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">unit head</text>
+<text x="128" y="359" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Executive Director, South site</text>
+<text x="128" y="375" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">MANAGER</text>
+<rect x="32" y="386" width="86" height="20" rx="10" fill="#7A7A7A"/>
+<text x="75" y="400" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text>
+<text x="128" y="399" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Director of Finance</text>
+<text x="128" y="415" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">MANAGER</text>
+<circle cx="700" cy="115" r="40" fill="#D3CEF5" stroke="#5E4FC8" stroke-width="1.6"/>
+<text x="648" y="116" font-size="13" text-anchor="end" font-weight="bold" font-style="normal" fill="#222">Theater company</text>
+<text x="648" y="133" font-size="11.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#666">two leaders share the top job</text>
+<rect x="500" y="230" width="440" height="154" rx="7" fill="#FFFFFF" stroke="#BDBDBD"/>
+<text x="512" y="252" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Part VII</text>
+<rect x="512" y="266" width="86" height="20" rx="10" fill="#5E4FC8"/>
+<text x="555" y="280" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer CEO</text>
+<text x="608" y="279" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Co-Executive Director</text>
+<text x="608" y="295" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">ceo = Y, ceo_note = co</text>
+<rect x="512" y="306" width="86" height="20" rx="10" fill="#5E4FC8"/>
+<text x="555" y="320" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer CEO</text>
+<text x="608" y="319" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Co-Executive Director</text>
+<text x="608" y="335" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">ceo = Y, ceo_note = co</text>
+<rect x="512" y="346" width="86" height="20" rx="10" fill="#7A7A7A"/>
+<text x="555" y="360" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text>
+<text x="608" y="359" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Board President</text>
+<text x="608" y="375" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">BOARD, CHAIR</text>
+<rect x="20" y="451" width="14" height="14" rx="7" fill="#5E4FC8"/>
+<text x="40" y="462" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">filer CEO</text>
+<rect x="138" y="451" width="14" height="14" rx="7" fill="#0072B2"/>
+<text x="158" y="462" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">system</text>
+<rect x="232" y="451" width="14" height="14" rx="7" fill="#D55E00"/>
+<text x="252" y="462" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">affiliate</text>
+<rect x="350" y="451" width="14" height="14" rx="7" fill="#009E73"/>
+<text x="370" y="462" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">unit head</text>
+<text x="474" y="462" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#444">Bold name = the filing's CEO (ceo = Y).</text>
+</svg>

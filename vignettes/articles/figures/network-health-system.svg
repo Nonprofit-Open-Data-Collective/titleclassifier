@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 575" width="100%" role="img" aria-label="A health system: the parent's CEO is the filer CEO on the parent's return and a system executive on a hospital's return" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5E4FC8"/></marker></defs>
+<circle cx="300" cy="80" r="34" fill="#D3CEF5" stroke="#5E4FC8" stroke-width="1.6"/>
+<text x="254" y="81" font-size="13" text-anchor="end" font-weight="bold" font-style="normal" fill="#222">Health system</text>
+<text x="254" y="98" font-size="11.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#666">parent: controls the hospitals</text>
+<line x1="278" y1="108" x2="168" y2="262" stroke="#5E4FC8" stroke-width="1.8"  marker-end="url(#ah)"/>
+<line x1="300" y1="114" x2="300" y2="258" stroke="#5E4FC8" stroke-width="1.8"  marker-end="url(#ah)"/>
+<line x1="322" y1="108" x2="432" y2="262" stroke="#5E4FC8" stroke-width="1.8"  marker-end="url(#ah)"/>
+<circle cx="150" cy="292" r="28" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"/>
+<text x="150" y="337" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">Hospital A</text>
+<text x="150" y="353" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#666">files its own 990</text>
+<circle cx="300" cy="292" r="28" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"/>
+<text x="300" y="337" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">Hospital B</text>
+<circle cx="450" cy="292" r="28" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"/>
+<text x="450" y="337" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">Hospital C</text>
+<line x1="336" y1="80" x2="570" y2="80" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="2,3"/>
+<rect x="570" y="20" width="370" height="194" rx="7" fill="#FFFFFF" stroke="#BDBDBD"/>
+<text x="582" y="42" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Health system's Form 990, Part VII</text>
+<rect x="582" y="56" width="86" height="20" rx="10" fill="#5E4FC8"/>
+<text x="625" y="70" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer CEO</text>
+<text x="678" y="69" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Pat Lee, President &amp; CEO</text>
+<text x="678" y="85" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">$0 here, $1.8M related pay: still the filer CEO</text>
+<rect x="582" y="96" width="86" height="20" rx="10" fill="#D55E00"/>
+<text x="625" y="110" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">affiliate</text>
+<text x="678" y="109" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">SVP - CEO, Hospital A</text>
+<text x="678" y="125" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">heads a subsidiary: OFFICER, not CEO</text>
+<rect x="582" y="136" width="86" height="20" rx="10" fill="#D55E00"/>
+<text x="625" y="150" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">affiliate</text>
+<text x="678" y="149" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">SVP - CEO, Hospital B</text>
+<text x="678" y="165" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">heads a subsidiary: OFFICER, not CEO</text>
+<rect x="582" y="176" width="86" height="20" rx="10" fill="#7A7A7A"/>
+<text x="625" y="190" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text>
+<text x="678" y="189" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Chief Financial Officer</text>
+<text x="678" y="205" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">a function chief: OFFICER</text>
+<line x1="150" y1="355" x2="150" y2="370" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="2,3"/>
+<rect x="20" y="370" width="340" height="154" rx="7" fill="#FFFFFF" stroke="#BDBDBD"/>
+<text x="32" y="392" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Hospital A's Form 990, Part VII</text>
+<rect x="32" y="406" width="86" height="20" rx="10" fill="#5E4FC8"/>
+<text x="75" y="420" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer CEO</text>
+<text x="128" y="419" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Kim Diaz, President, Hospital A</text>
+<text x="128" y="435" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">50 h/wk, paid here: the filer CEO</text>
+<rect x="32" y="446" width="86" height="20" rx="10" fill="#0072B2"/>
+<text x="75" y="460" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">system</text>
+<text x="128" y="459" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Pat Lee, Director</text>
+<text x="128" y="475" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">the system CEO, 2 h/wk, related pay: DUAL</text>
+<rect x="32" y="486" width="86" height="20" rx="10" fill="#7A7A7A"/>
+<text x="75" y="500" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text>
+<text x="128" y="499" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Board Chair</text>
+<text x="128" y="515" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">BOARD, CHAIR</text>
+<line x1="450" y1="355" x2="520" y2="370" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="2,3"/>
+<rect x="380" y="370" width="360" height="114" rx="7" fill="#FFFFFF" stroke="#BDBDBD"/>
+<text x="392" y="392" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Hospital C's Form 990: no local head listed</text>
+<rect x="392" y="406" width="86" height="20" rx="10" fill="#0072B2"/>
+<text x="435" y="420" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">system</text>
+<text x="488" y="419" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Pat Lee, President</text>
+<text x="488" y="435" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">the only executive listed: the filer CEO</text>
+<rect x="392" y="446" width="86" height="20" rx="10" fill="#7A7A7A"/>
+<text x="435" y="460" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text>
+<text x="488" y="459" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Trustees</text>
+<text x="488" y="475" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">BOARD</text>
+<rect x="20" y="549" width="14" height="14" rx="7" fill="#5E4FC8"/>
+<text x="40" y="560" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">filer CEO</text>
+<rect x="138" y="549" width="14" height="14" rx="7" fill="#0072B2"/>
+<text x="158" y="560" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">system</text>
+<rect x="232" y="549" width="14" height="14" rx="7" fill="#D55E00"/>
+<text x="252" y="560" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">affiliate</text>
+<rect x="350" y="549" width="14" height="14" rx="7" fill="#009E73"/>
+<text x="370" y="560" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">unit head</text>
+<text x="474" y="560" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#444">Bold name = the filing's CEO (ceo = Y).</text>
+</svg>

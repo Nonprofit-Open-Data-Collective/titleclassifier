@@ -1,0 +1,170 @@
+---
+title: "CEOs in networks"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+# the diagrams are drawn by data-raw/figures/network-ceo-figures.R
+fig <- function(f) knitr::asis_output(paste(readLines(file.path("figures", f), warn = FALSE), collapse = "\n"))
+```
+
+Many nonprofits do not stand alone:
+- a hospital belongs to a health system;
+- a chapter holds a charter from a national office;
+- a university has a foundation and a research corporation.
+
+Each of these organizations files its own Form 990. Part VII of that return
+lists the organization's own executives and, often, executives of other
+organizations in the network.
+
+That is where "who is the CEO?" gets hard. A health system's return can list
+the system CEO and the heads of four hospitals, each titled CEO. A hospital's
+return can list its own president and the system CEO, who sits on the
+hospital's board. Read title by title, the return seems to have several
+chief executives; read as a network, it has one.
+
+This article sets out the definitions titleclassifier uses for those cases.
+They were adopted for labeling on 2026-12-14 (lab FINDINGS F-054 to F-056).
+
+## One filer CEO, and a tag for everyone else
+
+Each filing has at most one **filer CEO**: the person who runs the
+organization that filed the return. That is what `role.final == "CEO"`
+means, as it always has. Co-CEOs and changeover years are the exceptions,
+as described in [Identifying CEOs](identifying-ceos.html).
+
+The other executives in a network get a network tag that says *whom* they
+head:
+
+| Tag | Who | Usual role |
+|---|---|---|
+| **filer** | heads this filing organization, including a parent's own CEO whose pay is booked at the system | CEO |
+| **system** | the chief executive of a parent, system or national office, listed on a subsidiary's, chapter's or member's return | DUAL with a board seat, else OFFICER |
+| **affiliate** | heads another organization in the network (a subsidiary, hospital, market or region), listed on the parent's or a sibling's return | OFFICER |
+| **unit** | heads a program, site or department inside this same organization, one of several such heads | MANAGER |
+
+The tag is about the person's place in the network, not their title. The
+same person can carry different tags on different returns, as the first
+example shows.
+
+## A health system
+
+```{r}
+fig("network-health-system.svg")
+```
+
+The system controls three hospitals, and each hospital files its own return.
+Pat Lee, the system's president and CEO, is listed on three returns.
+
+- **The system's return.** Pat Lee is the **filer CEO**.
+  - The system reports $0 of pay for Pat Lee, with $1.8 million paid by
+    related organizations. The pay sits elsewhere in the system, but the job
+    is running this organization, so Pat Lee is the CEO.
+  - The hospital heads listed there ("SVP - CEO, Hospital A") are
+    **affiliates**. Each runs a different organization. On the parent's
+    return they are senior officers, not co-CEOs.
+- **Hospital A's return.** Kim Diaz, the hospital's own president, is the
+  **filer CEO**.
+  - Pat Lee is listed as a director, works two hours a week here and is paid
+    by the system. Pat Lee is a **system** executive with a board seat:
+    DUAL, not CEO.
+- **Hospital C's return.** No local head is listed, so the system executive
+  who is listed is the filer CEO. The tag stays **system**, and `ceo` is Y.
+
+## A federation of chapters
+
+```{r}
+fig("network-federation.svg")
+```
+
+A national office charters local chapters, and each chapter files its own
+return.
+
+- **Chapter 1** has a paid executive director, who is its **filer CEO**. The
+  national president, listed as a director, is a **system** executive.
+- **Chapter 2** is run by volunteers. Its president is the board chair, and
+  the chapter has no CEO.
+- **Chapter 3** has no local head. National staff run it, so the regional
+  director from the national office is the filer CEO, tagged **system**.
+
+The same rule covers union locals, veterans' posts and lodges, with one
+earlier decision added. In a membership organization, the paid secretary,
+treasurer or business manager who runs it is the CEO, and the elected
+president is the board chair.
+
+## Sites inside one organization, and co-leaders
+
+```{r}
+fig("network-sites.svg")
+```
+
+- **Sites of one organization.** The executive directors of the North and
+  South sites are **unit** heads of one organization. They are managers, and
+  the executive director of the whole organization is the CEO. The test is
+  whether the site files its own return or appears as a related organization
+  in Schedule R:
+  - if it does, its head is an **affiliate**;
+  - if not, its head is a **unit** head.
+- **Co-leaders.** Two people titled co-executive director share the top job.
+  Both are filer CEOs (`ceo_note = "co"`). Titles that say "co-" are the
+  only case where two filer CEOs share an ordinary year.
+
+## How to tell them apart
+
+In order:
+
+1. **Does the title name another organization?** Compare a qualified title
+   ("PRESIDENT, PROVIDENCE HOSPITAL") with the filer's own name and with the
+   related organizations its Schedule R lists.
+   - If it names the filer, the person is the **filer**.
+   - If it names a related organization, an **affiliate**.
+   - If it names a site with no return of its own, a **unit** head.
+2. **Is this a parent's return?** A parent lists its subsidiaries in
+   Schedule R as organizations it controls. Its CEO may show little or no pay
+   from the filer and large pay from related organizations. That person is
+   the **filer CEO**.
+3. **Is this a subsidiary's or chapter's return?** Its own full-time head is
+   the **filer CEO**. Parent executives who work a few hours here, paid by a
+   related organization, are **system** executives.
+4. **Is no local head listed?** Then the system executive who is listed is
+   the filer CEO.
+
+## What the data show
+
+The definitions answer a measured problem. In the refinement lab's labeled
+panel (360 organizations, 2010-2024), filings in networks are where the CEO
+pick goes wrong most:
+
+| Filing | Share right |
+|---|---|
+| No Schedule R related organizations | 89% |
+| A parent that controls other organizations | 69% |
+| Four or more paid people shared with related organizations | 59% |
+
+Before the tags existed, two kinds of error accounted for most of the loss
+in these filings:
+- **Extras:** an affiliate head named as a second CEO, such as a hospital
+  CEO on the system's return.
+- **Swaps:** a system executive named instead of the local head.
+
+The signals that separate the cases come from the return itself:
+- the Schedule R list of related organizations, and whether the filer
+  controls them;
+- pay and hours from related organizations;
+- the Part VII officer box;
+- full-time hours.
+
+Pay from related organizations does not, on its own, tell the system CEO
+from the local head: in a health system nearly every executive is paid
+partly by the system.
+
+## Status
+
+- **Relabeling.** The lab is relabeling every executive in its network
+  organizations under these definitions: 132 organizations and 1,653
+  filings. Two independent labelers work on each case, and an adjudicator
+  settles the rows they disagree on.
+- **Not yet in step 09.** Step 09 does not yet output the network tag. The
+  rules that assign it will be written and tested in the lab against the new
+  labels. The [Performance](performance.html) article will report how well
+  they work.

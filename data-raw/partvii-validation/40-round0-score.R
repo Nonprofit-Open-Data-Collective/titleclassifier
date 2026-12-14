@@ -27,7 +27,7 @@ RES <- "data-raw/partvii-validation/panel-results"
 use_holdout <- any(c("holdout", "holdout-only") %in% commandArgs(trailingOnly = TRUE))
 only_holdout <- "holdout-only" %in% commandArgs(trailingOnly = TRUE)   # the holdout organizations alone
 
-lab <- fread(file.path(KEYD, "consensus.csv"), colClasses = list(character = c("board_role", "ceo_note")))
+lab <- fread(file.path(KEYD, Sys.getenv("LABELS_FILE", "consensus.csv")), colClasses = list(character = c("board_role", "ceo_note")))
 lab[, ceo := ceo %in% c(TRUE, "TRUE", "Y")]
 orgs <- fread(file.path(LAB, sprintf("label-round%d-orgs.csv", ROUND)))
 lab[orgs, on = "ein", `:=`(holdout = i.holdout, w = 1 / i.p_label)]
