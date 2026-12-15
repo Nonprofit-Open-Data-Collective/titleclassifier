@@ -24,7 +24,7 @@ low  <- unique(sc$object.id)
 orgs <- fread(file.path(OUT, "orgs.csv"))
 
 G <- rbindlist(lapply(c("ceo-sample", "ceo-holdout"), function(s)
-  fread(file.path(REPO, s, "consensus.csv"), colClasses = "character")[, `:=`(set = s, ceo = toupper(ceo) %in% c("TRUE", "Y"))]))
+  fread(file.path(REPO, s, "consensus-original.csv"), colClasses = "character")[, `:=`(set = s, ceo = toupper(ceo) %in% c("TRUE", "Y"))]))
 G <- G[!role %in% c("UNSURE", "NONE")]
 nk <- function(o, n, p, t = NULL) paste(sub("^OID-", "", o), toupper(gsub("\\s+", " ", trimws(n))), round(suppressWarnings(as.numeric(p))),
                                         if (is.null(t)) "" else toupper(gsub("\\s+", " ", trimws(t))))

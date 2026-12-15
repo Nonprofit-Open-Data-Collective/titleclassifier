@@ -69,6 +69,23 @@ test_that("swap mode keeps step 09's CEO count", {
   expect_error(ceo_rerank(e, mode = "other"))
 })
 
+test_that("a dropped CEO who becomes BOARD gets a board office; a new CEO holds none", {
+  c3 <- rbind(
+    person("C", "c1", "EXECUTIVE DIRECTOR", comp = 90000, hours = 40, officer = 1, yr = 2022),
+    person("C", "c2", "TREASURER", hours = 1, trustee = 1, officer = 1, yr = 2022))
+  c3$role.final <- c("OFFICER", "CEO"); c3$role.primary <- TRUE; c3$role.ceo <- c(NA, "model")
+  c3$org.leadership <- "model"; c3$org.ceo.confidence <- "low"; c3$org.ceo.review <- NA
+  e <- rbind(d, c3)
+  e$role.board <- ifelse(e$role.final == "BOARD", "MEMBER", NA)
+  y <- ceo_rerank(e, mode = "swap")
+  expect_true(is.na(y$role.board[y$person.id == "c1"]))
+  expect_false(any(is.na(y$role.board[y$role.final %in% "BOARD"])))
+  if (y$role.final[y$person.id == "c2"] == "BOARD") expect_equal(y$role.board[y$person.id == "c2"], "TREASURER")
+  bo <- titleclassifier:::.board_office
+  expect_equal(bo(c("", NA, "VICE CHAIR", ""), c("PRESIDENT", "SECRETARY/TREASURER", "X", "IMMEDIATE PAST PRESIDENT")),
+               c("CHAIR", "SECRETARY TREASURER", "VICE CHAIR", "MEMBER"))
+})
+
 test_that("missing columns are an error", {
   expect_error(ceo_rank_features(d[, setdiff(names(d), "org.ceo.confidence")]), "missing columns")
 })

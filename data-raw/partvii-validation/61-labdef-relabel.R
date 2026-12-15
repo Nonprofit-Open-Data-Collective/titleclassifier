@@ -32,7 +32,7 @@ SETS  <- c("ceo-sample", "ceo-holdout")
 # missing row where the labelers agree on the CEO flag; rows where they
 # disagree on it stay out. Written as consensus-restored.csv.
 restore <- function(s) {
-  g <- fread(file.path(HERE, s, "consensus.csv"), colClasses = "character")
+  g <- fread(file.path(HERE, s, "consensus-original.csv"), colClasses = "character")
   t <- function(x) toupper(x) %in% c("TRUE", "Y")
   A <- fread(file.path(HERE, s, "labels-A.csv"), colClasses = "character"); B <- fread(file.path(HERE, s, "labels-B.csv"), colClasses = "character")
   K <- fread(file.path(HERE, s, "row-key.csv"), colClasses = "character"); st <- fread(file.path(HERE, s, "sample.csv"), colClasses = "character")
@@ -49,7 +49,7 @@ restore <- function(s) {
 }
 
 load_consensus <- function()rbindlist(lapply(SETS, function(s)
-  fread(file.path(HERE, s, "consensus.csv"), colClasses = "character")[, set := s]), fill = TRUE)
+  fread(file.path(HERE, s, "consensus-original.csv"), colClasses = "character")[, set := s]), fill = TRUE)
 
 if (identical(STAGE, "select")) {
   G <- load_consensus()

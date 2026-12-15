@@ -73,7 +73,9 @@ Changes, per re-ranked filing:
 \item a newly named person's primary row becomes CEO, with \code{role.ceo}
 "ranker";
 \item a person step 09 named CEO and the ranker does not loses the CEO role,
-which becomes the role model's best non-CEO role;
+which becomes the role model's best non-CEO role; when that role is
+BOARD, \code{role.board} is read from the title as in step 09 (a newly named
+CEO holds no board office);
 \item \code{org.leadership} becomes "ranker" when the ranker names someone, and
 "board_governed" when it names no one;
 \item \code{org.ceo.review} adds "re-ranked by the CEO model" when the picks

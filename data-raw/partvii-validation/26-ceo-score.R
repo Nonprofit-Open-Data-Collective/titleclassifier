@@ -15,7 +15,10 @@
 # copied into the repository (ceo-sample/labels-A.csv, labels-B.csv).
 #
 #   Rscript data-raw/partvii-validation/26-ceo-score.R
-#   CLASSIFIED=<path to another classified.rds> to score other output
+#   CLASSIFIED=<path to another classified.rds or .parquet> to score other output
+#
+# Without the batch folders (another machine), the labels are read from the
+# repository copies instead; the decisions in disagreements.csv still apply.
 
 suppressMessages(library(data.table))
 PV   <- Sys.getenv("PARTVII_DIR", file.path(Sys.getenv("USERPROFILE", "~"), "Documents", "PARTVII"))
@@ -28,6 +31,7 @@ broles <- c("CHAIR", "VICE CHAIR", "SECRETARY", "SECRETARY TREASURER", "TREASURE
 
 read_labels <- function(who) {
   fs <- list.files(file.path(OUT, paste0("labels-", who)), "^batch-[0-9]+[.]csv$", full.names = TRUE)
+  if (!length(fs)) { fs <- file.path(REPO, paste0("labels-", who, ".csv")); cat("labels", who, "from the repository copy\n") }
   x <- rbindlist(lapply(fs, function(f) as.data.table(utils::read.csv(f, colClasses = "character", na.strings = character(0),
                                                                        strip.white = TRUE))), fill = TRUE)
   x[, `:=`(role = toupper(role), board_role = toupper(board_role), ceo = toupper(ceo) %in% c("Y", "YES", "TRUE"))]
@@ -88,7 +92,8 @@ fwrite(G, file.path(REPO, "consensus.csv"))
 
 # ---- 2. score step 09 --------------------------------------------------------------------
 if (!file.exists(CLS)) { cat("no classifier output to score\n"); quit(save = "no") }
-cl <- as.data.table(readRDS(CLS))
+cl <- as.data.table(if (grepl("[.]parquet$", CLS)) arrow::read_parquet(CLS) else readRDS(CLS))
+cat("scoring", CLS, "\n")
 # match each labeled row to its person in the output: filing + name + reportable
 # pay (dtk.comp; tot.comp also counts other compensation) + raw title, and
 # without the title when that alone identifies one person

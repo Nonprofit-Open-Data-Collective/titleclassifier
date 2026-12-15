@@ -9,7 +9,7 @@
 # Writes panel-results/ranker-breaks-lab-rules.csv.
 suppressMessages(library(data.table))
 REPO <- "data-raw/partvii-validation"
-G <- rbindlist(lapply(c("ceo-sample","ceo-holdout"), function(s) fread(file.path(REPO, s, "consensus.csv"), colClasses = "character")[, set := s]), fill = TRUE)
+G <- rbindlist(lapply(c("ceo-sample","ceo-holdout"), function(s) fread(file.path(REPO, s, "consensus-original.csv"), colClasses = "character")[, set := s]), fill = TRUE)
 G[, `:=`(ceo = toupper(ceo) %in% c("TRUE","Y"), pay = as.numeric(pay), hrs = as.numeric(hrs), t = toupper(title_raw))]
 t0 <- function(t) gsub("VICE[- ]?PRES[A-Z]*|\\bVP\\b|\\bSVP\\b|\\bEVP\\b|PRESIDENT[- ]ELECT|PAST PRES[A-Z]*|FORMER[^,;/]*", " ", t)
 G[, `:=`(

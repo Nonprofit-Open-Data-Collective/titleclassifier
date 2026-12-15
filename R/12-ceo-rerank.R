@@ -146,6 +146,23 @@ ceo_rank_features <- function( x, person = "EMP_ID", org = "ein", year = "taxyr"
 
 
 # load the shipped ranker once per session; NULL when xgboost or the model is missing
+# board office from a title, by step 09's fallback rules (R/09-conditional-logic.R)
+.board_office <- function( std, raw )
+{
+  s <- toupper( as.character( std ) ); r <- toupper( as.character( raw ) )
+  s[ is.na( s ) ] <- ""; r[ is.na( r ) ] <- ""
+  t <- ifelse( nzchar( s ), s, r )
+  data.table::fcase(
+    grepl( "\\b(PAST|FORMER|EX|EMERITUS|DESIGNEE|ALUMNI)\\b", t ),   "MEMBER",
+    grepl( "ASS(T|ISTANT)|DEPUTY", t ),                             "MEMBER",
+    grepl( "VICE (PRESIDENT|CHAIR)|\\bVP\\b", t ),                  "VICE CHAIR",
+    grepl( "PRESIDENT|CHAIR", t ),                                  "CHAIR",
+    grepl( "SEC.*TREAS|TREAS.*SEC|SERETARY.*TREAS", t ),            "SECRETARY TREASURER",
+    grepl( "SECRETARY", t ),                                        "SECRETARY",
+    grepl( "TREASURER", t ),                                        "TREASURER",
+    default = "MEMBER" )
+}
+
 .ceo_ranker_cache <- new.env( parent = emptyenv() )
 .ceo_ranker <- function()
 {
@@ -199,7 +216,8 @@ ceo_rank_features <- function( x, person = "EMP_ID", org = "ein", year = "taxyr"
 #'   above them (95% interval -0.8 to 3.6).
 #' - On the refinement lab's development filings (out of fold, F-060),
 #'   replace mode lifts the low band from 68% to 83% right. Swap mode has not
-#'   been scored there.
+#'   yet been scored there (`data-raw/partvii-validation/63-swap-oof.R` does
+#'   so on the machine that holds the lab panel).
 #'
 #' Swap is the default because its errors are bounded: it never names a CEO
 #' in a filing step 09 left without one unless the score is high. In either
@@ -210,7 +228,9 @@ ceo_rank_features <- function( x, person = "EMP_ID", org = "ein", year = "taxyr"
 #' - a newly named person's primary row becomes CEO, with `role.ceo`
 #'   "ranker";
 #' - a person step 09 named CEO and the ranker does not loses the CEO role,
-#'   which becomes the role model's best non-CEO role;
+#'   which becomes the role model's best non-CEO role; when that role is
+#'   BOARD, `role.board` is read from the title as in step 09 (a newly named
+#'   CEO holds no board office);
 #' - `org.leadership` becomes "ranker" when the ranker names someone, and
 #'   "board_governed" when it names no one;
 #' - `org.ceo.review` adds "re-ranked by the CEO model" when the picks
@@ -270,6 +290,14 @@ ceo_rerank <- function( x, person = "EMP_ID", org = "ein", year = "taxyr", bands
     d[ drop, `:=`( role.final = .fb, role.ceo = NA_character_ ) ]
     add <- ch & d$.pick %in% TRUE & d$role.primary %in% TRUE & ! d$role.final %in% "CEO"
     d[ add, `:=`( role.final = "CEO", role.ceo = "ranker" ) ]
+    # board office: a dropped CEO who becomes BOARD gets one, read from the
+    # title as in step 09; a new CEO holds none
+    if( ! "role.board" %in% names( d ) ) d[ , role.board := NA_character_ ] else
+      if( ! is.character( d$role.board ) ) d[ , role.board := as.character( role.board ) ]
+    d[ drop | add, role.board := NA_character_ ]
+    tb <- drop & d$role.final %in% "BOARD"
+    if( any( tb ) )
+      d[ tb, role.board := .board_office( if( "title.standard" %in% names( d ) ) title.standard else NA, title.raw ) ]
     d[ ch, org.leadership := if( any( .pick %in% TRUE ) ) "ranker" else "board_governed", by = object.id ]
     d[ ch, org.ceo.review := ifelse( is.na( org.ceo.review ), "re-ranked by the CEO model",
                                      paste0( org.ceo.review, "; re-ranked by the CEO model" ) ) ]

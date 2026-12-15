@@ -31,7 +31,9 @@ Changes, per re-ranked filing:
 a newly named person's primary row becomes CEO, with role.ceo
 &quot;ranker&quot;;
 a person step 09 named CEO and the ranker does not loses the CEO role,
-which becomes the role model's best non-CEO role;
+which becomes the role model's best non-CEO role; when that role is
+BOARD, role.board is read from the title as in step 09 (a newly named
+CEO holds no board office);
 org.leadership becomes &quot;ranker&quot; when the ranker names someone, and
 &quot;board_governed&quot; when it names no one;
 org.ceo.review adds &quot;re-ranked by the CEO model&quot; when the picks
@@ -70,7 +72,9 @@ Changes, per re-ranked filing:
 a newly named person's primary row becomes CEO, with role.ceo
 &quot;ranker&quot;;
 a person step 09 named CEO and the ranker does not loses the CEO role,
-which becomes the role model's best non-CEO role;
+which becomes the role model's best non-CEO role; when that role is
+BOARD, role.board is read from the title as in step 09 (a newly named
+CEO holds no board office);
 org.leadership becomes &quot;ranker&quot; when the ranker names someone, and
 &quot;board_governed&quot; when it names no one;
 org.ceo.review adds &quot;re-ranked by the CEO model&quot; when the picks
@@ -162,7 +166,9 @@ bar for acceptance without review (F-059).</p>
 <p>Changes, per re-ranked filing:</p><ul><li><p>a newly named person's primary row becomes CEO, with <code>role.ceo</code>
 "ranker";</p></li>
 <li><p>a person step 09 named CEO and the ranker does not loses the CEO role,
-which becomes the role model's best non-CEO role;</p></li>
+which becomes the role model's best non-CEO role; when that role is
+BOARD, <code>role.board</code> is read from the title as in step 09 (a newly named
+CEO holds no board office);</p></li>
 <li><p><code>org.leadership</code> becomes "ranker" when the ranker names someone, and
 "board_governed" when it names no one;</p></li>
 <li><p><code>org.ceo.review</code> adds "re-ranked by the CEO model" when the picks

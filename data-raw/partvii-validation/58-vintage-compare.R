@@ -26,8 +26,11 @@ PV    <- Sys.getenv("PARTVII_DIR", file.path(Sys.getenv("USERPROFILE", "~"), "Do
 OUT   <- file.path(PV, "vintage"); dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 REPO  <- "data-raw/partvii-validation"
 RES   <- file.path(REPO, "panel-results")
+# By default the labels are consensus-original.csv: consensus.csv as it was
+# before the open rows were decided (26-ceo-score.R now folds the decisions
+# into consensus.csv, which then equals consensus-decided.csv).
 # LABELS=restored, labdef or labdefA scores against consensus-<LABELS>.csv
-# (61-labdef-relabel.R). restored: rows dropped from consensus.csv put back;
+# (61-labdef-relabel.R). restored: rows dropped from the original put back;
 # decided: every open row decided (62-decide-open-rows.R).
 # labdef:
 # the older labels with the lab's CEO definition applied to the disputed
@@ -139,7 +142,7 @@ if (identical(STAGE, "fetch")) {
   orgs <- fread(file.path(OUT, "orgs.csv"))
   # labels: consensus rows of both sets (as scored by 26-ceo-score.R)
   G <- rbindlist(lapply(c("ceo-sample", "ceo-holdout"), function(s) {
-    g <- fread(file.path(REPO, s, paste0("consensus", LBL, ".csv")), colClasses = "character")
+    g <- fread(file.path(REPO, s, paste0("consensus", if (nzchar(LBL)) LBL else "-original", ".csv")), colClasses = "character")
     st <- fread(file.path(REPO, s, "sample.csv"), colClasses = "character")
     g[, `:=`(set = s, ceo = toupper(ceo) %in% c("TRUE", "Y"))][st, on = "org_id", EIN2 := i.EIN2]
   }), fill = TRUE)

@@ -3665,9 +3665,8 @@ Filing CEO right, both sets (876 filings):
   26-ceo-score.R reads.
 - **consensus-decided.csv.** It holds every row of both sets, built as
   26-ceo-score.R builds consensus.csv.
-- **Not yet done.** consensus.csv and the `score-*.csv` files are unchanged
-  until 26-ceo-score.R is rerun with the labelers' batch files and
-  `classified.rds`, which are not on this machine.
+- **Done since (see the last addendum).** 26-ceo-score.R has been rerun:
+  consensus.csv and the `score-*.csv` files now use the decided labels.
 - **The lab-definition relabel** (`consensus-labdef.csv`) now sits on
   `consensus-decided.csv`.
 
@@ -3706,3 +3705,37 @@ full-time paid person (F-044).
 
 - Replace mode's loss is mostly in organizations below the threshold.
 - Swap mode is best in both groups, not significantly.
+
+**Addendum: 26-ceo-score.R rerun on the decided labels; a board-office gap in the ranker.**
+- **The rerun.** The labelers' batch files are not on this machine. 26-ceo-score.R now falls back to
+  the repository copies (`labels-A.csv`, `labels-B.csv`) and reads a parquet output.
+  - The labels and agreement files come out identical.
+  - consensus.csv now holds every row (9,297 and 1,389) and equals consensus-decided.csv.
+- **What was scored.** The current package as shipped: steps 01-09, continuity, then the ranker in swap
+  mode (`vintage/new-swap.parquet` from 58-vintage-compare.R). Earlier score files held step 09 alone,
+  from October 23.
+
+| Set | Filings | Right CEO | CEO precision / recall | Role accuracy | Board role right |
+|---|---|---|---|---|---|
+| ceo-sample | 750 | 87.2% (was 88.1% on agreed rows, step 09) | 87.6 / 90.9 | 94.4% | 98.4% |
+| ceo-holdout | 128 | 82.0% (was 81.7%) | 76.4 / 80.9 | 92.7% | 97.3% |
+
+  These match 58's swap run on the decided labels (87.2% and 82.0%), as they should.
+- **Weakest strata.** Of the 750, universities (70.0%) and veterans posts (74.0%) are the weakest.
+  Of the held-out filings, ministries (56.2%, 16 filings) are the weakest.
+- **The board-office gap, now fixed.**
+  - **The bug.** `ceo_rerank()` gave a dropped CEO the role model's best non-CEO role. When that role
+    was BOARD, `role.board` was left empty. The swap run had 144 such people among 11,868 filings.
+    Replace mode shares the code path. In the scored sets, board-role accuracy came out NA.
+  - **The fix.** A dropped CEO who becomes BOARD now gets an office from the title, by step 09's rules
+    (`.board_office()`: past, assistant → MEMBER; vice → VICE CHAIR; president or chair → CHAIR;
+    secretary or treasurer). A newly named CEO holds no board office, as in `apply_ceo_review()`.
+  - **Checks.** After the fix, no BOARD row lacks an office and no CEO row has one. CEO picks are
+    unchanged: the vintage outputs reproduce exactly.
+- **Script inputs pinned.** 58, 59, 60 and 61 read the labels as they were before the decisions,
+  now saved as `consensus-original.csv` in each set. Each was rerun, and every committed output
+  reproduces.
+- **Swap mode on the lab panel.** `63-swap-oof.R` scores it with 56's data, folds and out-of-fold
+  ranker scores, with `t_add` fixed at the shipped 0.8. It needs `lab-panel/`, `net-features-v2/` and
+  `lab-lowband/cand.rds`. None of these are on this machine or on S3, so it has not been run. The
+  Performance article shows its table once `panel-results/eval-ceo-ranker-oof-swap.csv` exists.
