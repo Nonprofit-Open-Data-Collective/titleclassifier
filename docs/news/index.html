@@ -96,6 +96,11 @@ Against the parses stored in synthid’s Part VII people tables, peopleparser re
 <code>mode = "replace"</code> restores the earlier behavior: name the top person at a score of 0.2 or more, and a second person at 0.9 or more.</li>
 <li>Why: on <code>ceo-sample</code> and <code>ceo-holdout</code> (876 filings), replace mode named CEOs in filings labeled as having none, mostly part-time officers. It scored 81.5% of filings right, against 87.2% for the October 2026 panel. Swap mode scores 88.6% (+1.4 points, 95% interval -0.8 to 3.6). Swap mode is not yet scored on the refinement lab’s filings, where replace mode was tuned (FINDINGS F-062).</li>
 </ul></div>
+<div class="section level3">
+<h3 id="ceo-ranker-board-office-for-a-dropped-ceo-development-version">CEO ranker: board office for a dropped CEO<a class="anchor" aria-label="anchor" href="#ceo-ranker-board-office-for-a-dropped-ceo-development-version"></a></h3>
+<ul><li>When <code><a href="../reference/ceo_rerank.html">ceo_rerank()</a></code> takes the CEO role from someone and the role model’s next choice is BOARD, <code>role.board</code> is now filled from the title by step 09’s rules. It used to be left empty: 144 people in an 11,868-filing run. A person the ranker names CEO now holds no board office.</li>
+<li>The CEO label sets are rescored on the decided labels, with the package as shipped (step 09, continuity, the ranker in swap mode). The right CEO is named in 87.2% of the 750 filings and 82.0% of the 128 held-out ones, and board seats get the right office 98.4% of the time (FINDINGS F-062).</li>
+</ul></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

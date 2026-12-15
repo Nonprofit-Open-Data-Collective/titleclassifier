@@ -81,3 +81,14 @@ names, using peopleparser before `synthid::link_panel()`.
   Swap mode scores 88.6% (+1.4 points, 95% interval -0.8 to 3.6). Swap mode
   is not yet scored on the refinement lab's filings, where replace mode was
   tuned (FINDINGS F-062).
+
+## CEO ranker: board office for a dropped CEO
+
+* When `ceo_rerank()` takes the CEO role from someone and the role model's
+  next choice is BOARD, `role.board` is now filled from the title by step
+  09's rules. It used to be left empty: 144 people in an 11,868-filing run.
+  A person the ranker names CEO now holds no board office.
+* The CEO label sets are rescored on the decided labels, with the package
+  as shipped (step 09, continuity, the ranker in swap mode). The right CEO
+  is named in 87.2% of the 750 filings and 82.0% of the 128 held-out ones,
+  and board seats get the right office 98.4% of the time (FINDINGS F-062).

@@ -1,7 +1,7 @@
 org_id,year,stratum,lab,pred,lab_n,pred_n,outcome
 O001,2019,benefit trust or cemetery,O001-2019-01,O001-2019-01,1,1,right CEO
 O001,2020,benefit trust or cemetery,O001-2020-01;O001-2020-04,O001-2020-01,2,1,wrong person
-O001,2021,benefit trust or cemetery,O001-2021-02,O001-2021-02,1,1,right CEO
+O001,2021,benefit trust or cemetery,O001-2021-02,O001-2021-01,1,1,wrong person
 O001,2022,benefit trust or cemetery,O001-2022-03,O001-2022-03,1,1,right CEO
 O001,2023,benefit trust or cemetery,O001-2023-02,O001-2023-02,1,1,right CEO
 O002,2019,benefit trust or cemetery,O002-2019-01,O002-2019-01,1,1,right CEO
@@ -15,12 +15,12 @@ O003,2021,benefit trust or cemetery,O003-2021-01,O003-2021-01,1,1,right CEO
 O003,2022,benefit trust or cemetery,O003-2022-01,O003-2022-01,1,1,right CEO
 O003,2023,benefit trust or cemetery,O003-2023-01,O003-2023-01,1,1,right CEO
 O004,2019,benefit trust or cemetery,O004-2019-01,O004-2019-01,1,1,right CEO
-O004,2020,benefit trust or cemetery,O004-2020-01,O004-2020-02,1,1,wrong person
-O004,2021,benefit trust or cemetery,O004-2021-01,O004-2021-05,1,1,wrong person
+O004,2020,benefit trust or cemetery,O004-2020-01,O004-2020-01,1,1,right CEO
+O004,2021,benefit trust or cemetery,O004-2021-01,O004-2021-01,1,1,right CEO
 O004,2022,benefit trust or cemetery,"",O004-2022-05,0,1,"CEO named, none labeled"
 O004,2023,benefit trust or cemetery,"",O004-2023-04,0,1,"CEO named, none labeled"
 O005,2019,benefit trust or cemetery,"","",0,0,right: no CEO
-O005,2020,benefit trust or cemetery,"","",0,0,right: no CEO
+O005,2020,benefit trust or cemetery,O005-2020-01,O005-2020-01,1,1,right CEO
 O005,2021,benefit trust or cemetery,O005-2021-01,O005-2021-01,1,1,right CEO
 O005,2022,benefit trust or cemetery,O005-2022-01,O005-2022-01,1,1,right CEO
 O005,2023,benefit trust or cemetery,O005-2023-01,O005-2023-01,1,1,right CEO
@@ -144,11 +144,11 @@ O029,2020,control charity,O029-2020-01,O029-2020-01,1,1,right CEO
 O029,2021,control charity,O029-2021-01,O029-2021-01,1,1,right CEO
 O029,2022,control charity,O029-2022-01,O029-2022-01,1,1,right CEO
 O029,2023,control charity,O029-2023-01,O029-2023-01,1,1,right CEO
-O030,2019,control charity,"","",0,0,right: no CEO
-O030,2020,control charity,"","",0,0,right: no CEO
-O030,2021,control charity,"","",0,0,right: no CEO
-O030,2022,control charity,"","",0,0,right: no CEO
-O030,2023,control charity,"","",0,0,right: no CEO
+O030,2019,control charity,O030-2019-01,O030-2019-01,1,1,right CEO
+O030,2020,control charity,O030-2020-01,O030-2020-01,1,1,right CEO
+O030,2021,control charity,O030-2021-01,O030-2021-01,1,1,right CEO
+O030,2022,control charity,O030-2022-01,O030-2022-01,1,1,right CEO
+O030,2023,control charity,O030-2023-01,O030-2023-01,1,1,right CEO
 O031,2019,control charity,"","",0,0,right: no CEO
 O031,2020,control charity,"","",0,0,right: no CEO
 O031,2021,control charity,"","",0,0,right: no CEO
@@ -167,8 +167,8 @@ O033,2023,control charity,O033-2023-01,O033-2023-01,1,1,right CEO
 O034,2019,control charity,"","",0,0,right: no CEO
 O034,2020,control charity,"","",0,0,right: no CEO
 O034,2021,control charity,"","",0,0,right: no CEO
-O034,2022,control charity,"","",0,0,right: no CEO
-O034,2023,control charity,"","",0,0,right: no CEO
+O034,2022,control charity,"",O034-2022-01,0,1,"CEO named, none labeled"
+O034,2023,control charity,"",O034-2023-01,0,1,"CEO named, none labeled"
 O035,2019,control charity,O035-2019-01,O035-2019-01,1,1,right CEO
 O035,2020,control charity,O035-2020-01,O035-2020-01,1,1,right CEO
 O035,2021,control charity,O035-2021-01,O035-2021-01,1,1,right CEO
@@ -255,8 +255,8 @@ O051,2021,lodge,"","",0,0,right: no CEO
 O051,2022,lodge,O051-2022-01,O051-2022-01,1,1,right CEO
 O051,2023,lodge,"","",0,0,right: no CEO
 O052,2019,lodge,O052-2019-01,O052-2019-01,1,1,right CEO
-O052,2020,lodge,O052-2020-02,"",1,0,CEO missed
-O052,2021,lodge,O052-2021-02,O052-2021-01,1,1,wrong person
+O052,2020,lodge,O052-2020-01;O052-2020-02,O052-2020-01,2,1,wrong person
+O052,2021,lodge,O052-2021-02,O052-2021-02,1,1,right CEO
 O052,2022,lodge,O052-2022-01,O052-2022-01,1,1,right CEO
 O052,2023,lodge,O052-2023-02,O052-2023-01,1,1,wrong person
 O053,2019,lodge,O053-2019-01,O053-2019-01,1,1,right CEO
@@ -271,7 +271,7 @@ O054,2022,lodge,"","",0,0,right: no CEO
 O054,2023,lodge,"","",0,0,right: no CEO
 O055,2019,lodge,"","",0,0,right: no CEO
 O055,2020,lodge,"","",0,0,right: no CEO
-O055,2021,lodge,"","",0,0,right: no CEO
+O055,2021,lodge,O055-2021-01,O055-2021-01,1,1,right CEO
 O055,2022,lodge,O055-2022-01,O055-2022-01,1,1,right CEO
 O055,2023,lodge,O055-2023-02,O055-2023-02,1,1,right CEO
 O056,2019,lodge,"","",0,0,right: no CEO
@@ -334,10 +334,10 @@ O067,2020,ministry,O067-2020-01,O067-2020-01,1,1,right CEO
 O067,2021,ministry,O067-2021-01,O067-2021-01,1,1,right CEO
 O067,2022,ministry,O067-2022-01,O067-2022-01,1,1,right CEO
 O067,2023,ministry,O067-2023-01,O067-2023-01,1,1,right CEO
-O068,2019,ministry,O068-2019-01,O068-2019-01,1,1,right CEO
-O068,2020,ministry,O068-2020-01,O068-2020-01,1,1,right CEO
-O068,2021,ministry,O068-2021-01,O068-2021-01,1,1,right CEO
-O068,2022,ministry,O068-2022-01,O068-2022-01,1,1,right CEO
+O068,2019,ministry,O068-2019-01,O068-2019-01;O068-2019-03,1,2,extra CEO named
+O068,2020,ministry,O068-2020-01,O068-2020-01;O068-2020-02,1,2,extra CEO named
+O068,2021,ministry,O068-2021-01,O068-2021-01;O068-2021-02,1,2,extra CEO named
+O068,2022,ministry,O068-2022-01,O068-2022-01;O068-2022-03,1,2,extra CEO named
 O068,2023,ministry,O068-2023-01,O068-2023-01,1,1,right CEO
 O069,2019,ministry,"","",0,0,right: no CEO
 O069,2020,ministry,"","",0,0,right: no CEO
@@ -364,16 +364,16 @@ O073,2020,multi-CEO system,O073-2020-01,O073-2020-01,1,1,right CEO
 O073,2021,multi-CEO system,O073-2021-01,O073-2021-01,1,1,right CEO
 O073,2022,multi-CEO system,O073-2022-01,O073-2022-01,1,1,right CEO
 O073,2023,multi-CEO system,O073-2023-02,O073-2023-02,1,1,right CEO
-O074,2019,multi-CEO system,O074-2019-01,O074-2019-01,1,1,right CEO
+O074,2019,multi-CEO system,O074-2019-01;O074-2019-03,O074-2019-01;O074-2019-03,2,2,right CEO
 O074,2020,multi-CEO system,O074-2020-02,O074-2020-02,1,1,right CEO
 O074,2021,multi-CEO system,O074-2021-01,O074-2021-01,1,1,right CEO
 O074,2022,multi-CEO system,O074-2022-07;O074-2022-08,O074-2022-07;O074-2022-08,2,2,right CEO
 O074,2023,multi-CEO system,O074-2023-01,O074-2023-01,1,1,right CEO
 O075,2019,multi-CEO system,O075-2019-01,O075-2019-01;O075-2019-07,1,2,extra CEO named
-O075,2020,multi-CEO system,O075-2020-01,O075-2020-01;O075-2020-09,1,2,extra CEO named
-O075,2021,multi-CEO system,O075-2021-01;O075-2021-05,O075-2021-01;O075-2021-02;O075-2021-05,2,3,extra CEO named
-O075,2022,multi-CEO system,O075-2022-02,O075-2022-02;O075-2022-05,1,2,extra CEO named
-O075,2023,multi-CEO system,O075-2023-07;O075-2023-32,O075-2023-07;O075-2023-08;O075-2023-32;O075-2023-38,2,4,extra CEO named
+O075,2020,multi-CEO system,O075-2020-01,O075-2020-01,1,1,right CEO
+O075,2021,multi-CEO system,O075-2021-01;O075-2021-05,O075-2021-01;O075-2021-05,2,2,right CEO
+O075,2022,multi-CEO system,O075-2022-02,O075-2022-02,1,1,right CEO
+O075,2023,multi-CEO system,O075-2023-07;O075-2023-32,O075-2023-07;O075-2023-32;O075-2023-38,2,3,extra CEO named
 O076,2019,multi-CEO system,O076-2019-13,O076-2019-13,1,1,right CEO
 O076,2020,multi-CEO system,O076-2020-12,O076-2020-12,1,1,right CEO
 O076,2021,multi-CEO system,O076-2021-12,O076-2021-12,1,1,right CEO
@@ -390,7 +390,7 @@ O078,2021,multi-CEO system,O078-2021-16,O078-2021-02;O078-2021-03,1,2,wrong pers
 O078,2022,multi-CEO system,"","",0,0,right: no CEO
 O078,2023,multi-CEO system,"","",0,0,right: no CEO
 O079,2019,multi-CEO system,O079-2019-02;O079-2019-05,O079-2019-02;O079-2019-05,2,2,right CEO
-O079,2020,multi-CEO system,O079-2020-02,O079-2020-02;O079-2020-05,1,2,extra CEO named
+O079,2020,multi-CEO system,O079-2020-02,O079-2020-02,1,1,right CEO
 O079,2021,multi-CEO system,O079-2021-02,O079-2021-02,1,1,right CEO
 O079,2022,multi-CEO system,O079-2022-01,O079-2022-01,1,1,right CEO
 O079,2023,multi-CEO system,O079-2023-02,O079-2023-02,1,1,right CEO
@@ -442,8 +442,8 @@ O088,2023,museum,O088-2023-01,"",1,0,CEO missed
 O089,2019,museum,"","",0,0,right: no CEO
 O089,2020,museum,"","",0,0,right: no CEO
 O089,2021,museum,"","",0,0,right: no CEO
-O089,2022,museum,"","",0,0,right: no CEO
-O089,2023,museum,"","",0,0,right: no CEO
+O089,2022,museum,"",O089-2022-01,0,1,"CEO named, none labeled"
+O089,2023,museum,"",O089-2023-01,0,1,"CEO named, none labeled"
 O090,2019,museum,O090-2019-01,O090-2019-01,1,1,right CEO
 O090,2020,museum,O090-2020-01,O090-2020-01,1,1,right CEO
 O090,2021,museum,O090-2021-01,O090-2021-01,1,1,right CEO
@@ -485,10 +485,10 @@ O097,2021,orchestra,"","",0,0,right: no CEO
 O097,2022,orchestra,"","",0,0,right: no CEO
 O097,2023,orchestra,"","",0,0,right: no CEO
 O098,2019,orchestra,O098-2019-01,O098-2019-01,1,1,right CEO
-O098,2020,orchestra,"","",0,0,right: no CEO
-O098,2021,orchestra,"","",0,0,right: no CEO
-O098,2022,orchestra,"","",0,0,right: no CEO
-O098,2023,orchestra,"","",0,0,right: no CEO
+O098,2020,orchestra,"",O098-2020-09,0,1,"CEO named, none labeled"
+O098,2021,orchestra,"",O098-2021-01,0,1,"CEO named, none labeled"
+O098,2022,orchestra,"",O098-2022-05,0,1,"CEO named, none labeled"
+O098,2023,orchestra,O098-2023-01,O098-2023-01,1,1,right CEO
 O099,2019,orchestra,O099-2019-01,O099-2019-01,1,1,right CEO
 O099,2020,orchestra,O099-2020-02,O099-2020-02,1,1,right CEO
 O099,2021,orchestra,"","",0,0,right: no CEO
@@ -547,8 +547,8 @@ O109,2023,trade association,O109-2023-01,O109-2023-01,1,1,right CEO
 O110,2019,trade association,"","",0,0,right: no CEO
 O110,2020,trade association,"","",0,0,right: no CEO
 O110,2021,trade association,"","",0,0,right: no CEO
-O110,2022,trade association,"","",0,0,right: no CEO
-O110,2023,trade association,"","",0,0,right: no CEO
+O110,2022,trade association,"",O110-2022-01,0,1,"CEO named, none labeled"
+O110,2023,trade association,"",O110-2023-01,0,1,"CEO named, none labeled"
 O111,2019,union,O111-2019-01,O111-2019-01,1,1,right CEO
 O111,2020,union,O111-2020-01,O111-2020-01,1,1,right CEO
 O111,2021,union,O111-2021-01,O111-2021-01,1,1,right CEO
@@ -562,7 +562,7 @@ O112,2023,union,O112-2023-01;O112-2023-02,O112-2023-01,2,1,wrong person
 O113,2019,union,O113-2019-01,O113-2019-01,1,1,right CEO
 O113,2020,union,O113-2020-01;O113-2020-02,O113-2020-01,2,1,wrong person
 O113,2021,union,O113-2021-01,O113-2021-01,1,1,right CEO
-O113,2022,union,O113-2022-02,O113-2022-01,1,1,wrong person
+O113,2022,union,O113-2022-02,O113-2022-02,1,1,right CEO
 O113,2023,union,O113-2023-01,O113-2023-01,1,1,right CEO
 O114,2019,union,"","",0,0,right: no CEO
 O114,2020,union,"","",0,0,right: no CEO
@@ -574,11 +574,11 @@ O115,2020,union,O115-2020-01,O115-2020-01,1,1,right CEO
 O115,2021,union,O115-2021-01,O115-2021-01,1,1,right CEO
 O115,2022,union,O115-2022-01,O115-2022-01,1,1,right CEO
 O115,2023,union,O115-2023-01,O115-2023-01,1,1,right CEO
-O116,2019,union,O116-2019-01,"",1,0,CEO missed
-O116,2020,union,O116-2020-01,"",1,0,CEO missed
-O116,2021,union,O116-2021-01,"",1,0,CEO missed
-O116,2022,union,O116-2022-01,"",1,0,CEO missed
-O116,2023,union,O116-2023-02,"",1,0,CEO missed
+O116,2019,union,O116-2019-01,O116-2019-01,1,1,right CEO
+O116,2020,union,O116-2020-01,O116-2020-01,1,1,right CEO
+O116,2021,union,O116-2021-01,O116-2021-01,1,1,right CEO
+O116,2022,union,O116-2022-01,O116-2022-01,1,1,right CEO
+O116,2023,union,O116-2023-02,O116-2023-02,1,1,right CEO
 O117,2019,union,"","",0,0,right: no CEO
 O117,2020,union,"","",0,0,right: no CEO
 O117,2021,union,"","",0,0,right: no CEO
@@ -604,21 +604,21 @@ O121,2020,university,O121-2020-01,O121-2020-01,1,1,right CEO
 O121,2021,university,O121-2021-01,O121-2021-01,1,1,right CEO
 O121,2022,university,O121-2022-01,O121-2022-01,1,1,right CEO
 O121,2023,university,O121-2023-01,O121-2023-01,1,1,right CEO
-O122,2019,university,"","",0,0,right: no CEO
-O122,2020,university,"","",0,0,right: no CEO
-O122,2021,university,"","",0,0,right: no CEO
-O122,2022,university,"","",0,0,right: no CEO
-O122,2023,university,"","",0,0,right: no CEO
+O122,2019,university,"",O122-2019-15,0,1,"CEO named, none labeled"
+O122,2020,university,"",O122-2020-10,0,1,"CEO named, none labeled"
+O122,2021,university,"",O122-2021-10,0,1,"CEO named, none labeled"
+O122,2022,university,"",O122-2022-10,0,1,"CEO named, none labeled"
+O122,2023,university,"",O122-2023-10,0,1,"CEO named, none labeled"
 O123,2019,university,O123-2019-01,O123-2019-01,1,1,right CEO
 O123,2020,university,O123-2020-01,O123-2020-01,1,1,right CEO
 O123,2021,university,O123-2021-01,O123-2021-01,1,1,right CEO
 O123,2022,university,O123-2022-01,O123-2022-01,1,1,right CEO
 O123,2023,university,O123-2023-01,O123-2023-01,1,1,right CEO
-O124,2019,university,"","",0,0,right: no CEO
-O124,2020,university,"","",0,0,right: no CEO
-O124,2021,university,"","",0,0,right: no CEO
-O124,2022,university,"","",0,0,right: no CEO
-O124,2023,university,"","",0,0,right: no CEO
+O124,2019,university,O124-2019-06,O124-2019-06,1,1,right CEO
+O124,2020,university,O124-2020-04,O124-2020-04,1,1,right CEO
+O124,2021,university,O124-2021-03,O124-2021-03,1,1,right CEO
+O124,2022,university,O124-2022-03,O124-2022-03,1,1,right CEO
+O124,2023,university,O124-2023-03,O124-2023-03,1,1,right CEO
 O125,2019,university,O125-2019-07,O125-2019-07,1,1,right CEO
 O125,2020,university,O125-2020-05,O125-2020-05,1,1,right CEO
 O125,2021,university,O125-2021-04,O125-2021-04,1,1,right CEO
@@ -633,7 +633,7 @@ O127,2019,university,O127-2019-01,O127-2019-01,1,1,right CEO
 O127,2020,university,O127-2020-01,O127-2020-01,1,1,right CEO
 O127,2021,university,O127-2021-01,"",1,0,CEO missed
 O127,2022,university,O127-2022-01,"",1,0,CEO missed
-O127,2023,university,"","",0,0,right: no CEO
+O127,2023,university,O127-2023-24,"",1,0,CEO missed
 O128,2019,university,O128-2019-02,O128-2019-01;O128-2019-02,1,2,extra CEO named
 O128,2020,university,O128-2020-02,O128-2020-01;O128-2020-02,1,2,extra CEO named
 O128,2021,university,O128-2021-02,O128-2021-02,1,1,right CEO
@@ -643,12 +643,12 @@ O129,2019,university,"","",0,0,right: no CEO
 O129,2020,university,"","",0,0,right: no CEO
 O129,2021,university,"","",0,0,right: no CEO
 O129,2022,university,"","",0,0,right: no CEO
-O129,2023,university,"","",0,0,right: no CEO
+O129,2023,university,"",O129-2023-08,0,1,"CEO named, none labeled"
 O130,2019,university,O130-2019-01,"",1,0,CEO missed
-O130,2020,university,"","",0,0,right: no CEO
-O130,2021,university,"","",0,0,right: no CEO
-O130,2022,university,"","",0,0,right: no CEO
-O130,2023,university,"","",0,0,right: no CEO
+O130,2020,university,O130-2020-02,O130-2020-02,1,1,right CEO
+O130,2021,university,O130-2021-01,"",1,0,CEO missed
+O130,2022,university,O130-2022-01,"",1,0,CEO missed
+O130,2023,university,O130-2023-01,"",1,0,CEO missed
 O131,2019,veterans post,"","",0,0,right: no CEO
 O131,2020,veterans post,"",O131-2020-04,0,1,"CEO named, none labeled"
 O131,2021,veterans post,"",O131-2021-02,0,1,"CEO named, none labeled"
@@ -659,15 +659,15 @@ O132,2020,veterans post,O132-2020-02,O132-2020-01,1,1,wrong person
 O132,2021,veterans post,O132-2021-02,O132-2021-01,1,1,wrong person
 O132,2022,veterans post,O132-2022-02,O132-2022-01,1,1,wrong person
 O132,2023,veterans post,O132-2023-02,O132-2023-01,1,1,wrong person
-O133,2019,veterans post,"","",0,0,right: no CEO
-O133,2020,veterans post,"","",0,0,right: no CEO
-O133,2021,veterans post,"","",0,0,right: no CEO
-O133,2022,veterans post,"","",0,0,right: no CEO
-O133,2023,veterans post,"","",0,0,right: no CEO
-O134,2019,veterans post,O134-2019-01,"",1,0,CEO missed
-O134,2020,veterans post,O134-2020-01,"",1,0,CEO missed
-O134,2021,veterans post,O134-2021-01,"",1,0,CEO missed
-O134,2022,veterans post,O134-2022-01,"",1,0,CEO missed
+O133,2019,veterans post,O133-2019-01,O133-2019-01,1,1,right CEO
+O133,2020,veterans post,O133-2020-01,O133-2020-01,1,1,right CEO
+O133,2021,veterans post,O133-2021-01,O133-2021-01,1,1,right CEO
+O133,2022,veterans post,O133-2022-01,O133-2022-01,1,1,right CEO
+O133,2023,veterans post,O133-2023-01,O133-2023-01,1,1,right CEO
+O134,2019,veterans post,O134-2019-01,O134-2019-01,1,1,right CEO
+O134,2020,veterans post,O134-2020-01,O134-2020-01,1,1,right CEO
+O134,2021,veterans post,O134-2021-01,O134-2021-01,1,1,right CEO
+O134,2022,veterans post,O134-2022-01,O134-2022-01,1,1,right CEO
 O134,2023,veterans post,O134-2023-01,O134-2023-01,1,1,right CEO
 O135,2019,veterans post,"","",0,0,right: no CEO
 O135,2020,veterans post,"","",0,0,right: no CEO
@@ -694,8 +694,8 @@ O139,2020,veterans post,"","",0,0,right: no CEO
 O139,2021,veterans post,"","",0,0,right: no CEO
 O139,2022,veterans post,"","",0,0,right: no CEO
 O139,2023,veterans post,"","",0,0,right: no CEO
-O140,2019,veterans post,O140-2019-04,"",1,0,CEO missed
-O140,2020,veterans post,O140-2020-04,"",1,0,CEO missed
+O140,2019,veterans post,O140-2019-04,O140-2019-03,1,1,wrong person
+O140,2020,veterans post,O140-2020-04,O140-2020-03,1,1,wrong person
 O140,2021,veterans post,O140-2021-01,O140-2021-01,1,1,right CEO
 O140,2022,veterans post,O140-2022-01,O140-2022-01,1,1,right CEO
 O140,2023,veterans post,O140-2023-01,O140-2023-01,1,1,right CEO

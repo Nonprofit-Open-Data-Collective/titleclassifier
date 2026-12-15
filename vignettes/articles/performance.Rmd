@@ -253,25 +253,27 @@ kt(data.frame(Organizations = both$stratum, Filings = both$filings, `Right CEO` 
               check.names = FALSE))
 ```
 
-Step 09 names the right chief executive for
+The package as shipped names the right chief executive for
 **`r pct(s1$ceo_right[s1$stratum == "ALL"])` of the 750 filings** and for
-`r pct(s2$ceo_right[s2$stratum == "ALL"])` of the held-out ones. Board seats
-get the right board role `r pct(s1$board_role_right[s1$stratum == "ALL"])` of
-the time.
+`r pct(s2$ceo_right[s2$stratum == "ALL"])` of the held-out ones. This means
+step 09, then cross-year continuity, then the CEO ranker in swap mode. Board
+seats get the right board role
+`r pct(s1$board_role_right[s1$stratum == "ALL"])` of the time.
 
 ```{r}
 vd <- rd("vintage-ceo-labels-decided.csv"); vd <- vd[vd$run == "old", ]
 ```
 
-**These shares are a little high.** They count only rows the two labelers
-agreed on. The 238 rows they split on (193 and 45) were decided later, in
-F-062. On the decided labels, the same step 09 output (the October 2026
-panel) names the right chief executive for
+These shares use the decided labels: the 238 rows the two labelers split on
+(193 and 45) were decided in F-062. Earlier versions of this table counted
+only the rows the labelers agreed on and scored step 09 alone, which put the
+shares about 2.5 and 0.5 points high. On the decided labels, the October 2026
+panel (step 09 alone) names the right chief executive for
 `r pct(vd$filing_ceo_right[vd$set == "ceo-sample"])` of the 750 filings and
 `r pct(vd$filing_ceo_right[vd$set == "ceo-holdout"])` of the held-out ones.
-The comparisons in this section do not change.
 
-Two rounds of changes were made against the 750 filings:
+Two rounds of changes were made against the 750 filings, scored then on the
+agreed rows only:
 
 1. Rules for stipends, past presidents and unpaid full-time leaders raised
    the right-CEO share from 80.9% to 85.1%.
@@ -283,13 +285,13 @@ Two rounds of changes were made against the 750 filings:
 On the held-out filings the thesaurus raised it from 79.4% to 81.7%, all of
 it in lodges (68.8% to 87.5%).
 
-Veterans posts are the hardest of the 750. Their adjutants, quartermasters
-and commanders split the work, and often the labelers name no CEO at all.
-Unions come next: the one in charge may be a business manager, a paid
-president or a secretary-treasurer.
+Universities and veterans posts are the hardest of the 750. A university
+may list a president, a chancellor and a provost, and the best paid is not
+always the one in charge. A veterans post's adjutants, quartermasters and
+commanders split the work, and often the labelers name no CEO at all.
 
-In the held-out set, ministries and universities are the weakest, each with
-only 14-16 filings:
+In the held-out set, ministries are the weakest, though each stratum has only
+16 filings. The hard cases there include:
 * a ministry run by two people, such as a married couple;
 * an unpaid religious president of a college;
 * a president who reports one hour a week while a chancellor is listed.
@@ -427,7 +429,7 @@ It has two modes, which win on different labels:
   second CEO when it is at least 0.9.
 
 The results below are for replace mode, which was tuned on the lab's labels.
-Swap mode has not yet been scored on them.
+Swap mode on the same filings follows the table.
 
 Out of fold on the 3,737 development filings of rounds 0 and 1 (five folds by
 organization, thresholds chosen inside each fold; network labels after the
@@ -457,6 +459,27 @@ cost is in the last column: filings the labels call board-run, where a CEO is
 named, rise from `r lo$board_run` to `r lo$board_run.r` in the low band. The
 lab weighs these lightly (0.1, against 5 for a swap). The low band stays below
 the 96% target, so its filings still go to review.
+
+```{r}
+sw_file <- file.exists(file.path(RES, "eval-ceo-ranker-oof-swap.csv"))
+```
+
+```{r, eval = sw_file, results = "asis"}
+so <- rd("eval-ceo-ranker-oof-swap.csv")
+so <- so[so$band %in% c("low", "all") & so$model %in% c("step 09", "replace", "swap (t_add 0.8, shipped)"), ]
+so$model <- c(`step 09` = "Step 09", replace = "Replace", `swap (t_add 0.8, shipped)` = "Swap (default)")[so$model]
+so <- so[order(match(so$band, c("low", "all")), match(so$model, c("Step 09", "Replace", "Swap (default)"))), ]
+cat("Swap mode on the same filings and folds (`63-swap-oof.R`; its one",
+    "threshold is fixed at the shipped 0.8, so nothing is tuned):\n\n")
+print(kt(data.frame(Band = c(low = "Low", all = "All filings")[so$band], Mode = so$model, Filings = big(so$filings),
+                    Right = pct(so$right), Swaps = so$swap, Misses = so$miss, Extras = so$extra,
+                    `CEO named, board-run` = so$board_run, check.names = FALSE)))
+```
+
+```{r, eval = !sw_file, results = "asis"}
+cat("Swap mode has not yet been scored on these filings; `63-swap-oof.R`",
+    "does so on the machine that holds the lab panel.\n")
+```
 
 ```{r}
 hb <- rd("eval-model0-round0-ceo-holdout-only-people-current-consensus-network.csv"); hb <- hb[hb$subset == "all", ]
