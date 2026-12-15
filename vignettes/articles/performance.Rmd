@@ -259,6 +259,18 @@ Step 09 names the right chief executive for
 get the right board role `r pct(s1$board_role_right[s1$stratum == "ALL"])` of
 the time.
 
+```{r}
+vd <- rd("vintage-ceo-labels-decided.csv"); vd <- vd[vd$run == "old", ]
+```
+
+**These shares are a little high.** They count only rows the two labelers
+agreed on. The 238 rows they split on (193 and 45) were decided later, in
+F-062. On the decided labels, the same step 09 output (the October 2026
+panel) names the right chief executive for
+`r pct(vd$filing_ceo_right[vd$set == "ceo-sample"])` of the 750 filings and
+`r pct(vd$filing_ceo_right[vd$set == "ceo-holdout"])` of the held-out ones.
+The comparisons in this section do not change.
+
 Two rounds of changes were made against the 750 filings:
 
 1. Rules for stipends, past presidents and unpaid full-time leaders raised
@@ -403,10 +415,19 @@ neighboring year's CEO is often one of two real CEOs.
 **The CEO ranker.** [ceo_rerank()](../reference/ceo_rerank.html) is a second
 pass over the low band (F-059, F-060). It does not use step 09's rules. A
 boosted model ranks the people within each filing, and a second model gives
-the chance that the filing has a CEO at all. It picks the top person when that
-chance is at least 0.2, and adds a second CEO when it is at least 0.9. Its
-picks are marked `role.ceo = "ranker"` and stay in the low band, so they still
-go to review. Filings in the medium and high bands are not changed.
+the chance that the filing has a CEO at all. Its picks are marked
+`role.ceo = "ranker"` and stay in the low band, so they still go to review.
+Filings in the medium and high bands are not changed.
+
+It has two modes, which win on different labels:
+- **Swap (the default).** The ranker may change who the CEO is but not how
+  many there are. Where step 09 named no CEO, the top person is named only
+  when that chance is at least 0.8.
+- **Replace.** The top person is named when the chance is at least 0.2, and a
+  second CEO when it is at least 0.9.
+
+The results below are for replace mode, which was tuned on the lab's labels.
+Swap mode has not yet been scored on them.
 
 Out of fold on the 3,737 development filings of rounds 0 and 1 (five folds by
 organization, thresholds chosen inside each fold; network labels after the
@@ -461,6 +482,52 @@ so the confidence intervals overlap.
 
 The 750-filing and held-out sets above were rescored with the current code
 on 2026-12-14; their shares did not change.
+
+**The ranker on the earlier sets.** `ceo-sample` and `ceo-holdout` were
+rescored with the current package on the same filings as the October 2026
+panel on S3 (`58-vintage-compare.R`), on the decided labels (F-062).
+Replace mode does worse there. It names a CEO in many filings labeled as
+having none: pool managers, gambling managers and token-paid presidents of
+clubs, lodges and union locals.
+
+```{r}
+vl <- rd("vintage-ceo-labels-decided.csv"); vl <- vl[vl$set == "both", ]
+vf <- rd("vintage-ceo-diff-decided.csv"); vf <- vf[vf$set == "both", ]
+runs <- c(old = "October 2026 panel", `new, no ranker` = "Step 09 with continuity",
+          new = "... then the ranker, replace mode", `new, swap` = "... then the ranker, swap mode")
+ci <- function(r) { d <- vf[vf$comparison == paste(r, "- old"), ]
+  if (!nrow(d)) "" else sprintf("%+.1f (%.1f to %.1f)", d$diff_pts, d$ci_lo, d$ci_hi) }
+kt(data.frame(Run = runs, Filings = vl$filings[match(names(runs), vl$run)],
+              `CEO right` = pct(vl$filing_ceo_right[match(names(runs), vl$run)]),
+              `Change from October (95% CI)` = vapply(names(runs), ci, ""), check.names = FALSE))
+```
+
+**With and without paid staff.** Staffed filings, as above, have three or
+more employees and a full-time paid person.
+
+```{r}
+vs <- rd("vintage-ceo-staffed-decided.csv"); vs <- vs[vs$run %in% names(runs), ]
+cell <- function(sf, r) { d <- vs[vs$staffed == sf & vs$run == r, ]
+  if (is.na(d$diff_vs_old)) pct(d$right) else sprintf("%s (%+.1f; %.1f to %.1f)", pct(d$right), d$diff_vs_old, d$ci_lo, d$ci_hi) }
+kt(data.frame(Run = runs, `Staffed` = vapply(names(runs), function(r) cell(TRUE, r), ""),
+              `Below the staffed threshold` = vapply(names(runs), function(r) cell(FALSE, r), ""), check.names = FALSE))
+st1 <- vs[vs$staffed, ][1, ]; st0 <- vs[!vs$staffed, ][1, ]
+```
+
+Each cell gives the share right, then the change from October with its 95%
+interval. There are `r st1$filings` staffed filings
+(`r st1$orgs` organizations) and `r st0$filings` below the threshold.
+
+- **Replace mode's loss comes mostly from filings below the threshold**: the
+  board-run organizations where it names a part-time helper CEO.
+- **Swap mode does best in both groups.** Neither gain is significant.
+
+So swap mode is the default (F-062). Part of the gap is a definition
+question: the lab labels name a paid president or a membership
+organization's paid officer as CEO more readily. Relabeling the disputed
+filings under the lab's guide shrinks replace mode's loss by about a
+quarter, and swap mode still does best. A larger holdout with one written
+definition should settle it.
 
 ### Stability over time
 

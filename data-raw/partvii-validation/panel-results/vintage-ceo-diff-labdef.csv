@@ -1,0 +1,13 @@
+set,comparison,diff_pts,ci_lo,ci_hi,fixed,broken
+ceo-sample,"new, no ranker - old",-0.3,-2.1,1.1,4,6
+ceo-sample,new - old,-5.3,-10.3,-0.5,40,80
+ceo-sample,new + SR - old,-5.2,-10.3,-0.4,41,80
+ceo-sample,"new, swap - old",1.6,-0.8,4.1,19,7
+ceo-holdout,"new, no ranker - old",0,0,0,0,0
+ceo-holdout,new - old,-0.8,-10.2,7.8,10,11
+ceo-holdout,new + SR - old,-1.6,-11.7,7.8,11,13
+ceo-holdout,"new, swap - old",1.6,-5.5,8.6,8,6
+both,"new, no ranker - old",-0.2,-1.7,0.9,4,6
+both,new - old,-4.7,-8.7,-0.5,50,91
+both,new + SR - old,-4.7,-8.8,-0.3,52,93
+both,"new, swap - old",1.6,-0.8,4,27,13

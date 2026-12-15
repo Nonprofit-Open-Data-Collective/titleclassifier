@@ -4,7 +4,15 @@
 \alias{ceo_rerank}
 \title{re-rank low-confidence CEO picks with the CEO ranker}
 \usage{
-ceo_rerank(x, person = "EMP_ID", org = "ein", year = "taxyr", bands = "low")
+ceo_rerank(
+  x,
+  person = "EMP_ID",
+  org = "ein",
+  year = "taxyr",
+  bands = "low",
+  mode = c("swap", "replace"),
+  t_add = 0.8
+)
 }
 \arguments{
 \item{x}{The output of \code{\link[=resolve_roles]{resolve_roles()}}, one or more filings.}
@@ -16,6 +24,12 @@ ceo_rerank(x, person = "EMP_ID", org = "ein", year = "taxyr", bands = "low")
 \item{year}{name of the tax-year column.}
 
 \item{bands}{the confidence bands to re-rank.}
+
+\item{mode}{"swap" (the default) or "replace"; see the description.}
+
+\item{t_add}{in swap mode, the score the top person needs to be named CEO
+in a filing where step 09 named no one. Use a value above 1 to never
+add a CEO.}
 }
 \value{
 \code{x} with the changes above and one column added: \code{ceo.rank.score},
@@ -27,14 +41,32 @@ A second pass after \code{\link[=resolve_roles]{resolve_roles()}} and \code{\lin
 each filing whose \code{org.ceo.confidence} is in \code{bands} (by default only
 "low"), the shipped CEO ranker scores every person. It is a pairwise
 xgboost ranker together with a has-CEO model, using \code{\link[=ceo_rank_features]{ceo_rank_features()}}.
-The filing names its top person when the score clears the shipped
-threshold \code{t1}, and a second person when theirs clears \code{t2}; otherwise it
-names no CEO.
+What the filing then names depends on \code{mode}:
+\itemize{
+\item "swap" (the default): the ranker may change who the CEO is but not
+how many there are. Where step 09 named n people CEO, the ranker's top
+n are named. Where step 09 named no one, the top person is named only
+when the score clears \code{t_add}.
+\item "replace": the top person when the score clears the shipped threshold
+\code{t1}, and a second person when theirs clears \code{t2}; otherwise no CEO.
+}
 
-On the refinement lab's development filings (rounds 0 and 1, out of fold;
-FINDINGS F-060), it lifts the low band from 68\% to about 83\% right. The
-confidence stays "low": no part of the low band reached the 96\% bar for
-acceptance without review (F-059).
+The two modes win on different labels (FINDINGS F-062):
+\itemize{
+\item On the earlier hand-labeled sets (\code{ceo-sample} and \code{ceo-holdout}, 876
+filings), replace mode names CEOs in filings labeled as having none
+(often a part-time treasurer or secretary). It is 5.7 points below the
+October 2026 panel's labels, a significant loss. Swap mode is 1.4 points
+above them (95\% interval -0.8 to 3.6).
+\item On the refinement lab's development filings (out of fold, F-060),
+replace mode lifts the low band from 68\% to 83\% right. Swap mode has not
+been scored there.
+}
+
+Swap is the default because its errors are bounded: it never names a CEO
+in a filing step 09 left without one unless the score is high. In either
+mode the confidence stays "low": no part of the low band reached the 96\%
+bar for acceptance without review (F-059).
 
 Changes, per re-ranked filing:
 \itemize{

@@ -66,3 +66,18 @@ names, using peopleparser before `synthid::link_panel()`.
   reports that 9% of 10,000 names parse differently, most of them gender
   codes or a corrected name order. The baseline numbers above were produced
   before this update.
+
+## CEO ranker: swap mode by default
+
+* `ceo_rerank()` gains `mode` and `t_add`. In the default mode, `"swap"`,
+  the ranker can change who a low-band filing's CEO is but not how many CEOs
+  it has. Where step 09 named no CEO, it names the top person only when the
+  score is at least `t_add` (0.8).
+* `mode = "replace"` restores the earlier behavior: name the top person at a
+  score of 0.2 or more, and a second person at 0.9 or more.
+* Why: on `ceo-sample` and `ceo-holdout` (876 filings), replace mode named
+  CEOs in filings labeled as having none, mostly part-time officers. It
+  scored 81.5% of filings right, against 87.2% for the October 2026 panel.
+  Swap mode scores 88.6% (+1.4 points, 95% interval -0.8 to 3.6). Swap mode
+  is not yet scored on the refinement lab's filings, where replace mode was
+  tuned (FINDINGS F-062).

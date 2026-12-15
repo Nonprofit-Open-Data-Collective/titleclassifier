@@ -39,12 +39,34 @@ test_that("only low-band filings are re-ranked; rows keep their order", {
   expect_equal(unique(y$org.ceo.confidence[y$object.id == "A"]), "low")
 })
 
-test_that("a paid full-time executive director in a low filing is named CEO", {
-  y <- ceo_rerank(d)
-  expect_equal(y$role.final[y$person.id == "a1"], "CEO")
-  expect_equal(y$role.ceo[y$person.id == "a1"], "ranker")
-  expect_match(unique(y$org.ceo.review[y$object.id == "A"]), "re-ranked by the CEO model")
-  expect_equal(unique(y$org.leadership[y$object.id == "A"]), "ranker")
+test_that("a paid full-time executive director in a low filing is named CEO, in either mode", {
+  for (m in c("swap", "replace")) {
+    y <- ceo_rerank(d, mode = m)
+    expect_equal(y$role.final[y$person.id == "a1"], "CEO")
+    expect_equal(y$role.ceo[y$person.id == "a1"], "ranker")
+    expect_match(unique(y$org.ceo.review[y$object.id == "A"]), "re-ranked by the CEO model")
+    expect_equal(unique(y$org.leadership[y$object.id == "A"]), "ranker")
+  }
+})
+
+test_that("swap is the default mode", {
+  expect_equal(eval(formals(ceo_rerank)$mode)[1], "swap")
+})
+
+test_that("swap mode keeps step 09's CEO count", {
+  # C: low band, step 09 named the treasurer; the paid executive director is there
+  c3 <- rbind(
+    person("C", "c1", "EXECUTIVE DIRECTOR", comp = 90000, hours = 40, officer = 1, yr = 2022),
+    person("C", "c2", "TREASURER", hours = 1, trustee = 1, officer = 1, yr = 2022))
+  c3$role.final <- c("OFFICER", "CEO"); c3$role.primary <- TRUE; c3$role.ceo <- c(NA, "model")
+  c3$org.leadership <- "model"; c3$org.ceo.confidence <- "low"; c3$org.ceo.review <- NA
+  e <- rbind(d, c3)
+  y <- ceo_rerank(e, mode = "swap")
+  expect_equal(sum(y$role.final[y$object.id == "C"] == "CEO"), 1)
+  expect_equal(y$role.final[y$person.id == "c1"], "CEO")
+  # with no step 09 CEO, a CEO is added only above t_add
+  expect_false(any(ceo_rerank(e, mode = "swap", t_add = 1.01)$role.final[e$object.id == "A"] %in% "CEO"))
+  expect_error(ceo_rerank(e, mode = "other"))
 })
 
 test_that("missing columns are an error", {

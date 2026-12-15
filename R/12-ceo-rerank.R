@@ -7,7 +7,7 @@
 utils::globalVariables( c( ".own", ".rel", ".hrs", ".hrel", ".tru", ".off", ".key", ".hic", ".fmr", ".s9",
   ".t", ".t0", ".pkey", ".org", ".yr", ".band", ".why", ".lead", ".path", ".role", ".prim", ".pc",
   "own_max", "rel_max", "hrs_max", "t_head", "t_ceo", "own", "rel", "hrs", "s9", "pkey", "org", "yr", "band",
-  "first_yr", "n_ceo09", ".i", ".pick", ".chg", "ceo.rank.score", "role.primary", "role.ceo", "org.leadership", "org.ceo.review", "role.final", "org.ceo.confidence", "object.id", "person.id", "title.raw", "formtype", "p_BOARD", "p_CEO", "p_OFFICER", "p_MANAGER", "p_PROFESSIONAL", "p_STAFF", "p_CEO_max", "p_CEO_rank", "own_rank", "rel_rank", "tot_rank", "hrs_rank", "n_people", "n_paid", "n_ft", "n_head", "n_ceo_t", "n_s9", "own_pct", "rel_pct", "hrs_pct", "own_gap", "head_own_rank", "ceo09_prev", "ceo09_next", "listed_prev", "listed_next", "tenure", "n_ceo09_hm", ".ez", "t_pres", "t_ed", "t_admin", "t_gm", "t_chair", "t_vice", "t_cfo", "t_coo", "t_sec", "t_dir", "t_former", "t_interim", "t_date", "t_qual", "t_founder", "t_n", "i.s9", "dtk.comp", "dtk.hours", "tot.comp", "tot.hours", "i.band", "i.first_yr", "i.n_years", "i.n_ceo09", "n_years", "r", "b", "s",
+  "first_yr", "n_ceo09", ".i", ".pick", ".chg", "ceo.rank.score", "role.primary", "role.ceo", "org.leadership", "org.ceo.review", "role.final", "org.ceo.confidence", "object.id", "person.id", "title.raw", "formtype", "p_BOARD", "p_CEO", "p_OFFICER", "p_MANAGER", "p_PROFESSIONAL", "p_STAFF", "p_CEO_max", "p_CEO_rank", "own_rank", "rel_rank", "tot_rank", "hrs_rank", "n_people", "n_paid", "n_ft", "n_head", "n_ceo_t", "n_s9", "own_pct", "rel_pct", "hrs_pct", "own_gap", "head_own_rank", "ceo09_prev", "ceo09_next", "listed_prev", "listed_next", "tenure", "n_ceo09_hm", ".ez", "t_pres", "t_ed", "t_admin", "t_gm", "t_chair", "t_vice", "t_cfo", "t_coo", "t_sec", "t_dir", "t_former", "t_interim", "t_date", "t_qual", "t_founder", "t_n", "i.s9", "dtk.comp", "dtk.hours", "tot.comp", "tot.hours", "i.band", "i.first_yr", "i.n_years", "i.n_ceo09", "n_years", "r", "b", "s", "n9",
   ".score", "pick", "i.pick", "i.s", "changed", "i.changed", "rk", ".fb" ) )
 
 .ceo_rank_reasons <- c(
@@ -183,14 +183,28 @@ ceo_rank_features <- function( x, person = "EMP_ID", org = "ein", year = "taxyr"
 #' each filing whose `org.ceo.confidence` is in `bands` (by default only
 #' "low"), the shipped CEO ranker scores every person. It is a pairwise
 #' xgboost ranker together with a has-CEO model, using [ceo_rank_features()].
-#' The filing names its top person when the score clears the shipped
-#' threshold `t1`, and a second person when theirs clears `t2`; otherwise it
-#' names no CEO.
+#' What the filing then names depends on `mode`:
+#' - "swap" (the default): the ranker may change who the CEO is but not
+#'   how many there are. Where step 09 named n people CEO, the ranker's top
+#'   n are named. Where step 09 named no one, the top person is named only
+#'   when the score clears `t_add`.
+#' - "replace": the top person when the score clears the shipped threshold
+#'   `t1`, and a second person when theirs clears `t2`; otherwise no CEO.
 #'
-#' On the refinement lab's development filings (rounds 0 and 1, out of fold;
-#' FINDINGS F-060), it lifts the low band from 68% to about 83% right. The
-#' confidence stays "low": no part of the low band reached the 96% bar for
-#' acceptance without review (F-059).
+#' The two modes win on different labels (FINDINGS F-062):
+#' - On the earlier hand-labeled sets (`ceo-sample` and `ceo-holdout`, 876
+#'   filings), replace mode names CEOs in filings labeled as having none
+#'   (often a part-time treasurer or secretary). It is 5.7 points below the
+#'   October 2026 panel's labels, a significant loss. Swap mode is 1.4 points
+#'   above them (95% interval -0.8 to 3.6).
+#' - On the refinement lab's development filings (out of fold, F-060),
+#'   replace mode lifts the low band from 68% to 83% right. Swap mode has not
+#'   been scored there.
+#'
+#' Swap is the default because its errors are bounded: it never names a CEO
+#' in a filing step 09 left without one unless the score is high. In either
+#' mode the confidence stays "low": no part of the low band reached the 96%
+#' bar for acceptance without review (F-059).
 #'
 #' Changes, per re-ranked filing:
 #' - a newly named person's primary row becomes CEO, with `role.ceo`
@@ -211,8 +225,14 @@ ceo_rank_features <- function( x, person = "EMP_ID", org = "ein", year = "taxyr"
 #' @export
 #' @inheritParams ceo_rank_features
 #' @param bands the confidence bands to re-rank.
-ceo_rerank <- function( x, person = "EMP_ID", org = "ein", year = "taxyr", bands = "low" )
+#' @param mode "swap" (the default) or "replace"; see the description.
+#' @param t_add in swap mode, the score the top person needs to be named CEO
+#'   in a filing where step 09 named no one. Use a value above 1 to never
+#'   add a CEO.
+ceo_rerank <- function( x, person = "EMP_ID", org = "ein", year = "taxyr", bands = "low",
+                        mode = c( "swap", "replace" ), t_add = 0.8 )
 {
+  mode <- match.arg( mode )
   m <- .ceo_ranker()
   if( is.null( m ) ) { warning( "ceo_rerank(): xgboost or the shipped ranker is not available; x is returned unchanged" ); return( x ) }
   F <- ceo_rank_features( x, person = person, org = org, year = year )
@@ -225,7 +245,12 @@ ceo_rerank <- function( x, person = "EMP_ID", org = "ein", year = "taxyr", bands
   k <- F$keys[ , s := .ceo_rank_score( F$keys, r, b ) ]
   k <- k[ band %in% bands ]
   k[ , rk := data.table::frank( -s, ties.method = "first" ), by = object.id ]
-  k[ , pick := ( rk == 1 & s >= m$t1 ) | ( rk == 2 & s >= m$t2 ) ]
+  if( mode == "replace" ) k[ , pick := ( rk == 1 & s >= m$t1 ) | ( rk == 2 & s >= m$t2 ) ] else
+  {
+    k[ , n9 := sum( s9 %in% TRUE ), by = object.id ]
+    k[ , pick := ( n9 > 0 & rk <= n9 ) | ( n9 == 0 & rk == 1 & s >= t_add ) ]
+    k[ , n9 := NULL ]
+  }
   k[ , changed := any( pick != s9 ), by = object.id ]
 
   d <- data.table::as.data.table( x )

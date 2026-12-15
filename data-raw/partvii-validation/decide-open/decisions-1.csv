@@ -1,0 +1,119 @@
+row_id,decision_role,decision_board_role,decision_ceo,decision_notes
+O001-2019-02,OFFICER,,,"heads legal defense fund; top paid, peer of administrator; senior leader below CEO"
+O001-2020-02,OFFICER,,,"heads legal defense fund; top paid, peer of administrator; senior leader below CEO"
+O001-2021-01,OFFICER,,,"heads legal defense fund; top paid, peer of administrator; senior leader below CEO"
+O001-2022-01,OFFICER,,,"heads legal defense fund; top paid, peer of administrator; senior leader below CEO"
+O001-2023-01,OFFICER,,,"heads legal defense fund; top paid, peer of administrator; senior leader below CEO"
+O011-2019-02,MANAGER,,,general foreman over line crews and foremen; manager with authority below VPs
+O011-2019-03,STAFF,,,crew foreman; first-line supervisor of line crew not a department head
+O011-2019-05,STAFF,,,crew foreman; first-line supervisor of line crew not a department head
+O011-2020-02,STAFF,,,crew foreman; first-line supervisor of line crew not a department head
+O011-2020-03,STAFF,,,crew foreman; first-line supervisor of line crew not a department head
+O011-2020-04,MANAGER,,,general foreman over line crews and foremen; manager with authority below VPs
+O011-2020-07,STAFF,,,crew foreman; first-line supervisor of line crew not a department head
+O011-2021-02,STAFF,,,crew foreman; first-line supervisor of line crew not a department head
+O011-2021-07,STAFF,,,crew foreman; first-line supervisor of line crew not a department head
+O011-2022-02,STAFF,,,crew foreman; first-line supervisor of line crew not a department head
+O011-2022-11,BOARD,MEMBER,,titled DIRECTOR this year (title change from secretary); no secretary seat named
+O011-2023-02,STAFF,,,crew foreman; first-line supervisor of line crew not a department head
+O014-2023-02,MANAGER,,,executive chef heads kitchen function (rule 6 department head)
+O030-2019-01,DUAL,MEMBER,Y,paid CEO with T and O boxes (rule 1 DUAL); CEO job
+O030-2019-07,PROFESSIONAL,,,national account manager is a sales account role without department authority
+O030-2020-01,DUAL,MEMBER,Y,paid CEO with T and O boxes (rule 1 DUAL); CEO job
+O030-2021-01,DUAL,MEMBER,Y,paid CEO with T and O boxes (rule 1 DUAL); CEO job
+O030-2021-08,PROFESSIONAL,,,national account manager is a sales account role without department authority
+O030-2022-01,DUAL,MEMBER,Y,paid president and CEO with T and O boxes (rule 1 DUAL)
+O030-2023-01,DUAL,MEMBER,Y,paid president and CEO with T and O boxes (rule 1 DUAL)
+O030-2023-06,PROFESSIONAL,,,national account manager is a sales account role without department authority
+O049-2019-01,MANAGER,,,"volunteer fire chief, small stipend 4 h/wk, 0 employees; board-run so rule 6 MANAGER, no CEO"
+O049-2020-01,MANAGER,,,"volunteer fire chief, unpaid 4 h/wk, 0 employees; board-run so rule 6 MANAGER, no CEO"
+O049-2021-02,MANAGER,,,"volunteer fire chief, small stipend 4 h/wk, 0 employees; board-run so rule 6 MANAGER, no CEO"
+O049-2021-06,BOARD,MEMBER,,"T box only, unpaid, 2 h/wk; boxes first (rule 1) over captain title"
+O049-2022-01,MANAGER,,,"assistant fire chief, small stipend 4 h/wk; board-run department (rule 6)"
+O049-2022-02,MANAGER,,,"volunteer fire chief, small stipend 4 h/wk, 0 employees; board-run so rule 6 MANAGER, no CEO"
+O049-2023-06,MANAGER,,,"volunteer fire chief, unpaid; board-run so rule 6 MANAGER, no CEO"
+O055-2021-01,DUAL,SECRETARY,Y,"full-time paid secretary ($67k, 40 h) runs lodge; elected secretary seat; same as agreed 2022-23"
+O055-2021-14,BOARD,MEMBER,,recorder is a distinct lodge office; secretary seat held by Bundren
+O055-2022-07,BOARD,MEMBER,,recorder is a distinct lodge office; secretary seat held by Bundren
+O055-2023-01,STAFF,,,"title only EMPLOYEE, H box; no evidence of managerial authority; default other employee"
+O055-2023-10,BOARD,MEMBER,,recorder is a distinct lodge office; secretary seat held by Bundren
+O057-2019-01,BOARD,SECRETARY,,"elected lodge secretary with ~$5k stipend, O box only; Exalted Ruler presides; no executive"
+O057-2020-01,BOARD,SECRETARY,,"elected lodge secretary with ~$5k stipend, O box only; Exalted Ruler presides; no executive"
+O057-2021-01,BOARD,SECRETARY,,"elected lodge secretary with ~$5k stipend, O box only; Exalted Ruler presides; no executive"
+O057-2022-01,BOARD,SECRETARY,,"elected lodge secretary with ~$5k stipend, O box only; Exalted Ruler presides; no executive"
+O057-2023-01,BOARD,SECRETARY,,"elected lodge secretary with ~$5k stipend, O box only; Exalted Ruler presides; no executive"
+O068-2019-03,PROFESSIONAL,,,second pastor; clergy role below senior pastor
+O068-2020-02,PROFESSIONAL,,,second pastor; clergy role below senior pastor
+O068-2021-02,PROFESSIONAL,,,second pastor; clergy role below senior pastor
+O068-2022-03,PROFESSIONAL,,,second pastor (unpaid this year); same person and title as prior years
+O068-2022-04,STAFF,,,deacon/pastor assistant labeled STAFF in prior years; no change but pay
+O075-2020-13,PROFESSIONAL,,,clinical data analytics developer; technical specialist like agreed data scientist
+O075-2020-18,PROFESSIONAL,,,clinical specialist; specialized clinical job reported for pay
+O075-2020-20,PROFESSIONAL,,,clinical specialist; specialized clinical job reported for pay
+O075-2021-22,PROFESSIONAL,,,clinical specialist; specialized clinical job reported for pay
+O090-2019-02,MANAGER,,,"paid Director equal to ED; paid staff role under ED, not a board seat"
+O090-2019-03,UNSURE,,,"990-EZ Director paid $3,000, no hours or boxes; board seat vs contractor undecided"
+O090-2020-02,MANAGER,,,"paid Director equal to ED; paid staff role under ED, not a board seat"
+O090-2020-03,UNSURE,,,"990-EZ Director paid $3,000, no hours or boxes; board seat vs contractor undecided"
+O090-2021-02,MANAGER,,,"paid Director equal to ED; paid staff role under ED, not a board seat"
+O090-2021-03,UNSURE,,,"990-EZ Director paid $3,000, no hours or boxes; board seat vs contractor undecided"
+O090-2022-02,MANAGER,,,"paid Director equal to ED; paid staff role under ED, not a board seat"
+O090-2022-03,UNSURE,,,"990-EZ Director paid $3,000, no hours or boxes; board seat vs contractor undecided"
+O090-2023-02,MANAGER,,,"paid Director equal to ED; paid staff role under ED, not a board seat"
+O090-2023-03,UNSURE,,,"990-EZ Director paid $3,000, no hours or boxes; board seat vs contractor undecided"
+O096-2019-02,BOARD,CHAIR,,president for part of year (former); same hours as current president
+O096-2020-02,BOARD,CHAIR,,president for part of year (was 1st VP in 2019); 2nd VP succeeded
+O101-2019-03,BOARD,VICE CHAIR,,chair-elect is second-ranking board officer (as president-elect elsewhere)
+O101-2020-02,BOARD,VICE CHAIR,,chair-elect is second-ranking board officer (as president-elect elsewhere)
+O101-2021-03,BOARD,VICE CHAIR,,chair-elect is second-ranking board officer (as president-elect elsewhere)
+O101-2022-03,BOARD,VICE CHAIR,,chair-elect is second-ranking board officer (as president-elect elsewhere)
+O101-2023-03,BOARD,VICE CHAIR,,chair-elect is second-ranking board officer (as president-elect elsewhere)
+O105-2019-04,BOARD,VICE CHAIR,,president-elect is second-ranking board officer
+O105-2020-01,BOARD,VICE CHAIR,,president-elect is second-ranking board officer
+O105-2021-10,BOARD,VICE CHAIR,,president-elect is second-ranking board officer
+O105-2022-12,BOARD,VICE CHAIR,,president-elect is second-ranking board officer
+O105-2023-02,BOARD,VICE CHAIR,,president-elect is second-ranking board officer
+O105-2023-08,BOARD,MEMBER,,Williams is ASSN PRESIDENT (chair); Adams' PRESIDENT likely of another body
+O110-2022-01,MANAGER,,,"ED at $25k, 15 h/wk, no other staff, board with chair and president: rule 6, no CEO"
+O110-2023-01,MANAGER,,,"ED at $24.5k, 15 h/wk, no other staff, board with chair and president: rule 6, no CEO"
+O113-2019-04,BOARD,TREASURER,,"elected treasurer, stipend for 10 h/wk; not a full-time paid officer"
+O113-2020-07,BOARD,TREASURER,,"elected treasurer, stipend for 10 h/wk; not a full-time paid officer"
+O113-2020-08,BOARD,TREASURER,,outgoing treasurer for part of year with stipend
+O113-2021-04,BOARD,TREASURER,,"elected treasurer, stipend for 10 h/wk; not a full-time paid officer"
+O113-2022-04,BOARD,TREASURER,,outgoing treasurer for part of year with stipend
+O113-2022-05,BOARD,TREASURER,,"elected treasurer, stipend for 10 h/wk; not a full-time paid officer"
+O113-2023-04,BOARD,TREASURER,,"elected treasurer, stipend for 10 h/wk; not a full-time paid officer"
+O120-2019-04,BOARD,CHAIR,,combined post: first named is PRESIDENT; small stipend few hours
+O120-2020-05,BOARD,VICE CHAIR,,elected union vice president (at large); VP maps to VICE CHAIR
+O120-2020-07,BOARD,VICE CHAIR,,elected union vice president; VP maps to VICE CHAIR
+O120-2020-08,BOARD,VICE CHAIR,,elected union vice president; VP maps to VICE CHAIR
+O120-2021-05,BOARD,VICE CHAIR,,elected union vice president (at large); VP maps to VICE CHAIR
+O120-2021-07,BOARD,VICE CHAIR,,elected union vice president; VP maps to VICE CHAIR
+O120-2021-08,BOARD,VICE CHAIR,,elected union vice president; VP maps to VICE CHAIR
+O120-2022-07,BOARD,VICE CHAIR,,elected union vice president (at large); VP maps to VICE CHAIR
+O122-2019-16,BOARD,MEMBER,,employee-representative board seat; paid staff job is not executive or officer so not DUAL
+O122-2020-01,BOARD,MEMBER,,employee-representative board seat; paid staff job is not executive or officer so not DUAL
+O122-2021-01,BOARD,MEMBER,,employee-representative board seat; paid staff job is not executive or officer so not DUAL
+O122-2022-01,BOARD,MEMBER,,employee-representative board seat; paid staff job is not executive or officer so not DUAL
+O122-2023-01,BOARD,MEMBER,,employee-representative board seat; paid staff job is not executive or officer so not DUAL
+O127-2023-24,CEO,,Y,"unpaid president, 50 h/wk, O box: rule 7 CEO; not DUAL since unpaid"
+O127-2023-25,BOARD,MEMBER,,"unpaid music director, T+O boxes: working board member; not paid so not DUAL or OFFICER"
+O127-2023-26,BOARD,VICE CHAIR,,"unpaid vice-president, T+O boxes: working board member; not paid so not DUAL or OFFICER"
+O127-2023-27,BOARD,MEMBER,,"unpaid music director, T+O boxes: working board member; not paid so not DUAL or OFFICER"
+O131-2019-01,MANAGER,,,"full-time paid building manager, one function (rule 6); not an executive job so not DUAL"
+O131-2020-01,MANAGER,,,"full-time paid building manager, one function (rule 6); not an executive job so not DUAL"
+O131-2021-01,MANAGER,,,"full-time paid building manager, one function (rule 6); not an executive job so not DUAL"
+O131-2022-02,MANAGER,,,"full-time paid building manager, one function (rule 6); not an executive job so not DUAL"
+O131-2023-02,MANAGER,,,"full-time paid building manager, one function (rule 6); not an executive job so not DUAL"
+O137-2019-01,BOARD,MEMBER,,"exec committee member, ~$10k at 1 h/wk; no named paid job, stipend-level"
+O137-2020-01,BOARD,MEMBER,,"exec committee member, ~$9k at 1 h/wk; no named paid job, stipend-level"
+O137-2021-01,BOARD,MEMBER,,"exec committee member, ~$10k at 1 h/wk; no named paid job, stipend-level"
+O137-2022-01,BOARD,MEMBER,,"exec committee member, ~$11k at 1 h/wk; no named paid job, stipend-level"
+O141-2019-03,MANAGER,,,senior director (H box) below COO; chief title only in a later year
+O141-2019-04,MANAGER,,,senior director (H box) below COO; chief title only in a later year
+O141-2020-03,MANAGER,,,senior director (H box) below COO; chief title only in a later year
+O141-2020-04,MANAGER,,,senior director (H box) below COO; chief title only in a later year
+O141-2021-03,MANAGER,,,senior director (H box) below COO; chief title only in a later year
+O141-2021-04,MANAGER,,,senior director (H box) below COO; chief title only in a later year
+O141-2022-03,MANAGER,,,senior director (H box) below COO; chief title only in a later year
+O141-2022-04,MANAGER,,,senior director (H box) below COO; chief title only in a later year

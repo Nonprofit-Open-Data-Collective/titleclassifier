@@ -1,0 +1,11 @@
+staffed,filings,orgs,run,right,diff_vs_old,ci_lo,ci_hi
+TRUE,316,83,old,88.3,,,
+TRUE,316,83,"new, no ranker",88.6,0.3,-1.9,2.7
+TRUE,316,83,new,85.8,-2.5,-6.9,1.6
+TRUE,316,83,new + SR,85.8,-2.5,-7.1,1.9
+TRUE,316,83,"new, swap",90.2,1.9,-1,5
+FALSE,562,154,old,82.4,,,
+FALSE,562,154,"new, no ranker",81.9,-0.5,-1.9,0.4
+FALSE,562,154,new,76.5,-5.9,-12.2,0.4
+FALSE,562,154,new + SR,76.5,-5.9,-12.1,0.5
+FALSE,562,154,"new, swap",83.8,1.4,-1.3,4.3

@@ -1,0 +1,56 @@
+set,org_id,year,outcome_new,row_id,person,title_raw,pay,hrs,stratum,lab_rule
+ceo-holdout,H013,2021,"CEO named, none labeled",H013-2021-01,MICHAEL BROMAGE,PRESIDENT,3388,15,club or co-op,paid president: lab names CEO
+ceo-holdout,H018,2023,"CEO named, none labeled",H018-2023-01,EARL COGLE,FIRE CHIEF,0,10,fire department,other
+ceo-holdout,H025,2023,"CEO named, none labeled",H025-2023-01,EREN SMITH,SECRETARY,7780,20,lodge,membership org officer: lab names CEO (decision 2)
+ceo-holdout,H030,2021,"CEO named, none labeled",H030-2021-01,CAROLE PLETZ,SECRETARY,9600,24,lodge,membership org officer: lab names CEO (decision 2)
+ceo-holdout,H030,2023,"CEO named, none labeled",H030-2023-01,CAROLE PLETZ,SECRETARY,12000,24,lodge,membership org officer: lab names CEO (decision 2)
+ceo-holdout,H038,2021,wrong person,H038-2021-03,REV DAVID ARKSEY,President,7000,0,ministry,paid president: lab names CEO
+ceo-holdout,H038,2023,wrong person,H038-2023-03,REV DAVID ARKSEY,President,10000,0,ministry,paid president: lab names CEO
+ceo-sample,O007,2019,"CEO named, none labeled",O007-2019-01,DAVID HAWORTH,ASST. TREASU,3400,5,benefit trust or cemetery,treasurer/secretary: lab says never CEO
+ceo-sample,O007,2021,"CEO named, none labeled",O007-2021-01,DAVID HAWORTH,ASST. TREASU,3600,5,benefit trust or cemetery,treasurer/secretary: lab says never CEO
+ceo-sample,O018,2019,"CEO named, none labeled",O018-2019-01,ANGELA REPLOGLE,POOL MANAGER,7010,15,club or co-op,other
+ceo-sample,O018,2020,"CEO named, none labeled",O018-2020-01,ANGELA REPLOGLE,POOL MANAGER,7695,15,club or co-op,other
+ceo-sample,O018,2021,"CEO named, none labeled",O018-2021-01,EMILY GROTHE,POOL MANAGER,5250,15,club or co-op,other
+ceo-sample,O018,2022,"CEO named, none labeled",O018-2022-01,EMILY GROTHE,POOL MANAGER,6675,15,club or co-op,other
+ceo-sample,O018,2023,"CEO named, none labeled",O018-2023-01,FAITH BULLER,POOL MANAGER,4782,15,club or co-op,other
+ceo-sample,O032,2021,"CEO named, none labeled",O032-2021-01,JIMMIE BOATWRIGHT,DIRECTOR,0,30,control charity,other
+ceo-sample,O032,2023,"CEO named, none labeled",O032-2023-01,SHERRY BOATWRIGHT,DIRECTOR,22100,0.25,control charity,other
+ceo-sample,O051,2020,"CEO named, none labeled",O051-2020-01,TERRY L HOWARD,GRAND MASTER,0,0,lodge,other
+ceo-sample,O051,2021,"CEO named, none labeled",O051-2021-01,TERRY L HOWARD,GRAND MASTER,0,0,lodge,other
+ceo-sample,O051,2023,"CEO named, none labeled",O051-2023-01,TERRY L HOWARD,GRAND MASTER,0,0,lodge,other
+ceo-sample,O054,2019,"CEO named, none labeled",O054-2019-01,Mike Harper,Recorder,37213,20,lodge,membership org officer: lab names CEO (decision 2)
+ceo-sample,O054,2020,"CEO named, none labeled",O054-2020-01,Mike Harper,Recorder,32528,20,lodge,membership org officer: lab names CEO (decision 2)
+ceo-sample,O054,2022,"CEO named, none labeled",O054-2022-01,Mike Harper,Past Recorder,17896,20,lodge,membership org officer: lab names CEO (decision 2)
+ceo-sample,O054,2023,"CEO named, none labeled",O054-2023-01,Don Lane,Recorder,22004,20,lodge,membership org officer: lab names CEO (decision 2)
+ceo-sample,O078,2022,"CEO named, none labeled",O078-2022-15,DOUGLAS STRONG,INT PRES MERCYONE SC THR 2/23,0,0,multi-CEO system,unpaid president: lab CEO only if leads (rule 7)
+ceo-sample,O078,2023,"CEO named, none labeled",O078-2023-01,CHAD TOWNER,FORMER OFFICER,0,2,multi-CEO system,other
+ceo-sample,O100,2019,"CEO named, none labeled",O100-2019-01,Kim Peltzer,Orchestra Manager,10776,17,orchestra,other
+ceo-sample,O100,2020,"CEO named, none labeled",O100-2020-01,Kim Peltzer,Manager,1974,17,orchestra,other
+ceo-sample,O100,2023,"CEO named, none labeled",O100-2023-01,Kim Peltzer,Manager,12464,15,orchestra,other
+ceo-sample,O114,2019,"CEO named, none labeled",O114-2019-01,CARLOS BROWN,BUSINESS AGENT,17930,5,union,membership org officer: lab names CEO (decision 2)
+ceo-sample,O114,2020,"CEO named, none labeled",O114-2020-01,CARLOS BROWN,BUSINESS AGENT,23797,5,union,membership org officer: lab names CEO (decision 2)
+ceo-sample,O120,2019,"CEO named, none labeled",O120-2019-01,EDITH HOUGH,CLERK CRAFT DIRECTOR,14303,9,union,other
+ceo-sample,O120,2020,"CEO named, none labeled",O120-2020-01,EDITH HOUGH,CLERK CRAFT DIRECTOR,18076,11.6,union,other
+ceo-sample,O120,2021,"CEO named, none labeled",O120-2021-02,TRINA BENNETT-FAIR,PRESIDENT,18914,11.5,union,paid president: lab names CEO
+ceo-sample,O120,2023,"CEO named, none labeled",O120-2023-01,TRINA BENNETT-FAIR,PRESIDENT,15944,8.9,union,paid president: lab names CEO
+ceo-sample,O122,2019,"CEO named, none labeled",O122-2019-15,GREG MCCALLEY,PRESIDENT,0,1,university,unpaid president: lab CEO only if leads (rule 7)
+ceo-sample,O122,2020,"CEO named, none labeled",O122-2020-10,GREG MCCALLEY,PRESIDENT,0,1,university,unpaid president: lab CEO only if leads (rule 7)
+ceo-sample,O122,2021,"CEO named, none labeled",O122-2021-10,GREG MCCALLEY,PRESIDENT,0,1,university,unpaid president: lab CEO only if leads (rule 7)
+ceo-sample,O122,2022,"CEO named, none labeled",O122-2022-10,SETH THOMPSON,PRESIDENT,0,1,university,unpaid president: lab CEO only if leads (rule 7)
+ceo-sample,O122,2023,"CEO named, none labeled",O122-2023-10,SETH THOMPSON,PRESIDENT,0,1,university,unpaid president: lab CEO only if leads (rule 7)
+ceo-sample,O126,2019,"CEO named, none labeled",O126-2019-03,IRENE DELGADO,CHAIRPERSON,0,1,university,other
+ceo-sample,O126,2020,"CEO named, none labeled",O126-2020-01,IRENE DELGADO,CHAIRPERSON,0,1,university,other
+ceo-sample,O126,2021,"CEO named, none labeled",O126-2021-01,IRENE DELGADO,CHAIRPERSON,0,1,university,other
+ceo-sample,O126,2022,"CEO named, none labeled",O126-2022-01,IRENE DELGADO,CHAIRPERSON,0,1,university,other
+ceo-sample,O126,2023,"CEO named, none labeled",O126-2023-01,IRENE R DELGADO,"CHAIRPERSON, PART-YEAR",0,1,university,other
+ceo-sample,O129,2019,"CEO named, none labeled",O129-2019-05,PATTY CHAYA,DEAN OF STUDENTS/PRESIDENT,0,1,university,unpaid president: lab CEO only if leads (rule 7)
+ceo-sample,O129,2020,"CEO named, none labeled",O129-2020-05,PATTY CHAYA,DEAN OF STUDENTS/PRESIDENT,0,1,university,unpaid president: lab CEO only if leads (rule 7)
+ceo-sample,O129,2022,"CEO named, none labeled",O129-2022-01,MATT STROBEL,SGA PRESIDENT,5167,1,university,paid president: lab names CEO
+ceo-sample,O135,2019,"CEO named, none labeled",O135-2019-01,Kimberly White,Treasurer,23770,2,veterans post,membership org officer: lab names CEO (decision 2)
+ceo-sample,O135,2020,"CEO named, none labeled",O135-2020-01,Kimberly White,Treasurer,25120,10,veterans post,membership org officer: lab names CEO (decision 2)
+ceo-sample,O135,2021,"CEO named, none labeled",O135-2021-01,KIMBERLY WHITE,TREASURER,27000,30,veterans post,membership org officer: lab names CEO (decision 2)
+ceo-sample,O136,2021,"CEO named, none labeled",O136-2021-01,DAVE TROTT,FINANCE OFFICER,13546,10,veterans post,other
+ceo-sample,O137,2019,"CEO named, none labeled",O137-2019-02,PAUL RONNENBERG,GAMBLING MANAGER,9135,1,veterans post,other
+ceo-sample,O137,2021,"CEO named, none labeled",O137-2021-02,PAUL RONNENBERG,GAMBLING MANAGER,9865,1,veterans post,other
+ceo-sample,O137,2022,"CEO named, none labeled",O137-2022-02,PAUL RONNENBERG,GAMBLING MANAGER,9135,1,veterans post,other
+ceo-sample,O146,2022,"CEO named, none labeled",O146-2022-01,Arielle Gomez Ramirez,Store Manager,2219,5,veterinary association,other
