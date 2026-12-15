@@ -1,0 +1,13 @@
+set,outcome,new,new + SR,"new, no ranker","new, swap",old
+ceo-holdout,CEO missed,9,9,15,10,15
+ceo-holdout,"CEO named, none labeled",13,13,6,8,6
+ceo-holdout,extra CEO named,0,0,1,1,1
+ceo-holdout,right CEO,57,56,51,55,51
+ceo-holdout,right: no CEO,42,42,49,47,49
+ceo-holdout,wrong person,7,8,6,7,6
+ceo-sample,CEO missed,30,30,46,35,46
+ceo-sample,"CEO named, none labeled",69,69,30,30,24
+ceo-sample,extra CEO named,0,0,13,13,17
+ceo-sample,right CEO,430,431,425,439,421
+ceo-sample,right: no CEO,166,166,205,205,211
+ceo-sample,wrong person,55,54,31,28,31

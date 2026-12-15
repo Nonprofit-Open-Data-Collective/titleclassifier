@@ -1,0 +1,75 @@
+org_id,year,ceo_rows,ceo_note,confidence,note
+H007,2021,NONE,,medium,President stipend $1299 at 2 h/wk is titular CHAIR (rule 4); cemetery not a membership org; no paid head listed
+H013,2021,H013-2021-01,,medium,Paid president at 15 h/wk (over 10) and no CEO title (rule 4); financial secretary paid comparably so president stays CEO (decision 2)
+H013,2023,NONE,,low,President stipend $3967 at 5 h/wk is titular CHAIR (rule 4); treasurer at 5 h does not run the lodge (decision 2)
+H014,2021,H014-2021-03,,medium,Paid president at 24 h/wk with no CEO title is CEO (rule 4); secretary not CEO for pay outside membership orgs
+H014,2023,NONE,,medium,President $400 at 5 h/wk is titular CHAIR (rule 4); secretary never CEO for pay in a non-membership org
+H015,2023,NONE,,high,All officers equal stipends at 1 h/wk; board-run (rule 6)
+H023,2021,NONE,,high,Volunteer fire dept; president stipend at 2 h/wk is CHAIR (rule 4); all-volunteer board
+H024,2021,NONE,,high,Volunteer fire co; president stipend at 5 h/wk is CHAIR (rule 4); treasurer never CEO for pay
+H024,2023,NONE,,high,Volunteer fire co; president stipend at 5 h/wk is CHAIR (rule 4); secretary never CEO for pay
+H027,2021,NONE,,low,Lodge president $3000 at 10 h/wk is titular CHAIR (rule 4); office manager is a function manager (rule 6) not a listed decision-2 officer
+H027,2023,NONE,,medium,Lodge president $3000 at 10 h/wk is titular CHAIR (rule 4); no paid officer runs it (decision 2)
+H045,2021,NONE,,low,Union local; president $8506 at about 10 h/wk is titular (rule 4); no paid secretary/treasurer runs it (decision 2)
+H045,2023,NONE,,low,Union local; president $4425 at about 10 h/wk is titular (rule 4); no paid officer runs it (decision 2)
+H046,2023,NONE,,high,Union local; all officers small stipends at 2 h/wk; president is CHAIR (rule 4 and decision 2)
+H047,2021,H047-2021-04;H047-2021-02,outgoing,low,Union local: paid financial secretary runs it (decision 2); transition new (04) and past (02) fin sec (rule 9); president 4 h stipend is CHAIR
+H047,2023,H047-2023-01,,low,Union local: top-paid financial secretary at 12 h/wk runs it (decision 2); president stipend at 4 h/wk is CHAIR
+H048,2021,NONE,,medium,Association officers on small stipends at 0-5 h/wk; president is titular CHAIR (rule 4)
+O009,2019,NONE,,high,Cemetery; president stipend $2112 at 2 h/wk is CHAIR (rule 4); no paid head listed
+O009,2020,NONE,,high,Cemetery; president stipend at 2 h/wk is CHAIR (rule 4); no paid head listed
+O009,2021,NONE,,high,Cemetery; president stipend at 2 h/wk is CHAIR (rule 4); no paid head listed
+O009,2022,NONE,,high,Cemetery; president stipend $837 at 2 h/wk is CHAIR (rule 4); no paid head listed
+O009,2023,NONE,,high,Cemetery; president stipend $1012 at 2 h/wk is CHAIR (rule 4); no paid head listed
+O019,2019,NONE,,high,Water supply board on token fees at 1-2 h/wk; board-run (rule 6)
+O019,2020,NONE,,high,Water supply board on token fees at 1-2 h/wk; board-run (rule 6)
+O019,2021,NONE,,high,Water supply board on token fees at 1-2 h/wk; board-run (rule 6)
+O019,2022,NONE,,high,Water supply board on token fees at 1-2 h/wk; board-run (rule 6)
+O019,2023,NONE,,high,Water supply board on token fees at 1-2 h/wk; board-run (rule 6)
+O036,2020,NONE,,high,All officers equal stipends at 2 h/wk; president is titular CHAIR (rule 4); no employees
+O036,2021,NONE,,high,All officers equal stipends at 2 h/wk; president is titular CHAIR (rule 4); no employees
+O036,2022,NONE,,high,All officers equal stipends at 2 h/wk; president is titular CHAIR (rule 4); no employees
+O037,2022,O037-2022-01,,medium,Paid president ($3000) at 15 h/wk with no CEO title is CEO (rule 4); same leader all years
+O043,2019,NONE,,low,Only officers at 1 h/wk on stipends; president is CHAIR (rule 4); the paid fire chief seen in 2020 is not listed this year
+O046,2019,NONE,,high,Relief association; officers on small stipends at 1-5 h/wk; fire chief ex-officio heads the city dept (rule 8)
+O046,2020,NONE,,high,Relief association; officers on small stipends at 1-5 h/wk; board-run (rule 4/6)
+O046,2021,NONE,,high,Relief association; officers on small stipends at 1-5 h/wk; board-run (rule 4/6)
+O046,2022,NONE,,high,Relief association; officers on small stipends at 1 h/wk; board-run (rule 4/6)
+O046,2023,NONE,,high,Relief association; officers on small stipends at 1-5 h/wk; board-run (rule 4/6)
+O047,2019,NONE,,high,Volunteer fire dept; president $100 at 8 h/wk is CHAIR (rule 4); all-volunteer
+O047,2020,NONE,,high,Volunteer fire dept; president $100 at 8 h/wk is CHAIR (rule 4); all-volunteer
+O048,2020,NONE,,medium,Volunteer fire co; president and fire chief small stipends at 5 h/wk; board-run (rule 4/6)
+O048,2021,NONE,,medium,Volunteer fire co; president and fire chief small stipends at 5 h/wk; treasurer never CEO for pay (rule 4/6)
+O048,2022,NONE,,medium,Volunteer fire co; president and fire chief small stipends at 5 h/wk; treasurer never CEO for pay (rule 4/6)
+O097,2019,NONE,,medium,Conference officers (chair/president/secretary) all small stipends at 5 h/wk; titular (rule 4 and decision 2)
+O097,2020,NONE,,medium,Conference officers all small stipends at 5 h/wk; titular (rule 4 and decision 2)
+O097,2021,NONE,,medium,Conference officers all small stipends at 5 h/wk; titular (rule 4 and decision 2)
+O097,2022,NONE,,medium,Conference officers all small stipends at 5 h/wk; titular (rule 4 and decision 2)
+O097,2023,NONE,,medium,Conference officers all small stipends at 5 h/wk; titular (rule 4 and decision 2)
+O114,2019,O114-2019-01,,medium,Union local: paid business agent runs it (decision 2); same person paid $80k+ in later years; president 1 h stipend is CHAIR
+O114,2020,O114-2020-01,,medium,Union local: paid business agent runs it (decision 2); same person paid $80k+ in later years; president 1 h stipend is CHAIR
+O117,2019,NONE,,medium,PBA president $4800 at 5 h/wk is titular CHAIR (rule 4); no paid officer runs it
+O117,2020,NONE,,medium,PBA president $4800 at 5 h/wk is titular CHAIR (rule 4); no paid officer runs it
+O117,2021,NONE,,medium,PBA president $4800 at 5 h/wk is titular CHAIR (rule 4); no paid officer runs it
+O117,2022,NONE,,medium,PBA president $4800 at 5 h/wk is titular CHAIR (rule 4); no paid officer runs it
+O117,2023,NONE,,medium,PBA president $4800 at 5 h/wk is titular CHAIR (rule 4); no paid officer runs it
+O118,2019,NONE,,low,Union local; president $10747 at about 10 h/wk is a stipend under 25k (rule 4); treasurer not running it
+O118,2020,NONE,,medium,Union local; president stipend $10854 at 5 h/wk is titular (rule 4)
+O118,2021,NONE,,medium,Union local; president stipend $12006 at 5 h/wk is titular (rule 4)
+O118,2022,NONE,,medium,Union local; president stipend $12246 at 5 h/wk is titular (rule 4)
+O118,2023,NONE,,medium,Union local; president stipend $14155 at 5 h/wk is titular (rule 4)
+O120,2020,NONE,,low,Union local; president $12237 at 7.8 h/wk is titular (rule 4); clerk craft director is a function head (rule 6)
+O120,2021,O120-2021-02,,low,Union local; president $18914 at 11.5 h/wk is over the titular bar so paid president is CEO (rule 4); craft director is a function head
+O120,2022,NONE,,low,Union local; president $15523 at 8.9 h/wk is titular (rule 4); no paid secretary/treasurer runs it
+O120,2023,NONE,,low,Union local; president $15944 at 8.9 h/wk is titular (rule 4); no paid secretary/treasurer runs it
+O124,2019,O124-2019-06,,medium,Titled CEO (unpaid 40 h/wk) is CEO at any pay; paid president is below her since someone has a CEO title (rule 4/7)
+O124,2020,O124-2020-04,,medium,Titled CEO (unpaid 40 h/wk) is CEO at any pay; paid president is below her (rule 4/7)
+O124,2021,O124-2021-03,,medium,Titled CEO (unpaid 40 h/wk) is CEO at any pay; paid president is below her (rule 4/7)
+O124,2022,O124-2022-03,,medium,Titled CEO (unpaid 40 h/wk) is CEO at any pay; paid president is below her (rule 4/7)
+O124,2023,O124-2023-03,,medium,Titled CEO (unpaid 60 h/wk) is CEO at any pay; paid president is below her (rule 4/7)
+O129,2022,NONE,,low,No head of the association listed; college staff serve 1 h/wk as board; presidential designee is not the parent president (decision 1 not met); SGA president is a student officer
+O131,2019,O131-2019-02,,medium,Veterans chapter: paid treasurer (20 h/wk) runs it (decision 2); president stipend is CHAIR; building manager is a function head (rule 6)
+O131,2020,O131-2020-02,,medium,Veterans chapter: paid treasurer (20 h/wk) runs it (decision 2); president stipend is CHAIR; building manager is a function head (rule 6)
+O131,2021,O131-2021-02;O131-2021-03,outgoing,medium,Veterans chapter: new full-time paid treasurer Harris (02) and outgoing treasurer Hattaway (03) (decision 2; rule 9)
+O131,2022,O131-2022-01,,high,Veterans chapter: full-time paid treasurer runs it (decision 2); building manager is a function head (rule 6)
+O131,2023,O131-2023-01,,high,Veterans chapter: full-time paid treasurer runs it (decision 2); building manager is a function head (rule 6)

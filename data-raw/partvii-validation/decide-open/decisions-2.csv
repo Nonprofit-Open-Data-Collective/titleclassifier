@@ -1,0 +1,76 @@
+row_id,decision_role,decision_board_role,decision_ceo,decision_notes
+O005-2020-01,CEO,,Y,"rule 4: paid president $36.5k at 20 h/wk, no other exec title; not titular (over $25k and 10 h)"
+O013-2023-05,MANAGER,,,head golf pro heads golf department of a 203-employee club; department head
+O017-2019-01,DUAL,MEMBER,,"trustee with O box paid ~$24k for a part-time job; board-run, no CEO"
+O017-2020-03,DUAL,MEMBER,,"same person/hours as paid years; zero pay is a filing pattern (all officers zero this year); board-run"
+O017-2021-01,DUAL,MEMBER,,"trustee with O box paid $22k part-time job; board-run, no CEO"
+O017-2022-03,DUAL,MEMBER,,"same person/hours as paid years; zero pay is a filing pattern; board-run"
+O017-2023-03,DUAL,MEMBER,,"same person/hours as paid years; zero pay is a filing pattern; board-run"
+O034-2022-01,MANAGER,,,"rule 6: $13k, 1 h/wk, 0 employees, board president in place; hired help, no CEO"
+O034-2023-01,MANAGER,,,"rule 6: $16.7k, 1 h/wk, 0 employees, board president in place; hired help, no CEO"
+O052-2020-01,DUAL,MEMBER,Y,"rule 9 transition: immediate past president paid $30.9k at 50 h vs current president $9.9k; outgoing chief exec"
+O056-2022-01,DUAL,SECRETARY,,"elected secretary paid $8,840 for 30 h/wk: officer seat plus paid part-time officer job; club board-run"
+O056-2023-01,DUAL,SECRETARY,,"elected secretary paid $8,840 for 30 h/wk: officer seat plus paid part-time officer job; club board-run"
+O061-2021-02,DUAL,CHAIR,,"unpaid full-time (60 h) founder-president T+O; paid ED is agreed CEO; working board head"
+O061-2022-02,DUAL,CHAIR,,"unpaid full-time (60 h) founder-president T+O; paid ED is agreed CEO; working board head"
+O061-2023-02,DUAL,MEMBER,,"unpaid 60 h president T+O; separate board chair now listed; ED is CEO"
+O074-2019-03,CEO,,Y,"rule 9 transition: incoming ED effective 4/13/2020 within the fiscal year; Flowers outgoing"
+O074-2022-04,PROFESSIONAL,,,licensed nurse reported for pay; consistent with agreed RN = PROFESSIONAL
+O074-2023-03,PROFESSIONAL,,,licensed nurse reported for pay; consistent with agreed RN = PROFESSIONAL
+O074-2023-05,PROFESSIONAL,,,licensed nurse reported for pay; consistent with agreed RN = PROFESSIONAL
+O089-2022-01,DUAL,MEMBER,,"rule 6: ED part-time 15 h, ~$19k, sole employee, board president runs org; trustee seat plus paid job; no CEO"
+O089-2023-01,DUAL,MEMBER,,"rule 6: ED part-time 15 h, ~$21k, sole employee, board president runs org; T+O; no CEO"
+O093-2019-03,BOARD,MEMBER,,"director paid $1,500 at 1 h as asst librarian: a minor staff job, not an executive/officer job"
+O098-2020-09,BOARD,MEMBER,,"titled ED but unpaid, 1 h/wk, 0 employees; all-volunteer board, no CEO"
+O098-2021-01,BOARD,MEMBER,,"titled ED but unpaid, 0.35 h/wk, 0 employees; all-volunteer board, no CEO"
+O098-2022-05,BOARD,MEMBER,,"titled ED but unpaid, 0 h; change to full-time only in 2023; no CEO this year"
+O098-2023-01,CEO,,Y,"rule 7: unpaid ED at 40 h/wk with O box; unpaid so not DUAL (no paid job)"
+O104-2019-10,BOARD,MEMBER,,"president-elect is not vice president/vice chair; guide puts other seats in MEMBER"
+O104-2021-03,BOARD,MEMBER,,"president-elect is not vice president/vice chair; MEMBER"
+O104-2022-04,BOARD,MEMBER,,"president-elect is not vice president/vice chair; MEMBER"
+O104-2023-05,BOARD,MEMBER,,"president-elect is not vice president/vice chair; MEMBER"
+O106-2021-04,MANAGER,,,"paid 'Director' 20 h/wk under the paid director/CEO; staff director title, part-time"
+O106-2022-02,MANAGER,,,"same role as 2021: 'Director' 20 h/wk, token pay"
+O106-2023-01,MANAGER,,,"same title and 20 h as prior paid years; continuity; board president runs org, no CEO"
+O112-2019-02,DUAL,CHAIR,,"union president presides over exec board and holds paid full-time job; business manager is CEO"
+O112-2019-03,DUAL,MEMBER,,"elected auditor (exec board seat; other auditor agreed BOARD) paid $112k full-time"
+O112-2020-02,DUAL,CHAIR,,"union president presides over exec board and holds paid full-time job; business manager is CEO"
+O112-2021-02,DUAL,CHAIR,,"union president presides over exec board and holds paid full-time job; business manager is CEO"
+O112-2022-02,DUAL,CHAIR,,"union president presides over exec board and holds paid full-time job; business manager is CEO"
+O114-2023-02,DUAL,SECRETARY,,"elected recording secretary (officer seat) paid $44k full-time; business agent is CEO"
+O121-2019-13,PROFESSIONAL,,,"provost ended 2015; still paid full-time in 2019, most likely returned to faculty"
+O124-2019-02,MANAGER,,,director of academic affairs; paid full-time department head
+O124-2019-04,MANAGER,,,director of admissions department; paid full-time department head
+O124-2019-06,CEO,,Y,"titled CEO, unpaid full-time with O box (rule 7); unpaid so CEO not DUAL"
+O124-2020-04,CEO,,Y,"titled CEO, unpaid full-time with O box (rule 7)"
+O124-2021-03,CEO,,Y,"titled CEO, unpaid full-time with O box (rule 7)"
+O124-2022-03,CEO,,Y,"titled CEO, unpaid full-time with O box (rule 7)"
+O124-2023-03,CEO,,Y,"titled CEO, unpaid 60 h/wk with O box (rule 7)"
+O130-2020-02,DUAL,CHAIR,Y,"rule 4: paid president $13.2k at 20 h, no other exec title; T box and no other board head; job: president"
+O130-2021-01,DUAL,CHAIR,Y,"same president as paid 2020; 0 h/0 pay reported for all rows (reporting gap); college has staff"
+O130-2022-01,DUAL,CHAIR,Y,"same president as paid 2020; 0 h/0 pay reported for all rows (reporting gap); college has staff"
+O130-2023-01,DUAL,CHAIR,Y,"same president as paid 2020; 0 h/0 pay reported for all rows (reporting gap); college has staff"
+O133-2019-01,DUAL,SECRETARY,Y,"paid full-time department adjutant (chief administrator, Legion secretary officer) with T box"
+O133-2020-01,DUAL,SECRETARY,Y,"paid full-time department adjutant until Nov 2020; chief administrator this year"
+O133-2020-02,DUAL,MEMBER,,"assistant adjutant (asst secretary on board) paid, 8 h; became adjutant only as of Jan 2021"
+O133-2021-01,DUAL,SECRETARY,Y,"paid full-time department adjutant (chief administrator) with T box"
+O133-2022-01,DUAL,SECRETARY,Y,"paid full-time department adjutant (chief administrator) with T box"
+O133-2023-01,DUAL,SECRETARY,Y,"paid full-time department adjutant (chief administrator) with T box"
+O140-2019-01,BOARD,MEMBER,,"board member with small wage ($7.7k, 10 h) for a post job, not an executive/officer job"
+O140-2019-02,BOARD,VICE CHAIR,,"1st vice commander; small pay for 10 h is not an executive job; same label as agreed 2020"
+O140-2019-03,BOARD,VICE CHAIR,,"3rd vice commander = vice president; small pay ($4k) not an executive job"
+O140-2019-06,BOARD,VICE CHAIR,,2nd vice commander = vice president of the board
+O140-2020-01,BOARD,MEMBER,,"board member; $2,334 for 10 h is not an executive/officer job"
+O140-2020-03,BOARD,VICE CHAIR,,3rd vice commander = vice president; $67 negligible
+O140-2020-06,BOARD,VICE CHAIR,,2nd vice commander = vice president of the board
+O140-2021-02,BOARD,VICE CHAIR,,3rd vice president
+O140-2021-07,BOARD,VICE CHAIR,,2nd vice president
+O140-2022-02,BOARD,VICE CHAIR,,3rd vice president
+O140-2022-07,BOARD,VICE CHAIR,,2nd vice president
+O140-2023-02,BOARD,VICE CHAIR,,3rd vice president
+O140-2023-07,BOARD,VICE CHAIR,,2nd vice president
+O142-2019-03,BOARD,MEMBER,,"president-elect is not vice president/vice chair; MEMBER"
+O142-2020-04,BOARD,MEMBER,,"president-elect is not vice president/vice chair; MEMBER"
+O142-2021-04,BOARD,MEMBER,,"president-elect is not vice president/vice chair; MEMBER"
+O142-2022-03,BOARD,MEMBER,,"president-elect is not vice president/vice chair; MEMBER"
+O142-2023-03,BOARD,MEMBER,,"president-elect is not vice president/vice chair; MEMBER"

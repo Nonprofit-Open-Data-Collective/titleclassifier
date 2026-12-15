@@ -3447,7 +3447,8 @@ need a network input.
 - In development, low-band losses fall from 89 to 50 per 100 filings, and
   high and medium are untouched.
 - The holdout has no new error.
-- To score a run: `RERANK=1 ... 50-panel-rescore.R run`.
+- To score a run: `RERANK=1 ... 50-panel-rescore.R run` (these results
+  are replace mode: since F-062 use `RERANK=replace`).
 
 ### F-061 The network tags, version 2
 
@@ -3510,3 +3511,198 @@ The scheme proposed in F-058 is applied as new columns in
   `network-labeling/v2/decided-*.csv` notes.
 
 The CEO mark is unchanged, so no CEO score moves.
+
+### F-062 The October panel against the current package; the ranker's swap mode becomes the default
+
+**The question.** Do the current titleclassifier's CEO labels beat the ones
+in the Part VII panel on S3 (`dev/synthid/partvii-v3_1/classified/`, built
+2026-10-26 with `91ca48d`)? The October build ran only `classify_titles()`.
+synthid's person links were built afterward and never fed back into the
+roles.
+
+**The comparison** (`58-vintage-compare.R`). The sample is 1,214
+organizations, all years 2010-2024 (11,868 filings):
+- the 214 organizations of `ceo-sample` and `ceo-holdout`;
+- 1,000 random organizations.
+
+The same raw Part VII rows were rerun with the working-tree package, using
+`classify_titles()`, then `ceo_panel_continuity()` on synthid's EMP_ID, then
+`ceo_rerank()`. Filings are scored as in `26-ceo-score.R`: a filing is right
+when its set of CEOs matches the labels exactly.
+
+| Run | ceo-sample (750) | ceo-holdout (126) | Both, minus October (95% CI) |
+|---|---|---|---|
+| October panel | 88.1% | 81.7% | |
+| Step 09 and continuity, no ranker | 87.9% | 81.7% | -0.2 (-1.6, 1.0) |
+| Ranker, replace mode (t1 = 0.2) | 81.7% | 80.2% | **-5.7 (-9.6, -1.8)** |
+| Ranker, replace, with Schedule R network.x | 82.0% | 79.4% | -5.6 (-9.6, -1.6) |
+| **Ranker, swap mode (t_add = 0.8)** | **89.5%** | **83.3%** | +1.4 (-0.8, 3.6) |
+
+The intervals come from a paired bootstrap by organization (2,000 draws).
+
+**Why replace mode loses here.**
+- Of 86 filings it breaks, 53 are filings labeled as having no CEO, where it
+  names one: part-time treasurers, pool managers, business agents and
+  recorders. 49 of these are the ranker's own picks.
+- These sets were labeled under the rule that a part-time or token-paid
+  officer is never CEO. In these sets, step 09's low band is already 82%
+  right (68% on the lab panel).
+- The lab labels may treat these filings differently. Settle that
+  definition before labeling a new holdout.
+
+**Threshold.** Raising t1 (`59-ranker-threshold.R`) never beats running
+without the ranker. The best value, t1 = 0.6, gives 85.7% and 81.7%.
+
+**Swap mode.** The ranker may change who the CEO is, but not how many CEOs
+there are:
+- where step 09 named n CEOs, the ranker's top n are named;
+- where step 09 named none, the top person is named only when the score is
+  at least `t_add`.
+
+| t_add | ceo-sample | ceo-holdout |
+|---|---|---|
+| 0.6 | 89.2% | 82.5% |
+| 0.8 | 89.5% | 83.3% |
+| 0.9 | 88.8% | 82.5% |
+| never add | 88.3% | 80.2% |
+
+Swap at t_add = 0.8 fixes 23 filings against October and breaks 11.
+
+**Shipped.** `ceo_rerank()` gains `mode = c("swap", "replace")` and
+`t_add = 0.8`, and swap is the default. Its errors are bounded: it never adds
+a CEO to a filing step 09 left without one, except at a high score. Replace
+mode is still available.
+
+**Not yet known.** How swap mode scores on the lab's out-of-fold filings,
+where replace mode lifts the low band from 68% to 83% (F-060). Rescore it
+there before the next panel build.
+
+**The random organizations** (9,371 filings, swap not yet included):
+- **Same CEO set as October:** 92.5%. By band: high 99.9%, medium 99.2%,
+  low 60.7%.
+- **Filings with more than one CEO:** fall from 2.6% to 0.1%.
+- **Filings naming any CEO:** rise from 44.8% to 47.7%.
+
+**A larger holdout is needed.**
+- Both labeled holdouts give intervals of about ±8 points on a paired
+  change, while version-to-version changes are 1-5 points.
+- Every difference sits in the low band. An organization's years are
+  right or wrong together: design effect 3.4 at 5 years per organization,
+  about 1.6 at 2.
+- About 400 organizations from the lab's locked holdout, 2 years each and
+  half drawn from the low band (about 800 filings), detect a 4-point
+  low-band change at 80% power.
+
+**Addendum: the older labels on the lab's CEO definition**
+(`60-label-definitions.R`, `61-labdef-relabel.R`).
+- **No filing carries both definitions.** Rounds 0 and 1 drew only from the
+  probability components, so the legacy organizations were never relabeled.
+- **The guides differ.** The older guide says "a title alone is never
+  enough", and takes the paid head who runs operations when no one has an
+  executive title. The lab guide names the CEO by title (decision A). It
+  makes a paid president CEO unless they are a titular president (rule 4).
+  It makes a membership organization's paid officer who runs it CEO
+  (decision 2), and makes the parent's head the CEO of a headless subsidiary
+  (decision 1).
+- **Which breaks the definition explains.** Of the 55 people replace mode
+  named wrongly, the lab guide would call 18 CEO and 8 are unclear. The other
+  29 are wrong under either guide: pool managers, gambling managers, chairs
+  at 1 h/wk, grand masters. Most sit in strata the lab panel rarely samples:
+  clubs, lodges, veterans posts and university affiliates.
+- **The relabel.** 74 filings were labeled with no CEO although a paid
+  president is listed. Two blind labelers decided them under the lab guide.
+  - They agreed on 62 (83.8%): 18 with a CEO, 44 without.
+  - The 12 disagreements are union locals and a lodge where every officer
+    takes a small stipend at 10 h/wk or less. A applied decision 2, B
+    applied rule 4. They were adjudicated to B (no CEO), with A's reading
+    scored as a sensitivity check. The adjudicator had seen the model
+    outputs.
+  - **Most of these filings stay without a CEO under the lab guide too:**
+    56 of 74.
+- **A gap in consensus.csv.** It holds only rows where both labelers agreed
+  on every field, and none of the disagreements were decided.
+  - Missing rows: 193 in `ceo-sample`, 45 in `ceo-holdout`.
+  - Among them are 26 CEOs both labelers named (O030, O124, O130 and O133 in
+    every year; the split was CEO vs DUAL).
+  - Restored: every missing row where the labelers agree on the CEO flag, in
+    `consensus-restored.csv`. 18 rows where they disagree on it stay out.
+
+Filing CEO right, both sets (876 filings):
+
+| Run | Original labels | Restored | Restored + lab definition | ... with labeler A's reading |
+|---|---|---|---|---|
+| October panel | 87.2% | 86.0% | 85.5% | 84.4% |
+| Step 09, no ranker | 87.0% | 85.7% | 85.3% | 84.1% |
+| Ranker, replace mode | 81.5% | 80.4% | 81.1% | 80.4% |
+| Ranker, swap mode | 88.6% | 87.6% | 87.2% | 86.1% |
+| Replace minus October | -5.7 (-9.6, -1.8) | -5.6 | -4.4 (-8.7, -0.2) | -4.0 (-8.2, 0.1) |
+| Swap minus October | +1.4 (-0.8, 3.6) | +1.6 | +1.7 (-0.5, 4.0) | +1.7 (-0.5, 4.0) |
+
+**Conclusion.**
+- On the lab's definition, replace mode's loss shrinks by 1.3-1.7 points,
+  about a quarter of it. The rest are real errors in organization types the
+  lab panel under-samples.
+- The ranking of the runs does not change, and swap stays the default.
+- Restoring the dropped rows lowers every run by about 1.2 points. The
+  2019-2023 CEO scores in the Performance article (88.1%, 81.7%) are
+  therefore slightly high in absolute terms, though not in comparisons.
+
+**Addendum: the open rows decided** (`62-decide-open-rows.R`).
+- **What was decided.** All 238 open rows (193 in `ceo-sample`, 45 in the
+  holdout), under the sets' own guide (`LABELING-GUIDE-ceo.md`).
+- **The adjudicators.** Three blind adjudicators split the rows by
+  organization. Each saw:
+  - the case file;
+  - both labelers' calls and notes;
+  - the filing's agreed labels.
+
+  None saw classifier output.
+- **Decisions.** They sided with A on 111 rows and with B on 122. They
+  decided 5 another way, and left 5 UNSURE (O090, "Director" on a 990-EZ).
+  - All 26 CEOs both labelers named stay CEO.
+  - Of the 18 rows where the labelers split on the CEO flag, 5 became CEO.
+- **Where they are stored.** In `<set>/disagreements.csv`, the columns
+  26-ceo-score.R reads.
+- **consensus-decided.csv.** It holds every row of both sets, built as
+  26-ceo-score.R builds consensus.csv.
+- **Not yet done.** consensus.csv and the `score-*.csv` files are unchanged
+  until 26-ceo-score.R is rerun with the labelers' batch files and
+  `classified.rds`, which are not on this machine.
+- **The lab-definition relabel** (`consensus-labdef.csv`) now sits on
+  `consensus-decided.csv`.
+
+Filing CEO right on the decided labels:
+
+| Run | ceo-sample (750) | ceo-holdout (126) | Both (878) | Change from October, both (95% CI) |
+|---|---|---|---|---|
+| October panel | 85.6% | 81.2% | 85.0% | |
+| Step 09, no ranker | 85.3% | 81.2% | 84.7% | -0.2 (-1.7, 0.9) |
+| Ranker, replace mode | 79.3% | 78.1% | 79.2% | -5.8 (-10.0, -1.6) |
+| Ranker, swap mode | 87.2% | 82.0% | 86.4% | +1.5 (-0.9, 3.8) |
+| Replace mode, decided + lab definition | 80.1% | 78.1% | 79.8% | -4.7 (-8.7, -0.5) |
+| Swap mode, decided + lab definition | 87.1% | 80.5% | 86.1% | +1.6 (-0.8, 4.0) |
+
+**What the decided labels change.**
+- Every run loses about 2.2 points in absolute terms. The October panel is
+  85.0% right on both sets, not 87.2%.
+- The step-09 CEO scores the Performance article reports for these sets
+  (88.1% and 81.7%) were high by about 2.5 and 0.5 points: filings whose CEO
+  row was open were scored only on their agreed rows.
+- The comparisons do not move. Replace mode loses significantly, by -5.8 on
+  the sets' own definition and -4.7 on the lab's. Swap mode gains 1.5-1.6,
+  not significantly.
+- The decided labels match rows in 2 more filings (878 rather than 876).
+
+**With and without paid staff** (decided labels;
+`vintage-ceo-staffed-decided.csv`). Staffed means 3+ employees and a
+full-time paid person (F-044).
+
+| Run | Staffed (316 filings, 83 orgs) | Below the threshold (562, 154 orgs) |
+|---|---|---|
+| October panel | 88.0% | 83.3% |
+| Step 09, no ranker | 88.3% (+0.3) | 82.7% (-0.5) |
+| Ranker, replace mode | 85.1% (-2.8; -7.3, 1.3) | 75.8% (**-7.5; -13.7, -1.1**) |
+| Ranker, swap mode | 89.9% (+1.9; -1.0, 5.0) | 84.5% (+1.2; -1.4, 4.1) |
+
+- Replace mode's loss is mostly in organizations below the threshold.
+- Swap mode is best in both groups, not significantly.

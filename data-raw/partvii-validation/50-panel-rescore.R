@@ -59,11 +59,13 @@ if (identical(STAGE, "run")) {
   if (file.exists(nf)) cls[fread(nf), on = "OBJECTID", network.role := i.net_role]
   r <- as.data.table(resolve_roles(as.data.frame(cls)))
   # RERANK=1: the panel steps as a user would run them: continuity, then the
-  # CEO ranker on the low band (F-060)
+  # CEO ranker on the low band (F-060). RERANK=swap or RERANK=replace picks
+  # the ranker's mode (F-062); RERANK=1 uses the package default (swap).
   if (nzchar(Sys.getenv("RERANK"))) {
     emp <- as.data.table(read_parquet(file.path(LAB, "people.parquet"), col_select = c("OBJECTID", "TABLE_ID", "EMP_ID")))
     r[emp, on = c("OBJECTID", "TABLE_ID"), EMP_ID := i.EMP_ID]; r[is.na(EMP_ID), EMP_ID := person.id]
-    r <- as.data.table(ceo_rerank(ceo_panel_continuity(as.data.frame(r), person = "EMP_ID"), person = "EMP_ID"))
+    r <- as.data.table(ceo_rerank(ceo_panel_continuity(as.data.frame(r), person = "EMP_ID"), person = "EMP_ID",
+                                    mode = if (Sys.getenv("RERANK") %in% c("swap", "replace")) Sys.getenv("RERANK") else "swap"))
     cat("re-ranked filings:", r[grepl("re-ranked", org.ceo.review), uniqueN(OBJECTID)], "\n")
   }
   out <- r[, .(role.final = role.final[1], role.board = role.board[1], role.ceo = role.ceo[1],

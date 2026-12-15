@@ -1,0 +1,75 @@
+set,org_id,year,stratum
+ceo-holdout,H007,2021,benefit trust or cemetery
+ceo-holdout,H013,2021,club or co-op
+ceo-holdout,H013,2023,club or co-op
+ceo-holdout,H014,2021,club or co-op
+ceo-holdout,H014,2023,club or co-op
+ceo-holdout,H015,2023,club or co-op
+ceo-holdout,H023,2021,fire department
+ceo-holdout,H024,2021,fire department
+ceo-holdout,H024,2023,fire department
+ceo-holdout,H027,2021,lodge
+ceo-holdout,H027,2023,lodge
+ceo-holdout,H045,2021,union
+ceo-holdout,H045,2023,union
+ceo-holdout,H046,2023,union
+ceo-holdout,H047,2021,union
+ceo-holdout,H047,2023,union
+ceo-holdout,H048,2021,union
+ceo-sample,O009,2019,benefit trust or cemetery
+ceo-sample,O009,2020,benefit trust or cemetery
+ceo-sample,O009,2021,benefit trust or cemetery
+ceo-sample,O009,2022,benefit trust or cemetery
+ceo-sample,O009,2023,benefit trust or cemetery
+ceo-sample,O019,2019,club or co-op
+ceo-sample,O019,2020,club or co-op
+ceo-sample,O019,2021,club or co-op
+ceo-sample,O019,2022,club or co-op
+ceo-sample,O019,2023,club or co-op
+ceo-sample,O036,2020,control charity
+ceo-sample,O036,2021,control charity
+ceo-sample,O036,2022,control charity
+ceo-sample,O037,2022,control charity
+ceo-sample,O043,2019,fire department
+ceo-sample,O046,2019,fire department
+ceo-sample,O046,2020,fire department
+ceo-sample,O046,2021,fire department
+ceo-sample,O046,2022,fire department
+ceo-sample,O046,2023,fire department
+ceo-sample,O047,2019,fire department
+ceo-sample,O047,2020,fire department
+ceo-sample,O048,2020,fire department
+ceo-sample,O048,2021,fire department
+ceo-sample,O048,2022,fire department
+ceo-sample,O097,2019,orchestra
+ceo-sample,O097,2020,orchestra
+ceo-sample,O097,2021,orchestra
+ceo-sample,O097,2022,orchestra
+ceo-sample,O097,2023,orchestra
+ceo-sample,O114,2019,union
+ceo-sample,O114,2020,union
+ceo-sample,O117,2019,union
+ceo-sample,O117,2020,union
+ceo-sample,O117,2021,union
+ceo-sample,O117,2022,union
+ceo-sample,O117,2023,union
+ceo-sample,O118,2019,union
+ceo-sample,O118,2020,union
+ceo-sample,O118,2021,union
+ceo-sample,O118,2022,union
+ceo-sample,O118,2023,union
+ceo-sample,O120,2020,union
+ceo-sample,O120,2021,union
+ceo-sample,O120,2022,union
+ceo-sample,O120,2023,union
+ceo-sample,O124,2019,university
+ceo-sample,O124,2020,university
+ceo-sample,O124,2021,university
+ceo-sample,O124,2022,university
+ceo-sample,O124,2023,university
+ceo-sample,O129,2022,university
+ceo-sample,O131,2019,veterans post
+ceo-sample,O131,2020,veterans post
+ceo-sample,O131,2021,veterans post
+ceo-sample,O131,2022,veterans post
+ceo-sample,O131,2023,veterans post

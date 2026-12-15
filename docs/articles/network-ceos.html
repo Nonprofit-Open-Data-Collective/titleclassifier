@@ -92,15 +92,30 @@
 
     
     
-<p>Many nonprofits do not stand alone: - a hospital belongs to a health system; - a chapter holds a charter from a national office; - a university has a foundation and a research corporation.</p>
-<p>Each of these organizations files its own Form 990. Part VII of that return lists the organization’s own executives and, often, executives of other organizations in the network.</p>
-<p>That is where “who is the CEO?” gets hard. A health system’s return can list the system CEO and the heads of four hospitals, each titled CEO. A hospital’s return can list its own president and the system CEO, who sits on the hospital’s board. Read title by title, the return seems to have several chief executives; read as a network, it has one.</p>
-<p>This article sets out the definitions titleclassifier uses for those cases. They were adopted for labeling on 2026-12-14 (lab FINDINGS F-054 to F-056).</p>
+<p>Many nonprofits do not stand alone: - a hospital belongs to a health
+system; - a chapter holds a charter from a national office; - a
+university has a foundation and a research corporation.</p>
+<p>Each of these organizations files its own Form 990. Part VII of that
+return lists the organization’s own executives and, often, executives of
+other organizations in the network.</p>
+<p>That is where “who is the CEO?” gets hard. A health system’s return
+can list the system CEO and the heads of four hospitals, each titled
+CEO. A hospital’s return can list its own president and the system CEO,
+who sits on the hospital’s board. Read title by title, the return seems
+to have several chief executives; read as a network, it has one.</p>
+<p>This article sets out the definitions titleclassifier uses for those
+cases. They were adopted for labeling on 2026-12-14 (lab FINDINGS F-054
+to F-056).</p>
 <div class="section level2">
 <h2 id="one-filer-ceo-and-a-tag-for-everyone-else">One filer CEO, and a tag for everyone else<a class="anchor" aria-label="anchor" href="#one-filer-ceo-and-a-tag-for-everyone-else"></a>
 </h2>
-<p>Each filing has at most one <strong>filer CEO</strong>: the person who runs the organization that filed the return. That is what <code>role.final == "CEO"</code> means, as it always has. Co-CEOs and changeover years are the exceptions, as described in <a href="identifying-ceos.html">Identifying CEOs</a>.</p>
-<p>The other executives in a network get a network tag that says <em>whom</em> they work for. The labels use version 2 of the tags (FINDINGS F-061):</p>
+<p>Each filing has at most one <strong>filer CEO</strong>: the person
+who runs the organization that filed the return. That is what
+<code>role.final == "CEO"</code> means, as it always has. Co-CEOs and
+changeover years are the exceptions, as described in <a href="identifying-ceos.html">Identifying CEOs</a>.</p>
+<p>The other executives in a network get a network tag that says
+<em>whom</em> they work for. The labels use version 2 of the tags
+(FINDINGS F-061):</p>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -120,12 +135,15 @@
 </tr>
 <tr class="even">
 <td><strong>system</strong></td>
-<td>any executive of a parent, system or national office (its CEO, CFO, counsel, a vice president), listed on a subsidiary’s, chapter’s or member’s return</td>
+<td>any executive of a parent, system or national office (its CEO, CFO,
+counsel, a vice president), listed on a subsidiary’s, chapter’s or
+member’s return</td>
 <td>DUAL with a board seat, else OFFICER</td>
 </tr>
 <tr class="odd">
 <td><strong>affiliate</strong></td>
-<td>heads another organization in the network (a subsidiary, hospital, market or region), or a site or program of this one</td>
+<td>heads another organization in the network (a subsidiary, hospital,
+market or region), or a site or program of this one</td>
 <td>OFFICER, or MANAGER for a site</td>
 </tr>
 </tbody>
@@ -133,59 +151,193 @@
 <p>Three attributes come from the data rather than from judgment:</p>
 <ul>
 <li>
-<code>ceo_paid_by</code> (the CEO): “filer” or “related”, whichever pays more;</li>
+<code>ceo_paid_by</code> (the CEO): “filer” or “related”, whichever
+pays more;</li>
 <li>
-<code>system_level</code> (a system executive): “head” for a CEO, president or executive director title, otherwise “officer”;</li>
+<code>system_level</code> (a system executive): “head” for a CEO,
+president or executive director title, otherwise “officer”;</li>
 <li>
-<code>separate_org</code> (an affiliate head): whether the title names one of the filer’s Schedule R related organizations. A site head has none.</li>
+<code>separate_org</code> (an affiliate head): whether the title
+names one of the filer’s Schedule R related organizations. A site head
+has none.</li>
 </ul>
-<p>The tag is about the person’s place in the network, not their title. The same person can carry different tags on different returns, as the first example shows.</p>
-<p>Version 1 had a separate <strong>unit</strong> tag and tagged a CEO <strong>system</strong> when the parent’s head was the filing’s CEO. The two labelers disagreed most on exactly those calls, which the filing itself rarely settles: 310 of 335 such CEOs had a plain title such as “President”. Version 2 moves them into the data-derived attributes, which lifts the labelers’ agreement on tags from 92.0% to 96.0% (F-058).</p>
+<p>The tag is about the person’s place in the network, not their title.
+The same person can carry different tags on different returns, as the
+first example shows.</p>
+<p>Version 1 had a separate <strong>unit</strong> tag and tagged a CEO
+<strong>system</strong> when the parent’s head was the filing’s CEO. The
+two labelers disagreed most on exactly those calls, which the filing
+itself rarely settles: 310 of 335 such CEOs had a plain title such as
+“President”. Version 2 moves them into the data-derived attributes,
+which lifts the labelers’ agreement on tags from 92.0% to 96.0%
+(F-058).</p>
 </div>
 <div class="section level2">
 <h2 id="a-health-system">A health system<a class="anchor" aria-label="anchor" href="#a-health-system"></a>
 </h2>
-<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 960 615" width="100%" role="img" aria-label="A health system: the parent's CEO is the filer CEO on the parent's return and on a hospital's return with no local head, and a system executive where the hospital has its own head" font-family="Helvetica, Arial, sans-serif"><defs><marker id="ah" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5E4FC8"></path></marker></defs><circle cx="300" cy="80" r="34" fill="#D3CEF5" stroke="#5E4FC8" stroke-width="1.6"></circle><text x="254" y="81" font-size="13" text-anchor="end" font-weight="bold" font-style="normal" fill="#222">Health system</text><text x="254" y="98" font-size="11.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#666">parent: controls the hospitals</text><line x1="278" y1="108" x2="168" y2="262" stroke="#5E4FC8" stroke-width="1.8" marker-end="url(#ah)"></line><line x1="300" y1="114" x2="300" y2="258" stroke="#5E4FC8" stroke-width="1.8" marker-end="url(#ah)"></line><line x1="322" y1="108" x2="432" y2="262" stroke="#5E4FC8" stroke-width="1.8" marker-end="url(#ah)"></line><circle cx="150" cy="292" r="28" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="150" y="337" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">Hospital A</text><text x="150" y="353" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#666">files its own 990</text><circle cx="300" cy="292" r="28" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="300" y="337" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">Hospital B</text><circle cx="450" cy="292" r="28" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="450" y="337" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">Hospital C</text><line x1="336" y1="80" x2="570" y2="80" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="2,3"></line><rect x="570" y="20" width="370" height="194" rx="7" fill="#FFFFFF" stroke="#BDBDBD"></rect><text x="582" y="42" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Health system’s Form 990, Part VII</text><rect x="582" y="56" width="86" height="20" rx="10" fill="#5E4FC8"></rect><text x="625" y="70" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer CEO</text><text x="678" y="69" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Pat Lee, President &amp; CEO</text><text x="678" y="85" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">$0 here, $1.8M related pay: still the filer CEO</text><rect x="582" y="96" width="86" height="20" rx="10" fill="#D55E00"></rect><text x="625" y="110" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">affiliate</text><text x="678" y="109" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">SVP - CEO, Hospital A</text><text x="678" y="125" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">heads a subsidiary: OFFICER, not CEO</text><rect x="582" y="136" width="86" height="20" rx="10" fill="#D55E00"></rect><text x="625" y="150" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">affiliate</text><text x="678" y="149" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">SVP - CEO, Hospital B</text><text x="678" y="165" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">heads a subsidiary: OFFICER, not CEO</text><rect x="582" y="176" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="625" y="190" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="678" y="189" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Chief Financial Officer</text><text x="678" y="205" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">a function chief: OFFICER</text><line x1="150" y1="355" x2="150" y2="370" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="2,3"></line><rect x="20" y="370" width="340" height="194" rx="7" fill="#FFFFFF" stroke="#BDBDBD"></rect><text x="32" y="392" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Hospital A’s Form 990, Part VII</text><rect x="32" y="406" width="86" height="20" rx="10" fill="#5E4FC8"></rect><text x="75" y="420" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer CEO</text><text x="128" y="419" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Kim Diaz, President, Hospital A</text><text x="128" y="435" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">50 h/wk, paid here: the filer CEO</text><rect x="32" y="446" width="86" height="20" rx="10" fill="#0072B2"></rect><text x="75" y="460" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">system</text><text x="128" y="459" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Pat Lee, Director</text><text x="128" y="475" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">the system CEO, 2 h/wk, related pay: DUAL</text><rect x="32" y="486" width="86" height="20" rx="10" fill="#0072B2"></rect><text x="75" y="500" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">system</text><text x="128" y="499" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">System CFO, Treasurer</text><text x="128" y="515" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">the system CFO: OFFICER</text><rect x="32" y="526" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="75" y="540" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="128" y="539" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Board Chair</text><text x="128" y="555" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">BOARD, CHAIR</text><line x1="450" y1="355" x2="520" y2="370" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="2,3"></line><rect x="380" y="370" width="360" height="114" rx="7" fill="#FFFFFF" stroke="#BDBDBD"></rect><text x="392" y="392" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Hospital C’s Form 990: no local head listed</text><rect x="392" y="406" width="86" height="20" rx="10" fill="#5E4FC8"></rect><text x="435" y="420" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer CEO</text><text x="488" y="419" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Pat Lee, President</text><text x="488" y="435" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">the only executive listed: CEO, paid by the system</text><rect x="392" y="446" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="435" y="460" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="488" y="459" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Trustees</text><text x="488" y="475" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">BOARD</text><rect x="20" y="589" width="14" height="14" rx="7" fill="#5E4FC8"></rect><text x="40" y="600" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">filer CEO</text><rect x="129" y="589" width="14" height="14" rx="7" fill="#0072B2"></rect><text x="149" y="600" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">system executive</text><rect x="287" y="589" width="14" height="14" rx="7" fill="#D55E00"></rect><text x="307" y="600" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">affiliate or unit head</text><text x="493" y="600" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#444">Bold name = the filing’s CEO (ceo = Y).</text></svg><p>The system controls three hospitals, and each hospital files its own return. Pat Lee, the system’s president and CEO, is listed on three returns.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 960 615" width="100%" role="img" aria-label="A health system: the parent's CEO is the filer CEO on the parent's return and on a hospital's return with no local head, and a system executive where the hospital has its own head" font-family="Helvetica, Arial, sans-serif"><defs><marker id="ah" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5E4FC8"></path></marker></defs><circle cx="300" cy="80" r="34" fill="#D3CEF5" stroke="#5E4FC8" stroke-width="1.6"></circle><text x="254" y="81" font-size="13" text-anchor="end" font-weight="bold" font-style="normal" fill="#222">Health
+system</text><text x="254" y="98" font-size="11.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#666">parent:
+controls the hospitals</text><line x1="278" y1="108" x2="168" y2="262" stroke="#5E4FC8" stroke-width="1.8" marker-end="url(#ah)"></line><line x1="300" y1="114" x2="300" y2="258" stroke="#5E4FC8" stroke-width="1.8" marker-end="url(#ah)"></line><line x1="322" y1="108" x2="432" y2="262" stroke="#5E4FC8" stroke-width="1.8" marker-end="url(#ah)"></line><circle cx="150" cy="292" r="28" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="150" y="337" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">Hospital
+A</text><text x="150" y="353" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#666">files
+its own 990</text><circle cx="300" cy="292" r="28" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="300" y="337" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">Hospital
+B</text><circle cx="450" cy="292" r="28" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="450" y="337" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">Hospital
+C</text><line x1="336" y1="80" x2="570" y2="80" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="2,3"></line><rect x="570" y="20" width="370" height="194" rx="7" fill="#FFFFFF" stroke="#BDBDBD"></rect><text x="582" y="42" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Health
+system’s Form 990, Part VII</text><rect x="582" y="56" width="86" height="20" rx="10" fill="#5E4FC8"></rect><text x="625" y="70" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer
+CEO</text><text x="678" y="69" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Pat
+Lee, President &amp; CEO</text><text x="678" y="85" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">$0
+here, $1.8M related pay: still the filer CEO</text><rect x="582" y="96" width="86" height="20" rx="10" fill="#D55E00"></rect><text x="625" y="110" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">affiliate</text><text x="678" y="109" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">SVP
+- CEO, Hospital A</text><text x="678" y="125" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">heads
+a subsidiary: OFFICER, not CEO</text><rect x="582" y="136" width="86" height="20" rx="10" fill="#D55E00"></rect><text x="625" y="150" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">affiliate</text><text x="678" y="149" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">SVP
+- CEO, Hospital B</text><text x="678" y="165" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">heads
+a subsidiary: OFFICER, not CEO</text><rect x="582" y="176" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="625" y="190" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="678" y="189" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Chief
+Financial Officer</text><text x="678" y="205" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">a
+function chief: OFFICER</text><line x1="150" y1="355" x2="150" y2="370" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="2,3"></line><rect x="20" y="370" width="340" height="194" rx="7" fill="#FFFFFF" stroke="#BDBDBD"></rect><text x="32" y="392" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Hospital
+A’s Form 990, Part VII</text><rect x="32" y="406" width="86" height="20" rx="10" fill="#5E4FC8"></rect><text x="75" y="420" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer
+CEO</text><text x="128" y="419" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Kim
+Diaz, President, Hospital A</text><text x="128" y="435" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">50
+h/wk, paid here: the filer CEO</text><rect x="32" y="446" width="86" height="20" rx="10" fill="#0072B2"></rect><text x="75" y="460" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">system</text><text x="128" y="459" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Pat
+Lee, Director</text><text x="128" y="475" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">the
+system CEO, 2 h/wk, related pay: DUAL</text><rect x="32" y="486" width="86" height="20" rx="10" fill="#0072B2"></rect><text x="75" y="500" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">system</text><text x="128" y="499" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">System
+CFO, Treasurer</text><text x="128" y="515" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">the
+system CFO: OFFICER</text><rect x="32" y="526" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="75" y="540" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="128" y="539" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Board
+Chair</text><text x="128" y="555" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">BOARD,
+CHAIR</text><line x1="450" y1="355" x2="520" y2="370" stroke="#9A9A9A" stroke-width="1.2" stroke-dasharray="2,3"></line><rect x="380" y="370" width="360" height="114" rx="7" fill="#FFFFFF" stroke="#BDBDBD"></rect><text x="392" y="392" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Hospital
+C’s Form 990: no local head listed</text><rect x="392" y="406" width="86" height="20" rx="10" fill="#5E4FC8"></rect><text x="435" y="420" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer
+CEO</text><text x="488" y="419" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Pat
+Lee, President</text><text x="488" y="435" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">the
+only executive listed: CEO, paid by the system</text><rect x="392" y="446" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="435" y="460" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="488" y="459" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Trustees</text><text x="488" y="475" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">BOARD</text><rect x="20" y="589" width="14" height="14" rx="7" fill="#5E4FC8"></rect><text x="40" y="600" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">filer
+CEO</text><rect x="129" y="589" width="14" height="14" rx="7" fill="#0072B2"></rect><text x="149" y="600" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">system
+executive</text><rect x="287" y="589" width="14" height="14" rx="7" fill="#D55E00"></rect><text x="307" y="600" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">affiliate
+or unit head</text><text x="493" y="600" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#444">Bold
+name = the filing’s CEO (ceo = Y).</text></svg><p>The system controls three hospitals, and each hospital files its own
+return. Pat Lee, the system’s president and CEO, is listed on three
+returns.</p>
 <ul>
 <li>
-<strong>The system’s return.</strong> Pat Lee is the <strong>filer CEO</strong>.
+<strong>The system’s return.</strong> Pat Lee is the <strong>filer
+CEO</strong>.
 <ul>
-<li>The system reports $0 of pay for Pat Lee, with $1.8 million paid by related organizations. The pay sits elsewhere in the system, but the job is running this organization, so Pat Lee is the CEO.</li>
-<li>The hospital heads listed there (“SVP - CEO, Hospital A”) are <strong>affiliates</strong>. Each runs a different organization. On the parent’s return they are senior officers, not co-CEOs.</li>
+<li>The system reports $0 of pay for Pat Lee, with $1.8 million paid by
+related organizations. The pay sits elsewhere in the system, but the job
+is running this organization, so Pat Lee is the CEO.</li>
+<li>The hospital heads listed there (“SVP - CEO, Hospital A”) are
+<strong>affiliates</strong>. Each runs a different organization. On the
+parent’s return they are senior officers, not co-CEOs.</li>
 </ul>
 </li>
 <li>
-<strong>Hospital A’s return.</strong> Kim Diaz, the hospital’s own president, is the <strong>filer CEO</strong>.
+<strong>Hospital A’s return.</strong> Kim Diaz, the hospital’s own
+president, is the <strong>filer CEO</strong>.
 <ul>
-<li>Pat Lee is listed as a director, works two hours a week here and is paid by the system. Pat Lee is a <strong>system</strong> executive with a board seat: DUAL, not CEO. The system’s CFO, listed as treasurer, is a <strong>system</strong> executive too (<code>system_level</code> “officer”).</li>
+<li>Pat Lee is listed as a director, works two hours a week here and is
+paid by the system. Pat Lee is a <strong>system</strong> executive with
+a board seat: DUAL, not CEO. The system’s CFO, listed as treasurer, is a
+<strong>system</strong> executive too (<code>system_level</code>
+“officer”).</li>
 </ul>
 </li>
 <li>
-<strong>Hospital C’s return.</strong> No local head is listed, so the system executive who is listed is the CEO: tagged <strong>filer</strong>, with <code>ceo_paid_by</code> “related”.</li>
+<strong>Hospital C’s return.</strong> No local head is listed, so
+the system executive who is listed is the CEO: tagged
+<strong>filer</strong>, with <code>ceo_paid_by</code> “related”.</li>
 </ul>
 </div>
 <div class="section level2">
 <h2 id="a-federation-of-chapters">A federation of chapters<a class="anchor" aria-label="anchor" href="#a-federation-of-chapters"></a>
 </h2>
-<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 960 520" width="100%" role="img" aria-label="A federation: a chapter's own head is its CEO; a national officer is a system executive, and the filer CEO only when no local head is listed" font-family="Helvetica, Arial, sans-serif"><defs><marker id="ah" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5E4FC8"></path></marker></defs><circle cx="470" cy="70" r="32" fill="#D3CEF5" stroke="#5E4FC8" stroke-width="1.6"></circle><text x="426" y="71" font-size="13" text-anchor="end" font-weight="bold" font-style="normal" fill="#222">National office</text><text x="426" y="88" font-size="11.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#666">charters the chapters</text><line x1="448" y1="96" x2="232" y2="222" stroke="#5E4FC8" stroke-width="1.8" marker-end="url(#ah)"></line><line x1="470" y1="104" x2="470" y2="218" stroke="#5E4FC8" stroke-width="1.8" marker-end="url(#ah)"></line><line x1="492" y1="96" x2="708" y2="222" stroke="#5E4FC8" stroke-width="1.8" marker-end="url(#ah)"></line><circle cx="220" cy="250" r="26" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="220" y="293" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">Chapter 1</text><text x="220" y="309" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#666">paid local staff</text><circle cx="470" cy="250" r="26" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="470" y="293" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">Chapter 2</text><text x="470" y="309" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#666">volunteer-run</text><circle cx="720" cy="250" r="26" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="720" y="293" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">Chapter 3</text><text x="720" y="309" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#666">run by national staff</text><rect x="20" y="318" width="300" height="154" rx="7" fill="#FFFFFF" stroke="#BDBDBD"></rect><text x="32" y="340" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Chapter 1’s Form 990</text><rect x="32" y="354" width="86" height="20" rx="10" fill="#5E4FC8"></rect><text x="75" y="368" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer CEO</text><text x="128" y="367" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Executive Director</text><text x="128" y="383" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">paid, full time: CEO</text><rect x="32" y="394" width="86" height="20" rx="10" fill="#0072B2"></rect><text x="75" y="408" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">system</text><text x="128" y="407" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">National President</text><text x="128" y="423" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">listed as a director: DUAL</text><rect x="32" y="434" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="75" y="448" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="128" y="447" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Chapter Chair</text><text x="128" y="463" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">BOARD, CHAIR</text><rect x="330" y="318" width="290" height="114" rx="7" fill="#FFFFFF" stroke="#BDBDBD"></rect><text x="342" y="340" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Chapter 2’s Form 990-EZ</text><rect x="342" y="354" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="385" y="368" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="438" y="367" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">President</text><text x="438" y="383" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">unpaid, 2 h/wk: BOARD, CHAIR</text><rect x="342" y="394" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="385" y="408" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="438" y="407" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Treasurer</text><text x="438" y="423" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">BOARD, TREASURER</text><text x="475" y="456" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#555">No executive: no CEO.</text><rect x="630" y="318" width="310" height="114" rx="7" fill="#FFFFFF" stroke="#BDBDBD"></rect><text x="642" y="340" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Chapter 3’s Form 990</text><rect x="642" y="354" width="86" height="20" rx="10" fill="#5E4FC8"></rect><text x="685" y="368" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer CEO</text><text x="738" y="367" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Regional Director</text><text x="738" y="383" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">national staff, no local head: CEO</text><rect x="642" y="394" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="685" y="408" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="738" y="407" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Chapter Chair</text><text x="738" y="423" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">BOARD, CHAIR</text><rect x="20" y="494" width="14" height="14" rx="7" fill="#5E4FC8"></rect><text x="40" y="505" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">filer CEO</text><rect x="129" y="494" width="14" height="14" rx="7" fill="#0072B2"></rect><text x="149" y="505" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">system executive</text><rect x="287" y="494" width="14" height="14" rx="7" fill="#D55E00"></rect><text x="307" y="505" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">affiliate or unit head</text><text x="493" y="505" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#444">Bold name = the filing’s CEO (ceo = Y).</text></svg><p>A national office charters local chapters, and each chapter files its own return.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 960 520" width="100%" role="img" aria-label="A federation: a chapter's own head is its CEO; a national officer is a system executive, and the filer CEO only when no local head is listed" font-family="Helvetica, Arial, sans-serif"><defs><marker id="ah" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5E4FC8"></path></marker></defs><circle cx="470" cy="70" r="32" fill="#D3CEF5" stroke="#5E4FC8" stroke-width="1.6"></circle><text x="426" y="71" font-size="13" text-anchor="end" font-weight="bold" font-style="normal" fill="#222">National
+office</text><text x="426" y="88" font-size="11.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#666">charters
+the chapters</text><line x1="448" y1="96" x2="232" y2="222" stroke="#5E4FC8" stroke-width="1.8" marker-end="url(#ah)"></line><line x1="470" y1="104" x2="470" y2="218" stroke="#5E4FC8" stroke-width="1.8" marker-end="url(#ah)"></line><line x1="492" y1="96" x2="708" y2="222" stroke="#5E4FC8" stroke-width="1.8" marker-end="url(#ah)"></line><circle cx="220" cy="250" r="26" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="220" y="293" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">Chapter
+1</text><text x="220" y="309" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#666">paid
+local staff</text><circle cx="470" cy="250" r="26" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="470" y="293" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">Chapter
+2</text><text x="470" y="309" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#666">volunteer-run</text><circle cx="720" cy="250" r="26" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="720" y="293" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">Chapter
+3</text><text x="720" y="309" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#666">run
+by national staff</text><rect x="20" y="318" width="300" height="154" rx="7" fill="#FFFFFF" stroke="#BDBDBD"></rect><text x="32" y="340" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Chapter
+1’s Form 990</text><rect x="32" y="354" width="86" height="20" rx="10" fill="#5E4FC8"></rect><text x="75" y="368" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer
+CEO</text><text x="128" y="367" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Executive
+Director</text><text x="128" y="383" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">paid,
+full time: CEO</text><rect x="32" y="394" width="86" height="20" rx="10" fill="#0072B2"></rect><text x="75" y="408" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">system</text><text x="128" y="407" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">National
+President</text><text x="128" y="423" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">listed
+as a director: DUAL</text><rect x="32" y="434" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="75" y="448" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="128" y="447" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Chapter
+Chair</text><text x="128" y="463" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">BOARD,
+CHAIR</text><rect x="330" y="318" width="290" height="114" rx="7" fill="#FFFFFF" stroke="#BDBDBD"></rect><text x="342" y="340" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Chapter
+2’s Form 990-EZ</text><rect x="342" y="354" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="385" y="368" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="438" y="367" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">President</text><text x="438" y="383" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">unpaid,
+2 h/wk: BOARD, CHAIR</text><rect x="342" y="394" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="385" y="408" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="438" y="407" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Treasurer</text><text x="438" y="423" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">BOARD,
+TREASURER</text><text x="475" y="456" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#555">No
+executive: no CEO.</text><rect x="630" y="318" width="310" height="114" rx="7" fill="#FFFFFF" stroke="#BDBDBD"></rect><text x="642" y="340" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Chapter
+3’s Form 990</text><rect x="642" y="354" width="86" height="20" rx="10" fill="#5E4FC8"></rect><text x="685" y="368" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer
+CEO</text><text x="738" y="367" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Regional
+Director</text><text x="738" y="383" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">national
+staff, no local head: CEO</text><rect x="642" y="394" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="685" y="408" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="738" y="407" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Chapter
+Chair</text><text x="738" y="423" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">BOARD,
+CHAIR</text><rect x="20" y="494" width="14" height="14" rx="7" fill="#5E4FC8"></rect><text x="40" y="505" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">filer
+CEO</text><rect x="129" y="494" width="14" height="14" rx="7" fill="#0072B2"></rect><text x="149" y="505" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">system
+executive</text><rect x="287" y="494" width="14" height="14" rx="7" fill="#D55E00"></rect><text x="307" y="505" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">affiliate
+or unit head</text><text x="493" y="505" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#444">Bold
+name = the filing’s CEO (ceo = Y).</text></svg><p>A national office charters local chapters, and each chapter files its
+own return.</p>
 <ul>
 <li>
-<strong>Chapter 1</strong> has a paid executive director, who is its <strong>filer CEO</strong>. The national president, listed as a director, is a <strong>system</strong> executive.</li>
+<strong>Chapter 1</strong> has a paid executive director, who is its
+<strong>filer CEO</strong>. The national president, listed as a
+director, is a <strong>system</strong> executive.</li>
 <li>
-<strong>Chapter 2</strong> is run by volunteers. Its president is the board chair, and the chapter has no CEO.</li>
+<strong>Chapter 2</strong> is run by volunteers. Its president is
+the board chair, and the chapter has no CEO.</li>
 <li>
-<strong>Chapter 3</strong> has no local head. National staff run it, so the regional director from the national office is its CEO, tagged <strong>filer</strong>, with <code>ceo_paid_by</code> “related” when the national office pays.</li>
+<strong>Chapter 3</strong> has no local head. National staff run it,
+so the regional director from the national office is its CEO, tagged
+<strong>filer</strong>, with <code>ceo_paid_by</code> “related” when the
+national office pays.</li>
 </ul>
-<p>The same rule covers union locals, veterans’ posts and lodges, with one earlier decision added. In a membership organization, the paid secretary, treasurer or business manager who runs it is the CEO, and the elected president is the board chair.</p>
+<p>The same rule covers union locals, veterans’ posts and lodges, with
+one earlier decision added. In a membership organization, the paid
+secretary, treasurer or business manager who runs it is the CEO, and the
+elected president is the board chair.</p>
 </div>
 <div class="section level2">
 <h2 id="sites-inside-one-organization-and-co-leaders">Sites inside one organization, and co-leaders<a class="anchor" aria-label="anchor" href="#sites-inside-one-organization-and-co-leaders"></a>
 </h2>
-<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 960 478" width="100%" role="img" aria-label="Site heads inside one organization are affiliate heads (no separate organization); titled co-executive directors are both CEOs" font-family="Helvetica, Arial, sans-serif"><defs><marker id="ah" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5E4FC8"></path></marker></defs><ellipse cx="215" cy="120" rx="170" ry="78" fill="#F4F2FB" stroke="#5E4FC8" stroke-dasharray="5,4"></ellipse><text x="215" y="30" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">One organization, one Form 990</text><circle cx="120" cy="125" r="22" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="120" y="164" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">North site</text><circle cx="215" cy="125" r="22" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="215" y="164" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">South site</text><circle cx="310" cy="125" r="22" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="310" y="164" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">West site</text><rect x="20" y="230" width="400" height="194" rx="7" fill="#FFFFFF" stroke="#BDBDBD"></rect><text x="32" y="252" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Part VII</text><rect x="32" y="266" width="86" height="20" rx="10" fill="#5E4FC8"></rect><text x="75" y="280" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer CEO</text><text x="128" y="279" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Executive Director</text><text x="128" y="295" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">runs the whole organization: CEO</text><rect x="32" y="306" width="86" height="20" rx="10" fill="#D55E00"></rect><text x="75" y="320" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">affiliate</text><text x="128" y="319" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Executive Director, North site</text><text x="128" y="335" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">a site of this organization: MANAGER</text><rect x="32" y="346" width="86" height="20" rx="10" fill="#D55E00"></rect><text x="75" y="360" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">affiliate</text><text x="128" y="359" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Executive Director, South site</text><text x="128" y="375" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">MANAGER</text><rect x="32" y="386" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="75" y="400" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="128" y="399" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Director of Finance</text><text x="128" y="415" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">MANAGER</text><circle cx="700" cy="115" r="40" fill="#D3CEF5" stroke="#5E4FC8" stroke-width="1.6"></circle><text x="648" y="116" font-size="13" text-anchor="end" font-weight="bold" font-style="normal" fill="#222">Theater company</text><text x="648" y="133" font-size="11.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#666">two leaders share the top job</text><rect x="500" y="230" width="440" height="154" rx="7" fill="#FFFFFF" stroke="#BDBDBD"></rect><text x="512" y="252" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Part VII</text><rect x="512" y="266" width="86" height="20" rx="10" fill="#5E4FC8"></rect><text x="555" y="280" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer CEO</text><text x="608" y="279" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Co-Executive Director</text><text x="608" y="295" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">ceo = Y, ceo_note = co</text><rect x="512" y="306" width="86" height="20" rx="10" fill="#5E4FC8"></rect><text x="555" y="320" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer CEO</text><text x="608" y="319" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Co-Executive Director</text><text x="608" y="335" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">ceo = Y, ceo_note = co</text><rect x="512" y="346" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="555" y="360" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="608" y="359" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Board President</text><text x="608" y="375" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">BOARD, CHAIR</text><rect x="20" y="451" width="14" height="14" rx="7" fill="#5E4FC8"></rect><text x="40" y="462" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">filer CEO</text><rect x="129" y="451" width="14" height="14" rx="7" fill="#0072B2"></rect><text x="149" y="462" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">system executive</text><rect x="287" y="451" width="14" height="14" rx="7" fill="#D55E00"></rect><text x="307" y="462" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">affiliate or unit head</text><text x="493" y="462" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#444">Bold name = the filing’s CEO (ceo = Y).</text></svg><ul>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 960 478" width="100%" role="img" aria-label="Site heads inside one organization are affiliate heads (no separate organization); titled co-executive directors are both CEOs" font-family="Helvetica, Arial, sans-serif"><defs><marker id="ah" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5E4FC8"></path></marker></defs><ellipse cx="215" cy="120" rx="170" ry="78" fill="#F4F2FB" stroke="#5E4FC8" stroke-dasharray="5,4"></ellipse><text x="215" y="30" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">One
+organization, one Form 990</text><circle cx="120" cy="125" r="22" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="120" y="164" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">North
+site</text><circle cx="215" cy="125" r="22" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="215" y="164" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">South
+site</text><circle cx="310" cy="125" r="22" fill="#E4E2DD" stroke="#6B6B6B" stroke-width="1.6"></circle><text x="310" y="164" font-size="13" text-anchor="middle" font-weight="bold" font-style="normal" fill="#222">West
+site</text><rect x="20" y="230" width="400" height="194" rx="7" fill="#FFFFFF" stroke="#BDBDBD"></rect><text x="32" y="252" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Part
+VII</text><rect x="32" y="266" width="86" height="20" rx="10" fill="#5E4FC8"></rect><text x="75" y="280" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer
+CEO</text><text x="128" y="279" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Executive
+Director</text><text x="128" y="295" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">runs
+the whole organization: CEO</text><rect x="32" y="306" width="86" height="20" rx="10" fill="#D55E00"></rect><text x="75" y="320" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">affiliate</text><text x="128" y="319" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Executive
+Director, North site</text><text x="128" y="335" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">a
+site of this organization: MANAGER</text><rect x="32" y="346" width="86" height="20" rx="10" fill="#D55E00"></rect><text x="75" y="360" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">affiliate</text><text x="128" y="359" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Executive
+Director, South site</text><text x="128" y="375" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">MANAGER</text><rect x="32" y="386" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="75" y="400" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="128" y="399" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Director
+of Finance</text><text x="128" y="415" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">MANAGER</text><circle cx="700" cy="115" r="40" fill="#D3CEF5" stroke="#5E4FC8" stroke-width="1.6"></circle><text x="648" y="116" font-size="13" text-anchor="end" font-weight="bold" font-style="normal" fill="#222">Theater
+company</text><text x="648" y="133" font-size="11.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#666">two
+leaders share the top job</text><rect x="500" y="230" width="440" height="154" rx="7" fill="#FFFFFF" stroke="#BDBDBD"></rect><text x="512" y="252" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#444">Part
+VII</text><rect x="512" y="266" width="86" height="20" rx="10" fill="#5E4FC8"></rect><text x="555" y="280" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer
+CEO</text><text x="608" y="279" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Co-Executive
+Director</text><text x="608" y="295" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">ceo
+= Y, ceo_note = co</text><rect x="512" y="306" width="86" height="20" rx="10" fill="#5E4FC8"></rect><text x="555" y="320" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">filer
+CEO</text><text x="608" y="319" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#222">Co-Executive
+Director</text><text x="608" y="335" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">ceo
+= Y, ceo_note = co</text><rect x="512" y="346" width="86" height="20" rx="10" fill="#7A7A7A"></rect><text x="555" y="360" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#FFFFFF">other</text><text x="608" y="359" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">Board
+President</text><text x="608" y="375" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#666">BOARD,
+CHAIR</text><rect x="20" y="451" width="14" height="14" rx="7" fill="#5E4FC8"></rect><text x="40" y="462" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">filer
+CEO</text><rect x="129" y="451" width="14" height="14" rx="7" fill="#0072B2"></rect><text x="149" y="462" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">system
+executive</text><rect x="287" y="451" width="14" height="14" rx="7" fill="#D55E00"></rect><text x="307" y="462" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#222">affiliate
+or unit head</text><text x="493" y="462" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#444">Bold
+name = the filing’s CEO (ceo = Y).</text></svg><ul>
 <li>
-<strong>Sites of one organization.</strong> The executive directors of the North and South sites are <strong>affiliate</strong> heads with no separate organization (<code>separate_org</code> FALSE). They are managers, and the executive director of the whole organization is the CEO. When a site files its own return or appears as a related organization in Schedule R, <code>separate_org</code> is TRUE.</li>
+<strong>Sites of one organization.</strong> The executive directors
+of the North and South sites are <strong>affiliate</strong> heads with
+no separate organization (<code>separate_org</code> FALSE). They are
+managers, and the executive director of the whole organization is the
+CEO. When a site files its own return or appears as a related
+organization in Schedule R, <code>separate_org</code> is TRUE.</li>
 <li>
-<strong>Co-leaders.</strong> Two people titled co-executive director share the top job. Both are filer CEOs (<code>ceo_note = "co"</code>). Titles that say “co-” are the only case where two filer CEOs share an ordinary year.</li>
+<strong>Co-leaders.</strong> Two people titled co-executive director
+share the top job. Both are filer CEOs (<code>ceo_note = "co"</code>).
+Titles that say “co-” are the only case where two filer CEOs share an
+ordinary year.</li>
 </ul>
 </div>
 <div class="section level2">
@@ -194,24 +346,37 @@
 <p>In order:</p>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Does the title name another organization?</strong> Compare a qualified title (“PRESIDENT, PROVIDENCE HOSPITAL”) with the filer’s own name and with the related organizations its Schedule R lists.
+<strong>Does the title name another organization?</strong> Compare a
+qualified title (“PRESIDENT, PROVIDENCE HOSPITAL”) with the filer’s own
+name and with the related organizations its Schedule R lists.
 <ul>
-<li>If it names the filer, the person is the <strong>filer</strong>.</li>
-<li>If it names a related organization, or a site of the filer, an <strong>affiliate</strong>.</li>
+<li>If it names the filer, the person is the
+<strong>filer</strong>.</li>
+<li>If it names a related organization, or a site of the filer, an
+<strong>affiliate</strong>.</li>
 </ul>
 </li>
 <li>
-<strong>Is this a parent’s return?</strong> A parent lists its subsidiaries in Schedule R as organizations it controls. Its CEO may show little or no pay from the filer and large pay from related organizations. That person is the <strong>filer CEO</strong>.</li>
+<strong>Is this a parent’s return?</strong> A parent lists its
+subsidiaries in Schedule R as organizations it controls. Its CEO may
+show little or no pay from the filer and large pay from related
+organizations. That person is the <strong>filer CEO</strong>.</li>
 <li>
-<strong>Is this a subsidiary’s or chapter’s return?</strong> Its own full-time head is the <strong>filer CEO</strong>. Parent executives who work a few hours here, paid by a related organization, are <strong>system</strong> executives, at any level.</li>
+<strong>Is this a subsidiary’s or chapter’s return?</strong> Its own
+full-time head is the <strong>filer CEO</strong>. Parent executives who
+work a few hours here, paid by a related organization, are
+<strong>system</strong> executives, at any level.</li>
 <li>
-<strong>Is no local head listed?</strong> Then the system executive who is listed is the CEO, tagged <strong>filer</strong>.</li>
+<strong>Is no local head listed?</strong> Then the system executive
+who is listed is the CEO, tagged <strong>filer</strong>.</li>
 </ol>
 </div>
 <div class="section level2">
 <h2 id="what-the-data-show">What the data show<a class="anchor" aria-label="anchor" href="#what-the-data-show"></a>
 </h2>
-<p>The definitions answer a measured problem. In the refinement lab’s labeled panel (360 organizations, 2010-2024), filings in networks are where the CEO pick goes wrong most:</p>
+<p>The definitions answer a measured problem. In the refinement lab’s
+labeled panel (360 organizations, 2010-2024), filings in networks are
+where the CEO pick goes wrong most:</p>
 <table class="table">
 <thead><tr class="header">
 <th>Filing</th>
@@ -232,24 +397,63 @@
 </tr>
 </tbody>
 </table>
-<p>Before the tags existed, two kinds of error accounted for most of the loss in these filings: - <strong>Extras:</strong> an affiliate head named as a second CEO, such as a hospital CEO on the system’s return. - <strong>Swaps:</strong> a system executive named instead of the local head.</p>
-<p>The signals that separate the cases come from the return itself: - the Schedule R list of related organizations, and whether the filer controls them; - pay and hours from related organizations; - the Part VII officer box; - full-time hours.</p>
-<p>Pay from related organizations does not, on its own, tell the system CEO from the local head: in a health system nearly every executive is paid partly by the system.</p>
+<p>Before the tags existed, two kinds of error accounted for most of the
+loss in these filings: - <strong>Extras:</strong> an affiliate head
+named as a second CEO, such as a hospital CEO on the system’s return. -
+<strong>Swaps:</strong> a system executive named instead of the local
+head.</p>
+<p>The signals that separate the cases come from the return itself: -
+the Schedule R list of related organizations, and whether the filer
+controls them; - pay and hours from related organizations; - the Part
+VII officer box; - full-time hours.</p>
+<p>Pay from related organizations does not, on its own, tell the system
+CEO from the local head: in a health system nearly every executive is
+paid partly by the system.</p>
 </div>
 <div class="section level2">
 <h2 id="status">Status<a class="anchor" aria-label="anchor" href="#status"></a>
 </h2>
 <ul>
 <li>
-<strong>Relabeled.</strong> Every executive in the lab’s network organizations has been relabeled under these definitions: 132 organizations and 1,653 filings. Two independent labelers agreed on the CEO mark for 98.9% of 6,502 rows, and an adjudicator settled the rows they disagreed on.</li>
+<strong>Relabeled.</strong> Every executive in the lab’s network
+organizations has been relabeled under these definitions: 132
+organizations and 1,653 filings. Two independent labelers agreed on the
+CEO mark for 98.9% of 6,502 rows, and an adjudicator settled the rows
+they disagreed on.</li>
 <li>
-<strong>Rule 2 is in step 09.</strong> When a filing has no CEO, and its president, CEO or executive director is paid $100,000 or more by related organizations, that person is the CEO (<code>role.ceo</code> “parent”, <code>org.leadership</code> “parent”, medium confidence). This covers holding companies, foundations and residences run by a parent’s executive. On the network labels, 71 of the 74 CEOs this path names are right.</li>
+<strong>Rule 2 is in step 09.</strong> When a filing has no CEO, and
+its president, CEO or executive director is paid $100,000 or more by
+related organizations, that person is the CEO (<code>role.ceo</code>
+“parent”, <code>org.leadership</code> “parent”, medium confidence). This
+covers holding companies, foundations and residences run by a parent’s
+executive. On the network labels, 71 of the 74 CEOs this path names are
+right.</li>
 <li>
-<strong>A CEO ranker re-picks the low band.</strong> <code><a href="../reference/ceo_rerank.html">ceo_rerank()</a></code> runs after <code><a href="../reference/ceo_panel_continuity.html">ceo_panel_continuity()</a></code> and re-picks the CEO in filings step 09 rates low. On the lab’s development filings, it lifts those filings from 68% to 83% right, and on the locked holdout, all filings from 89.8% to 92.9% (F-060).</li>
+<strong>A CEO ranker re-picks the low band.</strong>
+<code><a href="../reference/ceo_rerank.html">ceo_rerank()</a></code> runs after <code><a href="../reference/ceo_panel_continuity.html">ceo_panel_continuity()</a></code>
+and re-picks the CEO in filings step 09 rates low. By default (swap
+mode) it changes who the CEO is but not how many there are. It adds a
+CEO where step 09 named none only at a high score.
+<ul>
 <li>
-<strong>Linking people across a network helps a little.</strong> Matching people by name across Schedule R related organizations adds 1.9 points in the low band (F-060). The package does not read other organizations’ rosters, so the link is not in the shipped ranker.</li>
+<strong>Swap mode:</strong> on the earlier hand-labeled sets (876
+filings), right on 88.6% of filings, against 87.2% for the October 2026
+panel (F-062).</li>
 <li>
-<strong>The network tag is not yet in step 09.</strong> The <a href="performance.html">Performance</a> article reports how well step 09 does.</li>
+<strong>Replace mode</strong> (<code>mode = "replace"</code>): on
+the lab’s development filings, it lifts the low band from 68% to 83%
+right, and the locked holdout from 89.8% to 92.9% (F-060). On the
+earlier sets, it names part-time officers CEO and loses 5.7 points.</li>
+</ul>
+</li>
+<li>
+<strong>Linking people across a network helps a little.</strong>
+Matching people by name across Schedule R related organizations adds 1.9
+points in the low band (F-060). The package does not read other
+organizations’ rosters, so the link is not in the shipped ranker.</li>
+<li>
+<strong>The network tag is not yet in step 09.</strong> The <a href="performance.html">Performance</a> article reports how well step 09
+does.</li>
 </ul>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

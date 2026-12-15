@@ -186,9 +186,14 @@ partly by the system.
   network labels, 71 of the 74 CEOs this path names are right.
 - **A CEO ranker re-picks the low band.** `ceo_rerank()` runs after
   `ceo_panel_continuity()` and re-picks the CEO in filings step 09 rates
-  low. On the lab's development filings, it lifts those filings from 68% to
-  83% right, and on the locked holdout, all filings from 89.8% to 92.9%
-  (F-060).
+  low. By default (swap mode) it changes who the CEO is but not how many
+  there are. It adds a CEO where step 09 named none only at a high score.
+  - **Swap mode:** on the earlier hand-labeled sets (876 filings), right
+    on 88.6% of filings, against 87.2% for the October 2026 panel (F-062).
+  - **Replace mode** (`mode = "replace"`): on the lab's development
+    filings, it lifts the low band from 68% to 83% right, and the locked
+    holdout from 89.8% to 92.9% (F-060). On the earlier sets, it names
+    part-time officers CEO and loses 5.7 points.
 - **Linking people across a network helps a little.** Matching people by
   name across Schedule R related organizations adds 1.9 points in the low
   band (F-060). The package does not read other organizations' rosters, so
