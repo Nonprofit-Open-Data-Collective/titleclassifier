@@ -108,15 +108,16 @@ if (identical(STAGE, "fetch")) {
   }))
   sr[, `:=`(taxyr = as.character(TAX_YEAR), rel = gsub("\\D", "", SR_02_RLTD_ORG_EIN), e9 = gsub("\\D", "", ORG_EIN))]
   ties <- unique(rbind(sr[, .(e9, taxyr)], sr[, .(e9 = rel, taxyr)]))[, tie := 1]
-  post <- function(d, rerank = TRUE, mode = "replace") {
+  post <- function(d, rerank = TRUE, mode = "replace", t_keep = 0) {
     d <- copy(d)
     d[ppl, on = c("OBJECTID", "TABLE_ID"), EMP_ID := i.EMP_ID]; d[is.na(EMP_ID), EMP_ID := person.id]
     d <- ceo_panel_continuity(as.data.frame(d), person = "EMP_ID")
-    as.data.table(if (rerank) ceo_rerank(d, person = "EMP_ID", mode = mode) else d)
+    as.data.table(if (rerank) ceo_rerank(d, person = "EMP_ID", mode = mode, t_keep = t_keep) else d)
   }
   new <- post(cls)
   new09 <- post(cls, rerank = FALSE)
   newsw <- post(cls, mode = "swap")
+  newsd <- post(cls, mode = "swap", t_keep = 0.9)   # swap that may drop step 09's second CEO (F-063)
   cls[, e9 := gsub("\\D", "", ein)][ties, on = c("e9", "taxyr" = "taxyr"), tie := i.tie]
   cls[, network.x := fifelse(is.na(tie), 0, 1)][, c("e9", "tie") := NULL]
   rcols <- grep("^(role\\.|org\\.|diag\\.)", names(cls), value = TRUE)
@@ -126,6 +127,7 @@ if (identical(STAGE, "fetch")) {
           role.primary, role.final, role.board, role.ceo, org.ceo.confidence, org.ceo.review, ceo.rank.score)] }
   write_parquet(keep(new), file.path(OUT, "new.parquet")); write_parquet(keep(new09), file.path(OUT, "new-no-ranker.parquet"))
   write_parquet(keep(newsr), file.path(OUT, "new-sr.parquet")); write_parquet(keep(newsw), file.path(OUT, "new-swap.parquet"))
+  write_parquet(keep(newsd), file.path(OUT, "new-swap-drop.parquet"))
   cat(sprintf("network.x = 1 for %.0f%% of filings; re-ranked filings: %d / %d (%.1f min)\n",
               100 * cls[, network.x[1], by = OBJECTID][, mean(V1)],
               new[grepl("re-ranked", org.ceo.review), uniqueN(OBJECTID)], newsr[grepl("re-ranked", org.ceo.review), uniqueN(OBJECTID)],
@@ -139,6 +141,8 @@ if (identical(STAGE, "fetch")) {
                new = as.data.table(read_parquet(file.path(OUT, "new.parquet"))),
                `new + SR` = as.data.table(read_parquet(file.path(OUT, "new-sr.parquet"))),
                `new, swap` = as.data.table(read_parquet(file.path(OUT, "new-swap.parquet"))))
+  if (file.exists(file.path(OUT, "new-swap-drop.parquet")))
+    runs$`new, swap + drop` <- as.data.table(read_parquet(file.path(OUT, "new-swap-drop.parquet")))
   orgs <- fread(file.path(OUT, "orgs.csv"))
   # labels: consensus rows of both sets (as scored by 26-ceo-score.R)
   G <- rbindlist(lapply(c("ceo-sample", "ceo-holdout"), function(s) {

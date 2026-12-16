@@ -16,6 +16,8 @@
 # thresholds. Rows: step 09, replace (router), swap at t_add 0.8, and swap at
 # other t_add values for reference.
 #
+# Also scores swap that may drop step 09's second CEO (t_keep, F-063).
+#
 # Writes panel-results/eval-ceo-ranker-oof-swap.csv (the Performance article
 # reads it when present).
 
@@ -65,11 +67,11 @@ low <- fl[band == "low", OBJECTID]
 rep <- rbindlist(lapply(1:5, function(k) { th <- tune(K[fold != k & band == "low"]); lab_decide(K[fold == k], "s", th[1], th[2]) }))
 
 # ---- swap mode --------------------------------------------------------------------------
-swap_decide <- function(d, t_add) {
+swap_decide <- function(d, t_add, t_keep = 0) {
   d <- d[, .(OBJECTID, person.id, l, s, s9 = s9 %in% TRUE)]
   d[, r := frank(-s, ties.method = "first"), by = OBJECTID]
   d[, n9 := sum(s9), by = OBJECTID]
-  d[, pick := (n9 > 0 & r <= n9) | (n9 == 0 & r == 1 & s >= t_add)]
+  d[, pick := (n9 > 0 & (r == 1 | (r <= n9 & s >= t_keep))) | (n9 == 0 & r == 1 & s >= t_add)]
   d[, .(OBJECTID, person.id, l, s, r, pick)]
 }
 route <- function(dl) rbind(dl[OBJECTID %in% low], d9[!OBJECTID %in% low], fill = TRUE)
@@ -78,6 +80,8 @@ sc <- function(d, model) { e <- lab_err(d)[fl, on = "OBJECTID"]
 
 res <- rbind(sc(d9, "step 09"), sc(route(rep), "replace"), sc(route(swap_decide(K, 0.8)), "swap (t_add 0.8, shipped)"))
 for (ta in c(0.5, 0.6, 0.7, 0.9, 1.01)) res <- rbind(res, sc(route(swap_decide(K, ta)), sprintf("swap (t_add %s)", ta)))
+# swap that may drop step 09's second and later CEOs (t_keep; F-063)
+for (tk in c(0.3, 0.5, 0.7, 0.9, 1.01)) res <- rbind(res, sc(route(swap_decide(K, 0.8, tk)), sprintf("swap + drop (t_keep %s)", tk)))
 setcolorder(res, c("model", "band"))
 cat("\n== out of fold, development filings (rounds 0+1) ==\n"); print(res[band %in% c("low", "all")])
 
@@ -85,7 +89,8 @@ cat("\n== out of fold, development filings (rounds 0+1) ==\n"); print(res[band %
 ok <- function(d) lab_err(d)[, .(OBJECTID, ok = err %in% c("right", "right_none"))]
 P <- Reduce(function(a, b) merge(a, b, by = "OBJECTID"),
             list(ok(d9)[OBJECTID %in% low][, .(OBJECTID, s9 = ok)], ok(rep)[OBJECTID %in% low][, .(OBJECTID, rp = ok)],
-                 ok(swap_decide(K, 0.8))[OBJECTID %in% low][, .(OBJECTID, sw = ok)]))
+                 ok(swap_decide(K, 0.8))[OBJECTID %in% low][, .(OBJECTID, sw = ok)],
+                 ok(swap_decide(K, 0.8, 0.9))[OBJECTID %in% low][, .(OBJECTID, sd = ok)]))
 P <- merge(P, unique(r[, .(OBJECTID = object.id, ein)])[!duplicated(OBJECTID)], by = "OBJECTID", all.x = TRUE)
 set.seed(2026)
 orgs <- split(seq_len(nrow(P)), P$ein)
@@ -94,6 +99,8 @@ boot <- function(a, b) { v <- replicate(2000, { i <- unlist(orgs[sample(length(o
   round(c(diff = 100 * mean(P[[a]] - P[[b]]), lo = unname(quantile(v, 0.025)), hi = unname(quantile(v, 0.975))), 1) }
 cat("\nlow band, swap - step 09:", boot("sw", "s9"), "\nlow band, swap - replace:", boot("sw", "rp"), "\n")
 cat("swap fixes vs step 09:", P[sw & !s9, .N], " breaks:", P[!sw & s9, .N], "\n")
+cat("low band, swap + drop (t_keep 0.9) - swap:", boot("sd", "sw"), "\nlow band, swap + drop (t_keep 0.9) - replace:", boot("sd", "rp"), "\n")
+cat("swap + drop fixes vs swap:", P[sd & !sw, .N], " breaks:", P[!sd & sw, .N], "\n")
 
 fwrite(res, file.path(LAB, "SWAP-OOF.csv"))
 fwrite(res, "data-raw/partvii-validation/panel-results/eval-ceo-ranker-oof-swap.csv")

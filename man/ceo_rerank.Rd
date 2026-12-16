@@ -11,7 +11,8 @@ ceo_rerank(
   year = "taxyr",
   bands = "low",
   mode = c("swap", "replace"),
-  t_add = 0.8
+  t_add = 0.8,
+  t_keep = 0
 )
 }
 \arguments{
@@ -30,6 +31,10 @@ ceo_rerank(
 \item{t_add}{in swap mode, the score the top person needs to be named CEO
 in a filing where step 09 named no one. Use a value above 1 to never
 add a CEO.}
+
+\item{t_keep}{in swap mode, where step 09 named two or more CEOs, the
+score the ranker's second and later picks need to stay CEO; the top
+pick always stays. The default 0 keeps them all (no CEO is dropped).}
 }
 \value{
 \code{x} with the changes above and one column added: \code{ceo.rank.score},
@@ -59,8 +64,10 @@ filings), replace mode names CEOs in filings labeled as having none
 October 2026 panel's labels, a significant loss. Swap mode is 1.4 points
 above them (95\% interval -0.8 to 3.6).
 \item On the refinement lab's development filings (out of fold, F-060),
-replace mode lifts the low band from 68\% to 83\% right. Swap mode has not
-been scored there.
+replace mode lifts the low band from 68\% to 83\% right; swap mode reaches
+74.5\%, and 80.5\% when \code{t_keep} lets it drop step 09's second CEO (F-063).
+That drop costs 1.7 points on the earlier sets, which label real pairs
+of CEOs (multi-CEO systems), so it is not the default.
 }
 
 Swap is the default because its errors are bounded: it never names a CEO

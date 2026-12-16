@@ -215,9 +215,10 @@ ceo_rank_features <- function( x, person = "EMP_ID", org = "ein", year = "taxyr"
 #'   October 2026 panel's labels, a significant loss. Swap mode is 1.4 points
 #'   above them (95% interval -0.8 to 3.6).
 #' - On the refinement lab's development filings (out of fold, F-060),
-#'   replace mode lifts the low band from 68% to 83% right. Swap mode has not
-#'   yet been scored there (`data-raw/partvii-validation/63-swap-oof.R` does
-#'   so on the machine that holds the lab panel).
+#'   replace mode lifts the low band from 68% to 83% right; swap mode reaches
+#'   74.5%, and 80.5% when `t_keep` lets it drop step 09's second CEO (F-063).
+#'   That drop costs 1.7 points on the earlier sets, which label real pairs
+#'   of CEOs (multi-CEO systems), so it is not the default.
 #'
 #' Swap is the default because its errors are bounded: it never names a CEO
 #' in a filing step 09 left without one unless the score is high. In either
@@ -249,8 +250,11 @@ ceo_rank_features <- function( x, person = "EMP_ID", org = "ein", year = "taxyr"
 #' @param t_add in swap mode, the score the top person needs to be named CEO
 #'   in a filing where step 09 named no one. Use a value above 1 to never
 #'   add a CEO.
+#' @param t_keep in swap mode, where step 09 named two or more CEOs, the
+#'   score the ranker's second and later picks need to stay CEO; the top
+#'   pick always stays. The default 0 keeps them all (no CEO is dropped).
 ceo_rerank <- function( x, person = "EMP_ID", org = "ein", year = "taxyr", bands = "low",
-                        mode = c( "swap", "replace" ), t_add = 0.8 )
+                        mode = c( "swap", "replace" ), t_add = 0.8, t_keep = 0 )
 {
   mode <- match.arg( mode )
   m <- .ceo_ranker()
@@ -268,7 +272,7 @@ ceo_rerank <- function( x, person = "EMP_ID", org = "ein", year = "taxyr", bands
   if( mode == "replace" ) k[ , pick := ( rk == 1 & s >= m$t1 ) | ( rk == 2 & s >= m$t2 ) ] else
   {
     k[ , n9 := sum( s9 %in% TRUE ), by = object.id ]
-    k[ , pick := ( n9 > 0 & rk <= n9 ) | ( n9 == 0 & rk == 1 & s >= t_add ) ]
+    k[ , pick := ( n9 > 0 & ( rk == 1 | ( rk <= n9 & s >= t_keep ) ) ) | ( n9 == 0 & rk == 1 & s >= t_add ) ]
     k[ , n9 := NULL ]
   }
   k[ , changed := any( pick != s9 ), by = object.id ]
