@@ -1493,9 +1493,97 @@ one). The cost is in the last column: filings the labels call board-run,
 where a CEO is named, rise from 50 to 72 in the low band. The lab weighs
 these lightly (0.1, against 5 for a swap). The low band stays below the
 96% target, so its filings still go to review.</p>
-<p>Swap mode has not yet been scored on these filings;
-<code>63-swap-oof.R</code> does so on the machine that holds the lab
-panel.</p>
+<p>Swap mode on the same filings and folds (<code>63-swap-oof.R</code>;
+its one threshold is fixed at the shipped 0.8, so nothing is tuned):</p>
+<table style="width:100%;" class="table">
+<colgroup>
+<col width="14%">
+<col width="18%">
+<col width="9%">
+<col width="7%">
+<col width="7%">
+<col width="8%">
+<col width="8%">
+<col width="25%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Band</th>
+<th align="right">Mode</th>
+<th align="right">Filings</th>
+<th align="right">Right</th>
+<th align="right">Swaps</th>
+<th align="right">Misses</th>
+<th align="right">Extras</th>
+<th align="right">CEO named, board-run</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Low</td>
+<td align="right">Step 09</td>
+<td align="right">1,233</td>
+<td align="right">68.0%</td>
+<td align="right">121</td>
+<td align="right">133</td>
+<td align="right">91</td>
+<td align="right">50</td>
+</tr>
+<tr class="even">
+<td align="left">Low</td>
+<td align="right">Replace</td>
+<td align="right">1,233</td>
+<td align="right">83.1%</td>
+<td align="right">99</td>
+<td align="right">36</td>
+<td align="right">1</td>
+<td align="right">72</td>
+</tr>
+<tr class="odd">
+<td align="left">Low</td>
+<td align="right">Swap (default)</td>
+<td align="right">1,233</td>
+<td align="right">74.5%</td>
+<td align="right">76</td>
+<td align="right">91</td>
+<td align="right">97</td>
+<td align="right">51</td>
+</tr>
+<tr class="even">
+<td align="left">All filings</td>
+<td align="right">Step 09</td>
+<td align="right">3,737</td>
+<td align="right">86.7%</td>
+<td align="right">148</td>
+<td align="right">205</td>
+<td align="right">91</td>
+<td align="right">53</td>
+</tr>
+<tr class="odd">
+<td align="left">All filings</td>
+<td align="right">Replace</td>
+<td align="right">3,737</td>
+<td align="right">91.7%</td>
+<td align="right">126</td>
+<td align="right">108</td>
+<td align="right">1</td>
+<td align="right">75</td>
+</tr>
+<tr class="even">
+<td align="left">All filings</td>
+<td align="right">Swap (default)</td>
+<td align="right">3,737</td>
+<td align="right">88.8%</td>
+<td align="right">103</td>
+<td align="right">163</td>
+<td align="right">97</td>
+<td align="right">54</td>
+</tr>
+</tbody>
+</table>
+<p>On these filings swap mode gains less than replace mode: the low band
+is 74.5% right against 83.1% (step 09: 68.0%). Swap mode cannot remove
+step 09’s extra CEOs or name one where step 09 named none unless the
+has-CEO chance reaches 0.8, so most misses and extras stay. It makes
+fewer swaps than replace mode.</p>
 <p>On the locked holdout (the same 40 organizations as above, scored
 once, with the network labels):</p>
 <table style="width:100%;" class="table">

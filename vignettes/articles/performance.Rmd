@@ -474,6 +474,12 @@ cat("Swap mode on the same filings and folds (`63-swap-oof.R`; its one",
 print(kt(data.frame(Band = c(low = "Low", all = "All filings")[so$band], Mode = so$model, Filings = big(so$filings),
                     Right = pct(so$right), Swaps = so$swap, Misses = so$miss, Extras = so$extra,
                     `CEO named, board-run` = so$board_run, check.names = FALSE)))
+lw <- function(m) so$right[so$band == "low" & so$model == m]
+cat("\nOn these filings swap mode gains less than replace mode: the low band is",
+    pct(lw("Swap (default)")), "right against", pct(lw("Replace")), "(step 09:", paste0(pct(lw("Step 09")), ")."),
+    "Swap mode cannot remove step 09's extra CEOs or name one where step 09 named none",
+    "unless the has-CEO chance reaches 0.8, so most misses and extras stay.",
+    "It makes fewer swaps than replace mode.\n")
 ```
 
 ```{r, eval = !sw_file, results = "asis"}
