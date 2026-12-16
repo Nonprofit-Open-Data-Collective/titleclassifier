@@ -102,5 +102,20 @@ cat("swap fixes vs step 09:", P[sw & !s9, .N], " breaks:", P[!sw & s9, .N], "\n"
 cat("low band, swap + drop (t_keep 0.9) - swap:", boot("sd", "sw"), "\nlow band, swap + drop (t_keep 0.9) - replace:", boot("sd", "rp"), "\n")
 cat("swap + drop fixes vs swap:", P[sd & !sw, .N], " breaks:", P[!sd & sw, .N], "\n")
 
+
+# ---- exact-set scoring (F-063) --------------------------------------------------------
+# lab_err counts a filing right when the pick is one of the labeled CEOs and no one
+# else is named, so naming one of two labeled CEOs (a changeover year) is right and
+# dropping a labeled second CEO is never penalized. The older label sets
+# (26-ceo-score.R) need the exact set. Here: right = the named set equals the labeled set.
+exact <- function(d, model) { e <- d[, .(ok = all(pick == l), n_lab = sum(l)), by = OBJECTID][fl, on = "OBJECTID"]
+  rbind(e[, .(filings = .N, right_exact = round(100 * mean(ok), 1)), by = band], e[, .(band = "all", filings = .N, right_exact = round(100 * mean(ok), 1))],
+        e[n_lab >= 2, .(band = "labeled 2+ CEOs", filings = .N, right_exact = round(100 * mean(ok), 1))])[, model := model][] }
+ex <- rbind(exact(d9, "step 09"), exact(route(rep), "replace"), exact(route(swap_decide(K, 0.8)), "swap (t_add 0.8, shipped)"),
+            exact(route(swap_decide(K, 0.8, 0.9)), "swap + drop (t_keep 0.9)"))
+cat("\n== exact-set scoring ==\n"); print(dcast(ex, band + filings ~ model, value.var = "right_exact"))
+P2 <- merge(swap_decide(K, 0.8)[, .(sw = all(pick == l)), by = OBJECTID], swap_decide(K, 0.8, 0.9)[, .(sd = all(pick == l)), by = OBJECTID], by = "OBJECTID")[OBJECTID %in% low]
+cat("exact, low band: swap + drop fixes vs swap:", P2[sd & !sw, .N], " breaks:", P2[!sd & sw, .N], "\n")
+fwrite(ex, "data-raw/partvii-validation/panel-results/eval-ceo-ranker-oof-swap-exact.csv")
 fwrite(res, file.path(LAB, "SWAP-OOF.csv"))
 fwrite(res, "data-raw/partvii-validation/panel-results/eval-ceo-ranker-oof-swap.csv")

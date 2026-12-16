@@ -34,7 +34,8 @@ add a CEO.}
 
 \item{t_keep}{in swap mode, where step 09 named two or more CEOs, the
 score the ranker's second and later picks need to stay CEO; the top
-pick always stays. The default 0 keeps them all (no CEO is dropped).}
+pick always stays. The default 0 keeps them all (no CEO is dropped);
+dropping lost on both label sets (F-063).}
 }
 \value{
 \code{x} with the changes above and one column added: \code{ceo.rank.score},
@@ -65,9 +66,11 @@ October 2026 panel's labels, a significant loss. Swap mode is 1.4 points
 above them (95\% interval -0.8 to 3.6).
 \item On the refinement lab's development filings (out of fold, F-060),
 replace mode lifts the low band from 68\% to 83\% right; swap mode reaches
-74.5\%, and 80.5\% when \code{t_keep} lets it drop step 09's second CEO (F-063).
-That drop costs 1.7 points on the earlier sets, which label real pairs
-of CEOs (multi-CEO systems), so it is not the default.
+74.5\%. These shares count a filing right when one of two labeled CEOs
+is named. Scored on the exact set of CEOs, as on the earlier sets, the
+low band is 63.1\% (step 09), 69.3\% (swap) and 70.3\% (replace) (F-063).
+Dropping step 09's second CEO (\code{t_keep}) loses on both label sets: most
+such filings are changeover years with two real CEOs.
 }
 
 Swap is the default because its errors are bounded: it never names a CEO

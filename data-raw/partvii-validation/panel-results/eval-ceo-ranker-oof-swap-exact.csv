@@ -1,0 +1,21 @@
+band,filings,right_exact,model
+high,817,98.7,step 09
+medium,1687,93.7,step 09
+low,1233,63.1,step 09
+all,3737,84.7,step 09
+labeled 2+ CEOs,188,45.2,step 09
+high,817,98.7,replace
+medium,1687,93.7,replace
+low,1233,70.3,replace
+all,3737,87,replace
+labeled 2+ CEOs,188,2.7,replace
+high,817,98.7,"swap (t_add 0.8, shipped)"
+medium,1687,93.7,"swap (t_add 0.8, shipped)"
+low,1233,69.3,"swap (t_add 0.8, shipped)"
+all,3737,86.7,"swap (t_add 0.8, shipped)"
+labeled 2+ CEOs,188,46.3,"swap (t_add 0.8, shipped)"
+high,817,98.7,swap + drop (t_keep 0.9)
+medium,1687,93.7,swap + drop (t_keep 0.9)
+low,1233,67.4,swap + drop (t_keep 0.9)
+all,3737,86.1,swap + drop (t_keep 0.9)
+labeled 2+ CEOs,188,0.5,swap + drop (t_keep 0.9)

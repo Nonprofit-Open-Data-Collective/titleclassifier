@@ -1,0 +1,38 @@
+set,org_id,year,stratum
+ceo-holdout,H036,2021,ministry
+ceo-sample,O023,2019,control charity
+ceo-sample,O023,2023,control charity
+ceo-sample,O025,2023,control charity
+ceo-sample,O028,2020,control charity
+ceo-sample,O028,2021,control charity
+ceo-sample,O044,2022,fire department
+ceo-sample,O064,2020,ministry
+ceo-sample,O064,2023,ministry
+ceo-sample,O065,2020,ministry
+ceo-sample,O065,2023,ministry
+ceo-sample,O068,2019,ministry
+ceo-sample,O068,2020,ministry
+ceo-sample,O068,2021,ministry
+ceo-sample,O068,2022,ministry
+ceo-sample,O071,2019,multi-CEO system
+ceo-sample,O072,2020,multi-CEO system
+ceo-sample,O072,2021,multi-CEO system
+ceo-sample,O072,2022,multi-CEO system
+ceo-sample,O073,2019,multi-CEO system
+ceo-sample,O074,2019,multi-CEO system
+ceo-sample,O074,2022,multi-CEO system
+ceo-sample,O075,2019,multi-CEO system
+ceo-sample,O075,2021,multi-CEO system
+ceo-sample,O075,2023,multi-CEO system
+ceo-sample,O076,2022,multi-CEO system
+ceo-sample,O078,2021,multi-CEO system
+ceo-sample,O079,2019,multi-CEO system
+ceo-sample,O080,2023,multi-CEO system
+ceo-sample,O082,2023,museum
+ceo-sample,O095,2023,orchestra
+ceo-sample,O102,2020,trade association
+ceo-sample,O102,2021,trade association
+ceo-sample,O107,2021,trade association
+ceo-sample,O128,2019,university
+ceo-sample,O128,2020,university
+ceo-sample,O143,2019,veterinary association

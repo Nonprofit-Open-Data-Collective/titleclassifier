@@ -1584,6 +1584,53 @@ is 74.5% right against 83.1% (step 09: 68.0%). Swap mode cannot remove
 step 09’s extra CEOs or name one where step 09 named none unless the
 has-CEO chance reaches 0.8, so most misses and extras stay. It makes
 fewer swaps than replace mode.</p>
+<p>These shares follow the lab’s scoring, which counts a filing right
+when the pick is one of the labeled CEOs. In a changeover year, with two
+labeled CEOs, naming one counts as right. Scored on the exact set of
+CEOs, as the earlier sets are, the gap between the modes nearly closes
+(F-063):</p>
+<table class="table">
+<colgroup>
+<col width="44%">
+<col width="8%">
+<col width="11%">
+<col width="11%">
+<col width="22%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Filings</th>
+<th align="right">N</th>
+<th align="right">Step 09</th>
+<th align="right">Replace</th>
+<th align="right">Swap (default)</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Low band</td>
+<td align="right">1,233</td>
+<td align="right">63.1%</td>
+<td align="right">70.3%</td>
+<td align="right">69.3%</td>
+</tr>
+<tr class="even">
+<td align="left">All filings</td>
+<td align="right">3,737</td>
+<td align="right">84.7%</td>
+<td align="right">87.0%</td>
+<td align="right">86.7%</td>
+</tr>
+<tr class="odd">
+<td align="left">Labeled with two or more CEOs</td>
+<td align="right">188</td>
+<td align="right">45.2%</td>
+<td align="right">2.7%</td>
+<td align="right">46.3%</td>
+</tr>
+</tbody>
+</table>
+<p>Replace mode names a single CEO in almost every changeover year; swap
+mode keeps step 09’s two. Letting swap mode drop the second CEO
+(<code>t_keep</code>) lost on both label sets.</p>
 <p>On the locked holdout (the same 40 organizations as above, scored
 once, with the network labels):</p>
 <table style="width:100%;" class="table">

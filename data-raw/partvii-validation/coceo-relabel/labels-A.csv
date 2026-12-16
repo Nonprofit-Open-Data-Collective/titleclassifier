@@ -1,0 +1,38 @@
+org_id,year,ceo_rows,ceo_note,confidence,note
+H036,2021,H036-2021-01,,medium,"Titled CEO outranks the Executive Dir. (both founders, 40 h); not an arts co-CEO case, so one Y per filing."
+O023,2019,O023-2019-01;O023-2019-02,outgoing,high,Rule 9 transition: past executive director and current executive director both paid full time in the same year.
+O023,2023,O023-2023-01;O023-2023-02,outgoing,high,Rule 9 transition: Lowery (small residual pay) hands over to Tripp as executive director.
+O025,2023,O025-2023-01,,medium,"Rodriguez-Rath is the full-year CEO; Casey's ""cfo/ceo"" is a CFO line (a separate CFO is also listed) and Executive Director BHS is a unit head."
+O028,2020,O028-2020-01;O028-2020-04,outgoing,low,"Rule 9 transition: filing lists Sichel as CEO through 7/9/21 and Husby from 7/9/21; changeover may fall in this fiscal year."
+O028,2021,O028-2021-01;O028-2021-04,outgoing,medium,Rule 9 transition: Sichel CEO thru 7/9/21 and Husby CEO from 7/10/21 in the same filing year.
+O044,2022,O044-2022-01;O044-2022-02,outgoing,high,Rule 9 transition: former and current paid executive directors; the unpaid president is board chair once an ED exists.
+O064,2020,O064-2020-01,,medium,Helio Pacheco is the senior pastor every year; the second pastor is a one-year associate (one Y per filing).
+O064,2023,O064-2023-01,,medium,Helio Pacheco (168 h) leads; Selma Pacheco is a part-time second pastor at 20 h.
+O065,2020,O065-2020-01;O065-2020-02,outgoing,high,Rule 9 transition: interim ED ending 10/2020 and new ED starting 10/2020.
+O065,2023,O065-2023-01;O065-2023-02,outgoing,high,Rule 9 transition: Holdridge ED through 6/30/23 and Horn ED from 7/1/23.
+O068,2019,O068-2019-01,,medium,The top-paid pastor heads the church; other pastors and helpers are small-stipend staff.
+O068,2020,O068-2020-01,,medium,The top-paid pastor heads the church; other pastors and helpers are small-stipend staff.
+O068,2021,O068-2021-01,,medium,The top-paid pastor heads the church; other pastor and helpers are small-stipend staff.
+O068,2022,O068-2022-01,,medium,The pastor heads the church; the second pastor is unpaid this year.
+O071,2019,O071-2019-01;O071-2019-02,outgoing,high,Rule 9 transition: former CEO (F box) and current CEO both paid in the same year.
+O072,2020,O072-2020-01;O072-2020-04,outgoing,medium,Rule 9 transition: McKenzie (resigned 2020-21) and Daniels both titled CEO this year.
+O072,2021,O072-2021-01,,medium,Daniels is the CEO; McKenzie resigned in 2020-21 and is listed only for trailing pay.
+O072,2022,O072-2022-01;O072-2022-03,outgoing,high,Rule 9 transition: Daniels resigned July 2022 and Johnson became CEO.
+O073,2019,O073-2019-01;O073-2019-03,outgoing,medium,Rule 9 transition: two President/CEOs in one year; Williams continues so Tharp is outgoing.
+O074,2019,O074-2019-01;O074-2019-03,outgoing,high,Rule 9 transition: ED through 3/31/2020 and successor ED effective 4/13/2020.
+O074,2022,O074-2022-07;O074-2022-08,outgoing,medium,Rule 9 transition: ED Grady gives way to CEO Robison (full-year CEO in 2023).
+O075,2019,O075-2019-01,,medium,Barrett is the full-year President/CEO; Gordy is a former CEO listed for continuing pay.
+O075,2021,O075-2021-01;O075-2021-05,outgoing,medium,Rule 9 transition: Barrett and Devooght both President/CEO this year; Barrett is former in 2022.
+O075,2023,O075-2023-07;O075-2023-32,outgoing,medium,"Rule 9 transition: Devooght CEO through May 2024, Watson interim CEO from June 2024; UF Health/STHC executives are system, not filer."
+O076,2022,O076-2022-13;O076-2022-14;O076-2022-08,outgoing,medium,"Decision 1 (no local head): system CEOs are filer CEO; Shahan termed May 2022, Fisher interim, Kornele from Oct 2022."
+O078,2021,O078-2021-02;O078-2021-03,outgoing,low,"Decision 1: foundation has no own head, so the SJHS system CEO is CEO; Towner thru 9/21, Strong interim from 9/21."
+O079,2019,O079-2019-02;O079-2019-05,outgoing,medium,Decision 1 / network rule 2: system President/CEO heads the trust; former and current CEO in the same year.
+O080,2023,O080-2023-02;O080-2023-04,outgoing,medium,Rule 9 transition: former CEO Bell and new CEO Bertram both listed with pay this year.
+O082,2023,O082-2023-01;O082-2023-02,outgoing,high,Rule 9 transition: Vanausdall President & CEO ended 6/23 and Haigh began 6/23.
+O095,2023,O095-2023-01;O095-2023-07,outgoing,medium,Rule 9 transition (Showalter through 10/2023); music director is not top-paid beside an MD/ED so no arts co-CEO.
+O102,2020,O102-2020-01;O102-2020-02,outgoing,low,Rule 9 transition: two executive directors at 40 h; Nash leaving (paid into early 2021) and Bland incoming.
+O102,2021,O102-2021-03;O102-2021-01;O102-2021-02,outgoing,low,"Rule 9 transitions: Nash's residual pay, Bland's year as ED, then McCartney as interim ED."
+O107,2021,O107-2021-01;O107-2021-02,outgoing,medium,Executive title names the CEO at any hours; Sutton hands over to Claybon (rule 9 transition).
+O128,2019,O128-2019-02,,medium,Network rule 1/4: the foundation's own executive director is the filer CEO; the college president is the system head.
+O128,2020,O128-2020-02,,medium,Network rule 1/4: the foundation's own executive director is the filer CEO; the college president is the system head.
+O143,2019,O143-2019-01;O143-2019-03,outgoing,medium,Rule 9 transition: interim CEO Meyer gives way to Fineman as CEO from 11/04/19.

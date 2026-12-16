@@ -34,8 +34,10 @@ RES   <- file.path(REPO, "panel-results")
 # decided: every open row decided (62-decide-open-rows.R).
 # labdef:
 # the older labels with the lab's CEO definition applied to the disputed
-# filings (LABELS=labdefA: labeler A on the disagreements). Outputs then carry the suffix.
-LBL   <- if (Sys.getenv("LABELS") %in% c("restored", "decided", "labdef", "labdefA")) paste0("-", Sys.getenv("LABELS")) else ""
+# filings (LABELS=labdefA: labeler A on the disagreements). coceo: the decided
+# labels with the swap / swap + drop filings relabeled (65-coceo-relabel.R).
+# Outputs then carry the suffix.
+LBL   <- if (Sys.getenv("LABELS") %in% c("restored", "decided", "labdef", "labdefA", "coceo")) paste0("-", Sys.getenv("LABELS")) else ""
 S3    <- "dev/synthid/partvii-v3_1"
 YEARS <- 2010:2024
 SRDIR <- Sys.getenv("EFILE_V2_3_DIR", "C:/Users/jlecy/Documents/EFILE_BUILD_SEPT_2026/EFILE_V2_3")

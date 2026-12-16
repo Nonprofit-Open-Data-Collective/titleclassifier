@@ -1,0 +1,38 @@
+org_id,year,ceo_rows,ceo_note,confidence,note
+H036,2021,H036-2021-01,,medium,CEO and Executive Dir both paid full-time but co-CEO rule is for arts orgs only; at most one Y so the titled CEO (higher paid) runs it.
+O023,2019,O023-2019-01;O023-2019-02,outgoing,high,Rule 9 transition: past executive director paid full-time beside the current executive director.
+O023,2023,O023-2023-01;O023-2023-02,outgoing,high,Rule 9 transition: Lowery (ED through 2022) paid a few weeks while Tripp takes over as ED.
+O025,2023,O025-2023-01;O025-2023-02,outgoing,low,Casey retitled cfo/ceo while Hegland becomes full-paid CFO; read as a CEO changeover with Rodriguez-Rath outgoing (rule 9).
+O028,2020,O028-2020-01,,medium,Husby's CEO start (7/9/21) falls after this year and her pay matches her prior VP pay; Sichel is the sole CEO.
+O028,2021,O028-2021-01;O028-2021-04,outgoing,high,Rule 9 transition: Sichel CEO through 7/9/21 and Husby CEO from 7/10/21.
+O044,2022,O044-2022-01;O044-2022-02,outgoing,high,Rule 9 transition: former executive director and new executive director both paid full-time in the year.
+O064,2020,O064-2020-01,,medium,Senior pastor listed every year is the head of the church; the second pastor is a lower-paid associate (at most one Y).
+O064,2023,O064-2023-01,,medium,Senior pastor (168 h/wk) heads the church; Pastor 1 works 20 h/wk as an associate.
+O065,2020,O065-2020-01;O065-2020-02,outgoing,high,Rule 9 transition: interim ED ending 10/2020 and new ED starting 10/2020; executive title names the CEO even unpaid.
+O065,2023,O065-2023-01;O065-2023-02,outgoing,high,Rule 9 transition: Holdridge ED through 6/30/23 and Horn ED from 7/1/23.
+O068,2019,O068-2019-01,,medium,The top-paid pastor heads this small church; the other pastor and staff get token pay.
+O068,2020,O068-2020-01,,medium,The top-paid pastor heads this small church; the other pastor and staff get token pay.
+O068,2021,O068-2021-01,,medium,The top-paid pastor heads this small church; the other pastor and staff get token pay.
+O068,2022,O068-2022-01,,medium,The top-paid pastor heads this small church; the second pastor is unpaid.
+O071,2019,O071-2019-01;O071-2019-02,outgoing,high,Rule 9 transition: former CEO and current CEO both paid full-time in 2019.
+O072,2020,O072-2020-01,,low,McKenzie is CEO; Daniels' CEO title reflects her later role and her pay matches director-level staff this year.
+O072,2021,O072-2021-01;O072-2021-06,outgoing,medium,Rule 9 transition: McKenzie resigned during 2020-21 with partial CEO pay; Daniels is the new CEO.
+O072,2022,O072-2022-01;O072-2022-03,outgoing,medium,Rule 9 transition: Daniels resigned July 2022 and Tara Johnson took over as CEO.
+O073,2019,O073-2019-01;O073-2019-03,outgoing,medium,Rule 9 transition: two President/CEOs in 2019; Tharp is gone in 2020 so she is outgoing.
+O074,2019,O074-2019-01,,medium,Flowers ran the org all of 2019; Grady's ED start (4/13/2020) is after the year and he was unpaid here.
+O074,2022,O074-2022-07;O074-2022-08,outgoing,high,Rule 9 transition: ED Grady leaves and CEO Robison starts mid-year (Robison sole CEO in 2023).
+O075,2019,O075-2019-01,,medium,Gordy is in the Former box (paid as a former officer); Barrett is the hospital's only current President/CEO.
+O075,2021,O075-2021-01;O075-2021-05,outgoing,medium,Rule 9 transition: Barrett and DeVooght both titled President/CEO; Barrett is former in 2022.
+O075,2023,O075-2023-07,,medium,DeVooght is CEO through May 2024; Watson's interim CEO role starts June 2024 (after the year) and UF Health executives are system tags.
+O076,2022,O076-2022-13;O076-2022-14;O076-2022-08,outgoing,medium,Foundation has no own head so the system CEO is the filer CEO (decision 1 / network rule 2); three CEOs in turn this year (Shahan to Fisher interim to Kornele).
+O078,2021,O078-2021-02;O078-2021-03,outgoing,medium,Foundation has no own head (Toney is a function director) so the system CEO is CEO (decision 1); Towner leaves 9/21 and Strong is interim CEO from 9/21.
+O079,2019,O079-2019-02;O079-2019-05,outgoing,medium,Trust has no own head so system CEO is CEO (decision 1); Duncan (former) still worked 39 rel h/wk and Goldberg's partial pay marks a changeover.
+O080,2023,O080-2023-02;O080-2023-04,outgoing,medium,Rule 9 transition: Bell (former CEO; near full-year pay and hours) hands over to Bertram (COO in 2022).
+O082,2023,O082-2023-01;O082-2023-02,outgoing,high,Rule 9 transition: Vanausdall President & CEO to 6/23 and Haigh from 6/23.
+O095,2023,O095-2023-01;O095-2023-07,outgoing,medium,Rule 9 transition: Showalter through 10/2023 and Thompson new President/CEO; music director is H-box staff and not the top paid so not co-CEO.
+O102,2020,O102-2020-01,,medium,Nash was the paid full-year ED; Bland is unpaid this year (her ED role starts in 2021).
+O102,2021,O102-2021-03;O102-2021-01;O102-2021-02,outgoing,medium,Rule 9 transition: three EDs in turn (Nash to Bland to McCartney interim); McCartney is Director in 2022.
+O107,2021,O107-2021-01;O107-2021-02,outgoing,high,Rule 9 transition: Sutton ED (sole ED through 2020) and Claybon ED (sole ED from 2022) split the year's pay.
+O128,2019,O128-2019-02,,medium,The foundation's executive director heads the filer at any hours (executive-title rule); the college president is the system/affiliate head.
+O128,2020,O128-2020-02,,medium,The foundation's executive director heads the filer at any hours (executive-title rule); the college president is the system/affiliate head.
+O143,2019,O143-2019-01;O143-2019-03,outgoing,medium,Rule 9 transition: interim CEO Meyer full-year paid and Fineman CEO as of 11/4/19 (sole CEO in 2020).
