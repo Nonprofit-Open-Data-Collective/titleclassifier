@@ -474,6 +474,28 @@ cat("Swap mode on the same filings and folds (`63-swap-oof.R`; its one",
 print(kt(data.frame(Band = c(low = "Low", all = "All filings")[so$band], Mode = so$model, Filings = big(so$filings),
                     Right = pct(so$right), Swaps = so$swap, Misses = so$miss, Extras = so$extra,
                     `CEO named, board-run` = so$board_run, check.names = FALSE)))
+lw <- function(m) so$right[so$band == "low" & so$model == m]
+cat("\nOn these filings swap mode gains less than replace mode: the low band is",
+    pct(lw("Swap (default)")), "right against", pct(lw("Replace")), "(step 09:", paste0(pct(lw("Step 09")), ")."),
+    "Swap mode cannot remove step 09's extra CEOs or name one where step 09 named none",
+    "unless the has-CEO chance reaches 0.8, so most misses and extras stay.",
+    "It makes fewer swaps than replace mode.\n")
+```
+
+```{r, eval = file.exists(file.path(RES, "eval-ceo-ranker-oof-swap-exact.csv")), results = "asis"}
+ex <- rd("eval-ceo-ranker-oof-swap-exact.csv")
+ex <- ex[ex$model != "swap + drop (t_keep 0.9)" & ex$band %in% c("low", "all", "labeled 2+ CEOs"), ]
+w <- reshape(ex[, c("band", "filings", "model", "right_exact")], idvar = c("band", "filings"), timevar = "model", direction = "wide")
+w <- w[order(match(w$band, c("low", "all", "labeled 2+ CEOs"))), ]
+cat("These shares follow the lab's scoring, which counts a filing right when the pick is one of",
+    "the labeled CEOs. In a changeover year, with two labeled CEOs, naming one counts as right.",
+    "Scored on the exact set of CEOs, as the earlier sets are, the gap between the modes nearly",
+    "closes (F-063):\n\n")
+print(kt(data.frame(Filings = c(low = "Low band", all = "All filings", `labeled 2+ CEOs` = "Labeled with two or more CEOs")[w$band],
+                    N = big(w$filings), `Step 09` = pct(w$`right_exact.step 09`), Replace = pct(w$right_exact.replace),
+                    `Swap (default)` = pct(w$`right_exact.swap (t_add 0.8, shipped)`), check.names = FALSE)))
+cat("\nReplace mode names a single CEO in almost every changeover year; swap mode keeps step 09's two.",
+    "Letting swap mode drop the second CEO (`t_keep`) lost on both label sets.\n")
 ```
 
 ```{r, eval = !sw_file, results = "asis"}

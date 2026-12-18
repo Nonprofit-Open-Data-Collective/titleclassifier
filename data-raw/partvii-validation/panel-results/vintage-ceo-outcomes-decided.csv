@@ -1,13 +1,13 @@
-set,outcome,new,new + SR,"new, no ranker","new, swap",old
-ceo-holdout,CEO missed,5,5,10,5,10
-ceo-holdout,"CEO named, none labeled",16,16,8,10,8
-ceo-holdout,extra CEO named,0,0,1,1,1
-ceo-holdout,right CEO,54,53,50,53,50
-ceo-holdout,right: no CEO,46,46,54,52,54
-ceo-holdout,wrong person,7,8,5,7,5
-ceo-sample,CEO missed,24,24,33,22,33
-ceo-sample,"CEO named, none labeled",81,81,35,35,29
-ceo-sample,extra CEO named,0,0,13,13,17
-ceo-sample,right CEO,423,424,422,436,418
-ceo-sample,right: no CEO,172,172,218,218,224
-ceo-sample,wrong person,50,49,29,26,29
+set,outcome,new,new + SR,"new, no ranker","new, swap","new, swap + drop",old
+ceo-holdout,CEO missed,5,5,10,5,5,10
+ceo-holdout,"CEO named, none labeled",16,16,8,10,10,8
+ceo-holdout,extra CEO named,0,0,1,1,0,1
+ceo-holdout,right CEO,54,53,50,53,54,50
+ceo-holdout,right: no CEO,46,46,54,52,52,54
+ceo-holdout,wrong person,7,8,5,7,7,5
+ceo-sample,CEO missed,24,24,33,22,22,33
+ceo-sample,"CEO named, none labeled",81,81,35,35,35,29
+ceo-sample,extra CEO named,0,0,13,13,0,17
+ceo-sample,right CEO,423,424,422,436,423,418
+ceo-sample,right: no CEO,172,172,218,218,218,224
+ceo-sample,wrong person,50,49,29,26,52,29

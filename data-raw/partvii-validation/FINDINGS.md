@@ -3739,3 +3739,70 @@ full-time paid person (F-044).
   ranker scores, with `t_add` fixed at the shipped 0.8. It needs `lab-panel/`, `net-features-v2/` and
   `lab-lowband/cand.rds`. None of these are on this machine or on S3, so it has not been run. The
   Performance article shows its table once `panel-results/eval-ceo-ranker-oof-swap.csv` exists.
+
+### F-063 Swap mode on the lab panel, and a swap that may drop step 09's second CEO
+
+**Swap mode out of fold** (`63-swap-oof.R`, run on the machine with the lab panel; same data, folds
+and out-of-fold ranker scores as 56). Low band, 1,233 filings, scored with the lab's evaluator
+(lenient on changeover years; exact-set scores below):
+
+| Run | Right | Swaps | Misses | Extras | CEO named, board-run |
+|---|---|---|---|---|---|
+| Step 09 | 68.0% | 121 | 133 | 91 | 50 |
+| Replace | 83.1% | 99 | 36 | 1 | 72 |
+| Swap (t_add 0.8, shipped) | 74.5% | 76 | 91 | 97 | 51 |
+| **Swap + drop (t_keep 0.9)** | **80.5%** | 98 | 91 | 0 | 51 |
+
+- Swap against step 09: +6.5 points (paired organization bootstrap, 1.7 to 11). Against replace:
+  -8.7 (-13.4 to -4.2). Lowering t_add to 0.5 only reaches 76.9%.
+- Most of swap's gap to replace is extras: swap keeps step 09's number of CEOs, so it cannot remove
+  a second CEO. All filings: step 09 86.7%, swap 88.8%, swap + drop 90.8%, replace 91.7%.
+
+**Swap + drop.** `ceo_rerank()` gains `t_keep` (default 0, no change): in swap mode, where step 09
+named two or more CEOs, the ranker's second and later picks stay CEO only at a score of at least
+`t_keep`. The top pick always stays.
+- **Lab panel:** +6.1 points over swap (3.3 to 9.6); 75 filings fixed, none broken. Against
+  replace -2.6 (-6.4 to 0.9). t_keep 0.7 to 1.01 give the same 80.5%: in practice it always drops.
+- **Older label sets** (`58-vintage-compare.R`, rerun here from S3; the existing runs reproduce
+  F-062 exactly). Filing CEO right, both sets:
+
+| Labels | Swap | Swap + drop | Drop - swap (95% CI) | Fixed | Broken |
+|---|---|---|---|---|---|
+| Original (876) | 88.6% | 86.9% | -1.7 (-3.1, -0.6) | 6 | 21 |
+| Decided (878) | 86.4% | 85.1% | -1.4 (-3.0, 0.2) | 10 | 22 |
+
+- The breaks are filings labeled with two CEOs where the drop keeps one: 21 filings in 17
+  organizations, 8 of them in the `multi-CEO system` stratum, plus an orchestra, a museum, a ministry
+  and two trade associations.
+
+**The relabel** (`65-coceo-relabel.R`). Every filing where swap and swap + drop differ, under
+either label version: 37 filings, 23 organizations. Two blind labelers decided them under the lab
+guide (LABELING-GUIDE-round1.md and NETWORK-GUIDE.md), seeing only the original case files.
+- They agreed on 30 (81.1%). The adjudicator, also blind to model output, settled the other 7
+  (4 to A, 3 to B), mostly by working out each filing's fiscal year from dated titles.
+- **Most of these filings have two real CEOs under the lab's definition too:** 25 of 37 have two
+  or three, every one a changeover year (`ceo_note` outgoing), none co-CEOs. The multi-CEO
+  system filings in the queue are mostly leadership changes, not several heads at once.
+- Against the relabeled set (`LABELS=coceo`): swap 86.7%, swap + drop 85.1%; drop - swap -1.6
+  (-3.1, 0.0); 10 fixed, 24 broken.
+
+**Why the lab panel looked different.** The lab's evaluator (`lab_err` in 53) counts a filing
+right when the pick is one of the labeled CEOs and no one else is named. Naming one of two
+labeled CEOs is right, so dropping a labeled second CEO is never penalized. The older sets need
+the exact set. Scored on the exact set (`63-swap-oof.R`, `eval-ceo-ranker-oof-swap-exact.csv`):
+
+| Band | Step 09 | Replace | Swap | Swap + drop |
+|---|---|---|---|---|
+| Low (1,233) | 63.1% | 70.3% | 69.3% | 67.4% |
+| All (3,737) | 84.7% | 87.0% | 86.7% | 86.1% |
+| Labeled with 2+ CEOs (188) | 45.2% | 2.7% | 46.3% | 0.5% |
+
+- Swap + drop against swap, low band, exact: 62 fixed, 86 broken.
+- Replace's lead over swap shrinks from 8.6 points to 1.0: much of it was in filings where it
+  names one of two labeled CEOs, which the lenient rule scores as right.
+
+**Reading.** Dropping step 09's second CEO loses on both label sets once both are scored on the
+exact set. `t_keep` stays in `ceo_rerank()` with its default of 0 (off). Swap stays the default:
+on exact scoring it is within a point of replace on the lab panel and above it on the older sets.
+The lab results that use `lab_err` (F-059, F-060, the Performance article's ranker table) count
+half of a changeover year as right; read them as an upper bound on exact-set accuracy.

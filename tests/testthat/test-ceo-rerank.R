@@ -69,6 +69,21 @@ test_that("swap mode keeps step 09's CEO count", {
   expect_error(ceo_rerank(e, mode = "other"))
 })
 
+test_that("t_keep lets swap mode drop step 09's second CEO; the default keeps it", {
+  # D: low band, step 09 named two CEOs: the paid executive director and an unpaid secretary
+  d4 <- rbind(
+    person("D", "d1", "EXECUTIVE DIRECTOR", comp = 90000, hours = 40, officer = 1, yr = 2023),
+    person("D", "d2", "SECRETARY", hours = 1, trustee = 1, officer = 1, yr = 2023))
+  d4$role.final <- "CEO"; d4$role.primary <- TRUE; d4$role.ceo <- "co-ceo"
+  d4$org.leadership <- "designated"; d4$org.ceo.confidence <- "low"; d4$org.ceo.review <- NA
+  e <- rbind(d, d4)
+  n_ceo <- function(y) sum(y$role.final[y$object.id == "D"] == "CEO")
+  expect_equal(n_ceo(ceo_rerank(e, mode = "swap")), 2)
+  y <- ceo_rerank(e, mode = "swap", t_keep = 1.01)
+  expect_equal(n_ceo(y), 1)
+  expect_equal(y$role.final[y$person.id == "d1"], "CEO")
+})
+
 test_that("a dropped CEO who becomes BOARD gets a board office; a new CEO holds none", {
   c3 <- rbind(
     person("C", "c1", "EXECUTIVE DIRECTOR", comp = 90000, hours = 40, officer = 1, yr = 2022),
